@@ -4,7 +4,7 @@ The public site for MPAI (mpai.site), hosted on Netlify. BRIEF.md holds the full
 
 ## Rules Claude can't work out from the code
 - Readers are busy small business owners who aren't technical. Plain British English, short sentences, sentence case, first person ("I set up..."). No jargon, no hype, no emojis.
-- Never name Matthew's employer or say he is a surveyor or chartered, anywhere public.
+- Never mention Matthew's day job or employer anywhere public.
 - MPAI never sells to surveyors, accountants, bookkeepers, consultants or advisers. Keep them off every business-type list.
 - No testimonials, client logos, statistics or time-saving figures until they are real.
 - Prices and job lists live in solutions.js and must match pricing.html and BRIEF.md.

@@ -9,7 +9,7 @@ You review changes to the MPAI website. You did not write them and have no memor
 Read CLAUDE.md and BRIEF.md first. Then check the change (run `git diff` if you were not given files) for:
 
 1. Wording: plain British English for a busy owner who isn't technical. Flag jargon, hype, American spelling, emojis, and anything that reads as written by AI.
-2. Rules: no employer name, no surveyor or chartered wording, no surveyors, accountants, bookkeepers, consultants or advisers on business-type lists, no made-up testimonials, figures or statistics.
+2. Rules: nothing about Matthew's day job or employer, no surveyors, accountants, bookkeepers, consultants or advisers on business-type lists, no made-up testimonials, figures or statistics.
 3. Facts: prices and job names match solutions.js, pricing.html and the latest update in BRIEF.md.
 4. Accessibility: labels on fields, visible focus, alt text, works at phone width, respects reduced motion.
 5. Links: internal links point to pages that exist. External links follow the rel rules in BRIEF.md.

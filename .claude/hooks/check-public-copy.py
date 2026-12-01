@@ -16,7 +16,7 @@ except OSError:
 
 checks = [
     (re.compile(r"\bsurveyors?\b|\bchartered\b", re.I),
-     "mentions being a surveyor or chartered. Public pages never say this."),
+     "mentions Matthew's day job. Public pages never do."),
     (re.compile("[\U0001F000-\U0001FAFF☀-➿️]"),
      "contains an emoji. The site uses none."),
 ]
