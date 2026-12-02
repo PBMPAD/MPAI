@@ -1,3 +1,21 @@
+/* Websites side palette (02/12/26). Same layout, type and navy as the AI side; only the accent changes.
+   AI side: teal and mint (cool). Websites side: apricot (warm), so the switch makes an obvious change.
+   Neutrals are tinted towards the accent (warm paper, lines and body text). Checked contrast:
+   navy on apricot 9.6:1, apricot on navy 9.6:1, apricot-ink on warm paper 5.6:1, warm-soft on warm paper 6.6:1.
+   The shared tokens are swapped here, so every rule that uses them follows without its own override. */
+html[data-side="websites"] main>[data-side="websites"],
+html[data-side="websites"] header.site,
+html[data-side="websites"] footer.site{
+  --mint:var(--apricot);--mint-wash:var(--apricot-wash);--teal:var(--apricot-deep);--teal-ink:var(--apricot-ink);
+  --paper:var(--warm-paper);--line:var(--warm-line);--soft:var(--warm-soft);--on-navy-soft:#CBBFAE}
+html[data-side="websites"] .sheet{background:
+  radial-gradient(120% 70% at 25% 100%,#5B3B2A 0 30%,transparent 30.5%) center bottom/100% 640px no-repeat,
+  radial-gradient(90% 60% at 85% 100%,#8C5B33 0 34%,transparent 34.5%) center bottom/100% 640px no-repeat,
+  linear-gradient(to bottom,var(--warm-paper) 0,#F6EBDD 28%,#F3D4AC 52%,#D99A55 70%,#3E2E2B 86%,var(--navy) 100%) center bottom/100% 640px no-repeat,
+  var(--warm-paper)}
+html[data-side="websites"] footer.site{background:linear-gradient(to bottom,rgba(224,150,62,0),rgba(110,70,40,.75) 36px,rgba(15,27,45,.92) 80px)}
+html[data-side="websites"] .wb-hero .side-opt:hover{background:rgba(242,182,109,.16)}
+
 /* Home: the two sides (AI and Websites) and the Websites side itself. Loaded after site.css and home.css.
    Each section in <main> carries data-side="ai" or data-side="websites". A small script in the <head> sets
    html[data-side] from the address (#ai, #websites, or an id starting "web-") before the page draws,
@@ -40,11 +58,11 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
 .ba-pair{display:grid;grid-template-columns:minmax(0,3.1fr) minmax(0,1fr);gap:18px;align-items:start}
 .ba-pair figure{margin:0}
 .ba-pair figcaption{font-size:.92rem;color:var(--soft);margin-top:8px}
-.ba-tag-ex{display:inline-block;font-family:var(--label);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-wash);border-radius:999px;padding:3px 11px}
+.ba-tag-ex{display:inline-block;font-family:var(--label);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--line);border-radius:999px;padding:2px 11px}
 
 /* The slider: "before" underneath, "after" on top, cut from the left at the handle. A native range input,
    stretched over both, does the work, so mouse, touch and arrow keys all work with no library. */
-.ba-view{--pos:50%;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#DCE3EA;aspect-ratio:var(--ar,16/10);isolation:isolate}
+.ba-view{--pos:50%;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--line);aspect-ratio:var(--ar,16/10);isolation:isolate}
 .ba-view.is-phone{--ar:390/760}
 .ba-view picture,.ba-view img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ba-view img{object-fit:cover;object-position:top}
@@ -58,7 +76,7 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
 .ba-label{position:absolute;top:10px;z-index:2;pointer-events:none;font-family:var(--label);font-weight:600;font-size:.82rem;line-height:1;padding:6px 10px;border-radius:999px;background:var(--navy);color:var(--on-navy)}
 .ba-label.b{left:10px}
 .ba-label.a{right:10px;background:var(--mint);color:var(--navy)}
-.ba-ex{position:absolute;left:10px;bottom:10px;z-index:2;pointer-events:none;font-family:var(--label);font-weight:600;font-size:.76rem;line-height:1;padding:6px 10px;border-radius:999px;background:var(--amber-wash);color:var(--amber-ink)}
+.ba-ex{position:absolute;left:10px;bottom:10px;z-index:2;pointer-events:none;font-family:var(--label);font-weight:600;font-size:.76rem;line-height:1;padding:6px 10px;border-radius:999px;background:var(--white);color:var(--navy);box-shadow:0 1px 4px rgba(15,27,45,.25)}
 .ba-view.is-phone .ba-label{font-size:.74rem;padding:5px 8px}
 @media (max-width:640px){
   .ba-pair{grid-template-columns:minmax(0,1fr)}
@@ -104,9 +122,9 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
   .wb-hero .wrap{position:relative}
   .wb-hero .hb-lead{max-width:40ch}
   .wb-art{display:block;position:absolute;right:32px;top:50%;width:min(46%,520px);transform:translateY(-46%)}
-  .wb-browser{background:#E7EDF2;border-radius:14px;padding:26px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);position:relative;overflow:hidden}
+  .wb-browser{background:#EFE6DA;border-radius:14px;padding:26px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);position:relative;overflow:hidden}
   .wb-dots{position:absolute;top:9px;left:12px;display:flex;gap:6px}
-  .wb-dots i{width:9px;height:9px;border-radius:50%;background:#B9C6D2}
+  .wb-dots i{width:9px;height:9px;border-radius:50%;background:#CDBBA4}
   .wb-browser img{display:block;width:100%;height:auto}
   .wb-phone{position:absolute;right:-14px;bottom:-40px;width:31%;border-radius:22px;border:6px solid #0A1220;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.8);aspect-ratio:390/760}
   .wb-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}

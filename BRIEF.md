@@ -143,3 +143,9 @@ Static files on GitHub Pages, served from the main branch, custom domain mpai.si
 - The Kingsmead "before" page is a generic dated club layout, deliberately not modelled on any real club's site.
 - The footer line on every page now reads "AI set-ups and websites for small businesses in Brentwood and surrounding areas", and every footer has a Websites link.
 
+
+## Update (02/12/26, later): Websites side palette
+- The Websites side keeps the same layout, type and navy, but swaps the cool teal and mint for warm apricot, so the switch makes an obvious change.
+- Tokens (site.css :root): apricot #F2B66D (accent: buttons, hero italic, the selected Websites switch), apricot-deep #E0963E (lines and borders only), apricot-ink #8F520E (small text and links on light backgrounds), apricot-wash #FBE7CC, warm-paper #F8F4EE, warm-line #E8DDCE, warm-soft #5C5650 (body text).
+- Contrast: navy on apricot 9.6:1, apricot on navy 9.6:1, apricot-ink on warm paper 5.6:1, warm-soft on warm paper 6.6:1. Don't use apricot or apricot-deep for small text on a light background.
+- How it works: websites.css swaps the shared tokens (mint, teal, paper, line, soft) on the Websites sections, header and footer while html[data-side="websites"], and warms the painted foot of the page. The AI side is unchanged.
