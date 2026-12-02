@@ -140,7 +140,7 @@ Static files on GitHub Pages, served from the main branch, custom domain mpai.si
 - The form uses the same Formspree address as the AI side, with "side: Websites" and subject "Website enquiry:".
 - Before and after: two made-up example businesses, Ashcombe Homes (estate agent) and Kingsmead Colts YFC (youth football club), labelled "Example project". Their before and after home pages are in work/ (noindex) and the images in assets/work/ are made from them with: node tools/shoot-work.js. No real names, photos or contact details: the phone numbers are Ofcom drama numbers and the emails use .example.
 - To add a third example: copy one <article class="ba-case"> block on Home, add a before and after page under work/, add its name to tools/shoot-work.js and run it.
-- Website prices on the Websites side match Pricing. Google Business Profile set-up is a separate price and Hosting and care is a monthly price: both show [PRICE] until filled in.
+- Website prices on the Websites side match Pricing. Google Business Profile set-up is a separate price and Hosting and care is a monthly price: Google Business Profile set-up is £150 for one office; Hosting and care is from £10 a month (02/12/26). Both also appear on Pricing.
 - Hosting and care covers hosting only (keeping the site online). Don't promise updates or changes under it until that is decided.
 - On Home phones only one switch shows at a time: the hero switch while it is on screen, then the header switch in place of the header button.
 - The Kingsmead "before" page is a generic dated club layout, deliberately not modelled on any real club's site.
