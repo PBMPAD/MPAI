@@ -140,3 +140,40 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
   html:not(.hero-switch-on) .home .nav-cta{display:none}
   html:not(.js) .home header.site .side-switch{display:none}
 }
+
+/* Websites side in light mode (02/12/26). The AI side stays dark (navy first screen and frame); the Websites side
+   is light from top to bottom: warm paper, navy text, apricot as the accent. Apricot is too pale for text on a
+   light background, so text accents use apricot-ink (5.6:1) and the main button is navy. */
+html[data-side="websites"] body{background:#E9DDCB}
+html[data-side="websites"] .sheet{background:
+  radial-gradient(120% 70% at 25% 100%,#E3C69F 0 30%,transparent 30.5%) center bottom/100% 640px no-repeat,
+  radial-gradient(90% 60% at 85% 100%,#EAD3B2 0 34%,transparent 34.5%) center bottom/100% 640px no-repeat,
+  linear-gradient(to bottom,var(--warm-paper) 0,#F7EEE2 40%,#F1E1CA 75%,#ECD7BA 100%) center bottom/100% 640px no-repeat,
+  var(--warm-paper)}
+
+/* Hero: light sand instead of navy */
+main>section.hb-hero.wb-hero{background:#F3EADD;color:var(--ink);box-shadow:0 -600px 0 #F3EADD}
+.wb-hero h1{color:var(--navy)}
+.wb-hero h1 em{color:var(--apricot-ink)}
+.wb-hero .hb-eyebrow{color:var(--apricot-ink)}
+.wb-hero .hb-lead{color:var(--warm-soft)}
+.wb-hero .side-ask{color:var(--warm-soft)}
+.wb-hero .hb-see a{color:var(--navy);text-decoration-color:var(--apricot-deep)}
+.wb-hero .hb-see a:hover{color:var(--apricot-ink)}
+.wb-hero :focus-visible{outline-color:var(--apricot-ink)}
+.wb-hero .btn-mint{background:var(--navy);color:var(--on-navy);box-shadow:0 10px 24px -12px rgba(15,27,45,.6)}
+.wb-hero .btn-mint:hover{background:var(--apricot-ink);color:#fff}
+.wb-hero .side-switch{background:var(--white);border-color:var(--warm-line)}
+.wb-hero .side-opt{color:var(--ink)}
+html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-wash)}
+.wb-hero .side-opt[aria-pressed="true"]{color:var(--navy)}
+@media (min-width:981px){
+  .wb-browser{box-shadow:0 30px 60px -34px rgba(60,40,20,.45)}
+  .wb-phone{box-shadow:0 30px 50px -26px rgba(60,40,20,.55)}
+}
+
+/* The light sheet below the hero, a shade lighter so the rounded edge still shows */
+main>section.wb-zone{box-shadow:0 -1px 0 var(--warm-line)}
+
+/* Footer: navy text on the warm foot of the page */
+html[data-side="websites"] footer.site{--on-navy:var(--navy);--on-navy-soft:var(--warm-soft);--mint:var(--apricot-ink);background:none}
