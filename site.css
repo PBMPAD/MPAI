@@ -701,3 +701,11 @@ header.site .side-switch{margin-right:4px}
   header.site .side-switch{order:3;width:100%;margin:2px 0 0;display:grid;grid-template-columns:1fr 1fr}
   header.site nav{order:4}
 }
+/* Call button in the header: phones only, where a tap rings straight through. Desktop has the number in the footer. */
+.nav-call{display:none}
+.nav-call .call-num{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:820px){
+  .nav-call{display:inline-flex;align-items:center;justify-content:center;flex:none;order:1;width:42px;height:42px;margin:0 6px 0 0;border-radius:999px;background:var(--white);border:1.5px solid var(--line);color:var(--navy);text-decoration:none}
+  .nav-call svg{width:18px;height:18px;color:var(--teal-ink)}
+}
+@media (max-width:380px){.nav-call{width:40px;height:40px;margin-right:4px}.nav-cta{padding:0 12px}.brand{gap:8px;font-size:1.2rem}.burger{width:42px;padding:0 10px}}
