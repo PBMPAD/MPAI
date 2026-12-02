@@ -705,6 +705,8 @@ header.site .side-switch{margin-right:4px}
 .nav-call{position:relative;flex:none}
 .nav-call summary{list-style:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:var(--white);border:1.5px solid var(--line);color:var(--teal-ink);cursor:pointer;transition:border-color .2s}
 .nav-call summary::-webkit-details-marker{display:none}
+.nav-call summary::marker{content:""}
+details.nav-call > summary{list-style:none}
 .nav-call summary:hover,.nav-call[open] summary{border-color:var(--teal)}
 .nav-call summary svg{width:18px;height:18px}
 .call-menu{position:absolute;top:calc(100% + 12px);right:0;z-index:30;display:flex;flex-direction:column;min-width:230px;padding:6px;background:var(--white);border-radius:18px;box-shadow:0 24px 50px -20px rgba(8,18,32,.55),0 0 0 1px var(--line)}
