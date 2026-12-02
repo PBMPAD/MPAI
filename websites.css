@@ -111,3 +111,14 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
   .wb-phone{position:absolute;right:-14px;bottom:-40px;width:31%;border-radius:22px;border:6px solid #0A1220;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.8);aspect-ratio:390/760}
   .wb-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 }
+
+/* Home on phones: one switch at a time. While the hero switch is on screen the header shows its usual button;
+   once the hero scrolls away, the header switch takes the button's place in the same row, so nothing moves. */
+@media (max-width:560px){
+  .home header.site .wrap{padding-bottom:0}
+  .home header.site .side-switch{order:1;width:auto;margin:0 4px 0 0;display:inline-flex}
+  .home header.site .side-opt{padding:0 12px;min-height:44px}
+  html.hero-switch-on .home header.site .side-switch{display:none}
+  html:not(.hero-switch-on) .home .nav-cta{display:none}
+  html:not(.js) .home header.site .side-switch{display:none}
+}

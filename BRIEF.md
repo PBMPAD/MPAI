@@ -29,10 +29,11 @@ Home, How it works, About, Contact, plus Thanks (after the form).
 - Accessible: keyboard focus visible, labels on every field, works at phone width, respects reduced motion.
 
 ## Search engines
+(02/12/26: the _headers file only works on Netlify. On GitHub Pages the thanks page relies on its own robots meta tag.)
 The site is currently hidden from search engines (a noindex meta tag on every page and a `_headers` file). To launch publicly: remove the robots meta tag from each page and delete `_headers`, then redeploy.
 
 ## Hosting
-Static files on Netlify (free). The form uses Netlify Forms (data-netlify="true"), with email notifications to matthew@mpai.site set in the Netlify dashboard. Domain mpai.site pointed at Netlify once registered.
+Static files on GitHub Pages, served from the main branch, custom domain mpai.site (CNAME). The domain name is managed at Netlify. Forms post to Formspree (FORM_ACTION in solutions.js), with email notifications to Matthew set in the Formspree dashboard. Work on a branch and merge by pull request; never push straight to main. See README.md.
 
 ## Placeholders to fill
 - [Your photo] on Home and About.
@@ -136,6 +137,9 @@ Static files on Netlify (free). The form uses Netlify Forms (data-netlify="true"
 - The form uses the same Formspree address as the AI side, with "side: Websites" and subject "Website enquiry:".
 - Before and after: two made-up example businesses, Ashcombe Homes (estate agent) and Kingsmead Colts YFC (youth football club), labelled "Example project". Their before and after home pages are in work/ (noindex) and the images in assets/work/ are made from them with: node tools/shoot-work.js. No real names, photos or contact details: the phone numbers are Ofcom drama numbers and the emails use .example.
 - To add a third example: copy one <article class="ba-case"> block on Home, add a before and after page under work/, add its name to tools/shoot-work.js and run it.
-- Website prices on the Websites side match Pricing. Google Business Profile set-up and Hosting and care show [PRICE] until filled in.
+- Website prices on the Websites side match Pricing. Google Business Profile set-up is a separate price and Hosting and care is a monthly price: both show [PRICE] until filled in.
+- Hosting and care covers hosting only (keeping the site online). Don't promise updates or changes under it until that is decided.
+- On Home phones only one switch shows at a time: the hero switch while it is on screen, then the header switch in place of the header button.
+- The Kingsmead "before" page is a generic dated club layout, deliberately not modelled on any real club's site.
 - The footer line on every page now reads "AI set-ups and websites for small businesses in Brentwood and surrounding areas", and every footer has a Websites link.
 

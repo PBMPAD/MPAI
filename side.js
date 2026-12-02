@@ -52,6 +52,15 @@
     // The hero switch the visitor used is now hidden, so keep focus on the same choice in the new hero
     if(fromHero){var nb=document.querySelector('main>[data-side="'+side+'"] [data-side-btn="'+side+'"]'); if(nb) nb.focus();}
   });
+  // Phones: while a hero switch is on screen, the header one is hidden (websites.css), so only one shows at a time
+  var heroes=document.querySelectorAll("main .side-switch"), seen=new Set();
+  if("IntersectionObserver" in window&&heroes.length){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});
+      root.classList.toggle("hero-switch-on",seen.size>0);
+    },{rootMargin:"-72px 0px 0px 0px"}); // the sticky header covers the top 72px, so a switch under it counts as gone
+    heroes.forEach(function(h){io.observe(h)});
+  } else root.classList.remove("hero-switch-on");
   window.addEventListener("hashchange",sync);
   window.addEventListener("popstate",sync);
   show(fromHash(),false);
