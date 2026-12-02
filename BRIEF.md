@@ -5,6 +5,9 @@ Open this folder in Claude Code and say: "Read BRIEF.md and continue from Next c
 ## What MPAI is
 Bespoke Claude set-ups for small businesses. Simple to use, no AI experience needed, gets work done. Founder: Matthew Price, a chartered surveyor who automated his own working day first. The site never names his employer.
 
+## Showing a change of look (rule, 02/12/26)
+Any significant change to how the site looks (colours, light or dark, layout, type, hero) must be shown to Matthew as a before and after, with the AI side and the Websites side next to each other, before it is called done. Run: node tools/compare-sides.js <before-commit> <out-folder>. It writes compare-desktop.png and compare-phone.png (rows: before and after; columns: AI side and Websites side). Send both.
+
 ## Who it's for
 Any small business owner who isn't technical and is busy. Reading level: plain English, no jargon, no hype.
 
