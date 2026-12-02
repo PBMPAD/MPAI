@@ -120,10 +120,22 @@ Static files on Netlify (free). The form uses Netlify Forms (data-netlify="true"
 
 ## Update (24/11/26, later): website work taken down
 - The Websites page, the before and after sliders and the Websites menu item are off the site: both examples are concepts, not live sites. The work is kept in git history at commit ea7fc4f (restore with: git checkout ea7fc4f -- websites.html images/work).
-- Still live: the four-week trial, five jobs maximum, the three website prices on Pricing, the surveyor wording removed, the Great Danes folder removed.
+- Still live: the four-week trial, five jobs maximum, the three website prices on Pricing, the surveyor wording removed, the club handover folder removed.
 
 ## Update (26/11/26): blog links and audio
 - Every blog post links to about three other relevant posts, in the body text. A new post links out to three and gets a link from at least one older post.
 - Every blog post has a listen.mp3 in Matthew's professional voice clone (ElevenLabs), with the same player block under the date. Scripts read dates in full and leave out buttons and source lines.
 - External links cite original sources and stay followed; paid or affiliate links get rel="sponsored", sites not vouched for get rel="nofollow".
 - The same rules are in the mpai-blog-writer skill.
+
+## Update (02/12/26): AI | Websites switch, websites as an equal side
+- This replaces "Websites stay a quoted extra (principle 5): no Websites menu item" (23/11/26) and the take-down of 24/11/26. Websites are now an equal side of the site.
+- Every page has an AI | Websites switch in the header. On Home it is two buttons (aria-pressed) and also sits in the hero; on other pages it is two links to index.html#ai and index.html#websites.
+- Home holds both sides. Each section in <main> has data-side="ai" or data-side="websites"; ids on the Websites side start "web-". A small script in the <head> picks the side from the address before the page draws, side.js does the switching (history entries, so Back and Forward work). Nothing is stored in the browser. Without JavaScript both sides show, one after the other. Default side: AI.
+- The Websites side, in order: hero, before and after, what you get, how it works, prices, get in touch. Styles in websites.css; sliders and the form in websites.js.
+- The form uses the same Formspree address as the AI side, with "side: Websites" and subject "Website enquiry:".
+- Before and after: two made-up example businesses, Ashcombe Homes (estate agent) and Kingsmead Colts YFC (youth football club), labelled "Example project". Their before and after home pages are in work/ (noindex) and the images in assets/work/ are made from them with: node tools/shoot-work.js. No real names, photos or contact details: the phone numbers are Ofcom drama numbers and the emails use .example.
+- To add a third example: copy one <article class="ba-case"> block on Home, add a before and after page under work/, add its name to tools/shoot-work.js and run it.
+- Website prices on the Websites side match Pricing. Google Business Profile set-up and Hosting and care show [PRICE] until filled in.
+- The footer line on every page now reads "AI set-ups and websites for small businesses in Brentwood and surrounding areas", and every footer has a Websites link.
+

@@ -9,9 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=20261124c">
+<link rel="stylesheet" href="site.css?v=20261202">
 <link rel="preload" as="image" href="images/hero-desk.webp" fetchpriority="high">
 <link rel="stylesheet" href="home.css?v=20261125b">
+<link rel="stylesheet" href="websites.css?v=20261202">
+<script>(function(){var h=location.hash.slice(1);document.documentElement.setAttribute('data-side',h==='websites'||/^web-/.test(h)?'websites':'ai')})();</script>
 <script>if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play');</script>
 <script src="nav.js"></script>
 </head>
@@ -21,6 +23,10 @@
 
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html" aria-label="MPAI home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="22" fill="#0F1B2D"/><polyline points="24,72 24,30 50,58 76,30 76,72" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="30" r="7" fill="#19A39A"/><circle cx="50" cy="58" r="7" fill="#19A39A"/><circle cx="76" cy="30" r="7" fill="#19A39A"/></svg>MPAI</a>
+<div class="side-switch is-js" role="group" aria-label="Choose a side of the site: AI or Websites">
+<button type="button" class="side-opt" data-side-btn="ai" aria-pressed="true">AI</button>
+<button type="button" class="side-opt" data-side-btn="websites" aria-pressed="false">Websites</button>
+</div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
 <nav aria-label="Main" id="site-nav"><ul><li><a href="#your-business">Your business</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="blog/">Blog</a></li></ul></nav>
 <a class="btn btn-dark nav-cta" href="#your-business"><span class="cta-full">Pick your five jobs</span><span class="cta-short" aria-hidden="true">Your five</span></a>
@@ -28,14 +34,19 @@
 
 <main id="main">
 
-<section class="hb-hero" aria-labelledby="hero-title">
+<section data-side="ai" class="hb-hero" aria-labelledby="hero-title">
 <div class="wrap">
+<p class="side-ask is-js" aria-hidden="true">What can I help with?</p>
+<div class="side-switch is-js" role="group" aria-label="What can I help with? AI or Websites">
+<button type="button" class="side-opt" data-side-btn="ai" aria-pressed="true">AI</button>
+<button type="button" class="side-opt" data-side-btn="websites" aria-pressed="false">Websites</button>
+</div>
 <p class="hb-eyebrow">AI, set up for small businesses in and around Brentwood</p>
 <h1 id="hero-title">More time for <em>the work that matters</em></h1>
 <p class="hb-lead"><span class="hb-line">Tell me what you run and I&rsquo;ll show you five jobs I&rsquo;d take off your desk, in your own email and files.</span>
 <span class="hb-line">All five, from <span class="num">&pound;1,000</span> for one person.</span>
 <span class="hb-line">Not sure yet? Try any one job for four weeks for <span class="num">&pound;250</span>, taken off the price if you carry on.</span></p>
-<p class="hb-see hb-home"><a href="blog/personal-ai-assistant-headspace/">I can help with home admin too: how an AI assistant runs mine</a></p>
+<p class="hb-see hb-home"><a href="blog/personal-ai-assistant-headspace/">Outside work too: how an AI assistant runs my home life</a></p>
 <div class="hb-ask" id="your-business">
 <fieldset id="hb-ask-set" hidden>
 <legend>What do you run?</legend>
@@ -47,7 +58,7 @@
 </div>
 </section>
 
-<section class="hb-zone" aria-labelledby="hb-title">
+<section data-side="ai" class="hb-zone" aria-labelledby="hb-title">
 <div class="wrap">
 <div class="hb-ticket">
 <div class="hb-head">
@@ -109,7 +120,7 @@
 </div>
 </section>
 
-<section class="hb-next" id="next" aria-labelledby="next-title">
+<section data-side="ai" class="hb-next" id="next" aria-labelledby="next-title">
 <div class="wrap">
 <h2 class="hb-h2" id="next-title">What happens <em>after you send it</em></h2>
 <ol>
@@ -123,7 +134,7 @@
 </div>
 </section>
 
-<section class="hb-facts" id="offer" aria-label="Price, sending and what you need">
+<section data-side="ai" class="hb-facts" id="offer" aria-label="Price, sending and what you need">
 <div class="wrap hb-facts-grid">
 <div class="hb-fact">
 <h3>What it costs</h3>
@@ -144,7 +155,7 @@
 </div>
 </section>
 
-<section class="hb-about" aria-labelledby="founder-title">
+<section data-side="ai" class="hb-about" aria-labelledby="founder-title">
 <div class="wrap hb-about-grid">
 <img src="matthew.webp" alt="Matthew Price, founder of MPAI" width="700" height="617" loading="lazy">
 <div>
@@ -162,22 +173,168 @@
 </div>
 </section>
 
-<section class="close wrap" aria-labelledby="close-title">
+<section data-side="ai" class="close wrap" aria-labelledby="close-title">
 <span class="close-mark" aria-hidden="true"></span>
 <h2 class="display center" id="close-title">Ready to get your time back? <em>Your five jobs are waiting.</em></h2>
 <p class="hb-close-links"><a class="btn btn-dark" href="#your-business">Pick your five jobs</a><a class="textlink" href="#your-business">Not ready for five? Try one for four weeks</a></p>
+</section>
+
+<!-- ===== Websites side. Shown at /#websites; ids on this side start "web-" so links to them open this side. ===== -->
+<section data-side="websites" class="hb-hero wb-hero" aria-labelledby="web-hero-title">
+<div class="wrap">
+<p class="side-ask is-js" aria-hidden="true">What can I help with?</p>
+<div class="side-switch is-js" role="group" aria-label="What can I help with? AI or Websites">
+<button type="button" class="side-opt" data-side-btn="ai" aria-pressed="true">AI</button>
+<button type="button" class="side-opt" data-side-btn="websites" aria-pressed="false">Websites</button>
+</div>
+<p class="hb-eyebrow">Websites for small businesses in and around Brentwood</p>
+<h1 id="web-hero-title">A website that <em>wins you work</em></h1>
+<p class="hb-lead">I rebuild small business websites so they work on a phone, say what you do in your own words and make it easy for people to get in touch.</p>
+<div class="wb-acts"><a class="btn btn-mint" href="#web-contact">Get in touch</a><p class="hb-see" style="margin:0"><a href="#web-work">See before and after</a></p></div>
+<div class="wb-art" aria-hidden="true">
+<div class="wb-browser"><span class="wb-dots"><i></i><i></i><i></i></span><picture><source type="image/webp" srcset="assets/work/ashcombe-after.webp"><img src="assets/work/ashcombe-after.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
+<div class="wb-phone"><picture><source type="image/webp" srcset="assets/work/kingsmead-after-phone.webp"><img src="assets/work/kingsmead-after-phone.jpg" alt="" width="780" height="1520" loading="lazy" decoding="async"></picture></div>
+</div>
+</div>
+</section>
+
+<section data-side="websites" class="wb-zone" id="web-work" aria-labelledby="web-work-title">
+<div class="wrap">
+<h2 class="hb-h2 wb-h2" id="web-work-title">Before <em>and after</em></h2>
+<p class="wb-sub">Two example projects, to show the kind of change I make. Both businesses are made up, so no real client is named. Drag the handle, or use the arrow keys, to compare.</p>
+
+<!-- One case study. To add another: copy this <article>, change the names, captions and alt text,
+     and add four images to assets/work/ (see tools/shoot-work.js). -->
+<article class="ba-case" aria-labelledby="ba-ashcombe">
+<div class="ba-head"><h3 id="ba-ashcombe">Ashcombe Homes, an estate agent</h3><span class="ba-tag-ex">Example project</span></div>
+<p class="ba-cap">Clearer layout, works on phones, homes for sale up front, and one tap to call, send a message or book a valuation.</p>
+<div class="ba-pair">
+<figure class="ba-desk">
+<div class="ba-view">
+<picture><source type="image/webp" srcset="assets/work/ashcombe-before.webp"><img src="assets/work/ashcombe-before.jpg" alt="Before: a dated estate agent home page with small grey text, a search form, old news and the phone number only in the footer" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+<picture class="ba-after"><source type="image/webp" srcset="assets/work/ashcombe-after.webp"><img src="assets/work/ashcombe-after.jpg" alt="After: a clean home page with a plain headline, buttons to book a valuation, call or send a message, and new homes for sale" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+<span class="ba-label b" aria-hidden="true">Before</span><span class="ba-label a" aria-hidden="true">After</span><span class="ba-ex" aria-hidden="true">Example project</span>
+<input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare Ashcombe Homes website before and after, on a computer">
+<span class="ba-handle" aria-hidden="true"></span>
+</div>
+<figcaption>On a computer</figcaption>
+</figure>
+<figure class="ba-mob">
+<div class="ba-view is-phone">
+<picture><source type="image/webp" srcset="assets/work/ashcombe-before-phone.webp"><img src="assets/work/ashcombe-before-phone.jpg" alt="Before, on a phone: the whole desktop page shrunk to fit, too small to read" width="780" height="1520" loading="lazy" decoding="async"></picture>
+<picture class="ba-after"><source type="image/webp" srcset="assets/work/ashcombe-after-phone.webp"><img src="assets/work/ashcombe-after-phone.jpg" alt="After, on a phone: a readable headline, a book a valuation button, homes for sale and call, message and valuation buttons along the bottom" width="780" height="1520" loading="lazy" decoding="async"></picture>
+<span class="ba-label b" aria-hidden="true">Before</span><span class="ba-label a" aria-hidden="true">After</span>
+<input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare Ashcombe Homes website before and after, on a phone">
+<span class="ba-handle" aria-hidden="true"></span>
+</div>
+<figcaption>On a phone</figcaption>
+</figure>
+</div>
+</article>
+
+<article class="ba-case" aria-labelledby="ba-kingsmead">
+<div class="ba-head"><h3 id="ba-kingsmead">Kingsmead Colts, a youth football club</h3><span class="ba-tag-ex">Example project</span></div>
+<p class="ba-cap">Training times, this weekend&rsquo;s fixtures, how to join and kit, all easy to find, with no digging through old news.</p>
+<div class="ba-pair">
+<figure class="ba-desk">
+<div class="ba-view">
+<picture><source type="image/webp" srcset="assets/work/kingsmead-before.webp"><img src="assets/work/kingsmead-before.jpg" alt="Before: a club home page with a large blurred pitch banner, a menu hidden behind a button and the club name below" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+<picture class="ba-after"><source type="image/webp" srcset="assets/work/kingsmead-after.webp"><img src="assets/work/kingsmead-after.jpg" alt="After: a clear headline for girls and boys from Under 7s to Under 16s, a join button, training times, this weekend's fixtures and how to join" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+<span class="ba-label b" aria-hidden="true">Before</span><span class="ba-label a" aria-hidden="true">After</span><span class="ba-ex" aria-hidden="true">Example project</span>
+<input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare Kingsmead Colts YFC website before and after, on a computer">
+<span class="ba-handle" aria-hidden="true"></span>
+</div>
+<figcaption>On a computer</figcaption>
+</figure>
+<figure class="ba-mob">
+<div class="ba-view is-phone">
+<picture><source type="image/webp" srcset="assets/work/kingsmead-before-phone.webp"><img src="assets/work/kingsmead-before-phone.jpg" alt="Before, on a phone: the whole desktop page shrunk to fit, with fixtures from an old season" width="780" height="1520" loading="lazy" decoding="async"></picture>
+<picture class="ba-after"><source type="image/webp" srcset="assets/work/kingsmead-after-phone.webp"><img src="assets/work/kingsmead-after-phone.jpg" alt="After, on a phone: four large buttons for training, fixtures, how to join and kit, then the training times" width="780" height="1520" loading="lazy" decoding="async"></picture>
+<span class="ba-label b" aria-hidden="true">Before</span><span class="ba-label a" aria-hidden="true">After</span>
+<input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare Kingsmead Colts YFC website before and after, on a phone">
+<span class="ba-handle" aria-hidden="true"></span>
+</div>
+<figcaption>On a phone</figcaption>
+</figure>
+</div>
+</article>
+</div>
+</section>
+
+<section data-side="websites" id="web-get" aria-labelledby="web-get-title">
+<div class="wrap">
+<h2 class="hb-h2" id="web-get-title">What <em>you get</em></h2>
+<ul class="wb-get">
+<li class="hb-fact"><h3>Website rebuild</h3><p>A new site in your own words, quick to load and easy to use on a phone.</p></li>
+<li class="hb-fact"><h3>Google Business Profile set-up</h3><p>Your profile set up or tidied, so people find the right details on Google Maps and in search.</p></li>
+<li class="hb-fact"><h3>Hosting and care</h3><p>I keep your site online and up to date, and make small changes when you ask.</p></li>
+</ul>
+</div>
+</section>
+
+<section data-side="websites" class="hb-next wb-steps" id="web-how" aria-labelledby="web-how-title">
+<div class="wrap">
+<h2 class="hb-h2" id="web-how-title">How it <em>works</em></h2>
+<ol>
+<li><h3>A first chat</h3><p>Tell me about your business and what the site needs to do. In person around Brentwood, or on Teams.</p></li>
+<li><h3>I look and plan</h3><p>I go through your current site and the businesses you compete with, then show you a plan.</p></li>
+<li><h3>You check it</h3><p>I build the new site, and you check every page before it goes live.</p></li>
+<li><h3>It goes live</h3><p>I put it live, set up your Google Business Profile, and look after it if you&rsquo;d like me to.</p></li>
+</ol>
+</div>
+</section>
+
+<section data-side="websites" class="wb-prices" id="web-prices" aria-labelledby="web-prices-title">
+<div class="wrap">
+<h2 class="hb-h2" id="web-prices-title">Prices, <em>quoted once I&rsquo;ve seen your site</em></h2>
+<div class="plans plans-3">
+<div class="plan"><h3>One page</h3><p class="price"><span>from</span> &pound;250</p><p class="plan-sum">A single page that says what you do and how to get in touch.</p></div>
+<div class="plan"><h3>Four to six pages</h3><p class="price"><span>from</span> &pound;1,000</p><p class="plan-sum">Room for your services, about you and a contact page.</p></div>
+<div class="plan"><h3>Eight pages or more</h3><p class="price"><span>Price on request</span></p><p class="plan-sum">Bigger sites are quoted once I&rsquo;ve seen what you need.</p></div>
+</div>
+<div class="wb-extra">
+<div class="hb-fact"><h3>Google Business Profile set-up</h3><p class="hb-big">[PRICE]</p></div>
+<div class="hb-fact"><h3>Hosting and care</h3><p class="hb-big">[PRICE] a month</p></div>
+</div>
+</div>
+</section>
+
+<section data-side="websites" class="close" id="web-contact" aria-labelledby="web-contact-title">
+<div class="wrap">
+<h2 class="display center" id="web-contact-title">Tell me about <em>your website</em></h2>
+<p class="sub center">I read every message myself and reply by email. No obligation.</p>
+<form class="wb-form" id="wb-form" novalidate>
+<p class="wb-hp" aria-hidden="true"><label>Leave this empty <input type="text" id="wb-hp" name="company-website" tabindex="-1" autocomplete="off"></label></p>
+<div><label for="wb-name">Your name</label><input type="text" id="wb-name" autocomplete="name"></div>
+<div><label for="wb-email">Email</label><input type="email" id="wb-email" autocomplete="email"></div>
+<div><label for="wb-bname">Business name <span class="wb-opt">(optional)</span></label><input type="text" id="wb-bname" autocomplete="organization"></div>
+<div><label for="wb-site">Your website now <span class="wb-opt">(optional)</span></label><input type="text" id="wb-site" inputmode="url" placeholder="yourbusiness.co.uk"></div>
+<fieldset class="wide"><legend>What would you like? <span class="wb-opt">(optional)</span></legend>
+<div class="wb-checks">
+<label><input type="checkbox" name="want" value="Website rebuild">Website rebuild</label>
+<label><input type="checkbox" name="want" value="Google Business Profile">Google Business Profile</label>
+<label><input type="checkbox" name="want" value="Hosting and care">Hosting and care</label>
+</div></fieldset>
+<div class="wide"><label for="wb-note">Anything else? <span class="wb-opt">(optional)</span></label><textarea id="wb-note" rows="3" placeholder="e.g. more enquiries, or it looks out of date on a phone"></textarea></div>
+<button class="btn btn-dark wide" id="wb-send" type="submit">Send</button>
+<p class="wb-msg wide" id="wb-msg" role="status"></p>
+<p class="hb-privacy wide" style="margin:0">I&rsquo;ll only use your details to reply. See the <a class="textlink" href="privacy.html">privacy policy</a>.</p>
+<noscript><p class="wide">Or email <a href="mailto:matthew@mpai.site">matthew@mpai.site</a>.</p></noscript>
+</form>
+</div>
 </section>
 </main>
 
 <footer class="site"><div class="wrap">
 <div class="f-brand">
 <p class="brand-word">MPAI</p>
-<p>AI, set up for small businesses in Brentwood and surrounding areas.</p>
+<p>AI set-ups and websites for small businesses in Brentwood and surrounding areas.</p>
 </div>
 <ul class="f-links">
 <li><a href="how-it-works.html">How it works</a></li>
 <li><a href="jobs.html">The five jobs</a></li>
 <li><a href="pricing.html">Pricing</a></li>
+<li><a href="#websites">Websites</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="blog/">Blog</a></li>
 <li><a href="contact.html">Contact</a></li>
@@ -189,5 +346,7 @@
 </div>
 <script src="solutions.js?v=20261123" defer></script>
 <script src="home-ticket.js?v=20261123" defer></script>
+<script src="side.js?v=20261202" defer></script>
+<script src="websites.js?v=20261202" defer></script>
 </body>
 </html>

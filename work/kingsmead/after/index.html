@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kingsmead Colts Youth Football Club</title>
+<!-- Example project. Kingsmead Colts YFC is a made-up youth football club, drawn by MPAI to show a website rebuild.
+     The ground, teams, opponents, times and contact details are invented. The phone number is an Ofcom drama
+     number and the email uses the reserved .example domain.
+     The badge is simple shapes and the pitch is drawn in code (inline SVG). No photos of anyone, no outside fonts or scripts. -->
+<style>
+:root{--green:#1E5E3B;--green-2:#174A2E;--gold:#F3C13A;--paper:#F7F7F2;--ink:#18211B;--soft:#4E5A52;--line:#DCE2DA;--white:#fff;--wash:#E6F0E8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+header{background:var(--green);color:var(--white)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:78px}
+.club{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.club svg{width:50px;height:50px}
+.club b{display:block;font-weight:800;font-size:1.3rem;line-height:1.05;letter-spacing:-.01em}
+.club span{display:block;font-size:.8rem;color:#CFE3D5;letter-spacing:.04em}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 12px;text-decoration:none;font-weight:600;color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-line{border:2px solid var(--green);color:var(--green);background:var(--white)}
+.hero{background:var(--green);color:var(--white);padding:30px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-weight:800;font-size:clamp(2rem,3.6vw,3rem);line-height:1.06;margin:0 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:1.12rem;color:#DDEBE1;margin:0 0 22px;max-width:34em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.acts .btn-line{background:transparent;color:var(--white);border-color:#9BC2A8}
+.pitch{width:100%;height:auto;display:block;border-radius:14px}
+.jump{display:none}
+.info{padding:30px 0 50px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+h2{font-weight:800;font-size:1.25rem;margin:0 0 10px;color:var(--green-2);display:flex;align-items:center;gap:8px}
+h2 svg{width:22px;height:22px;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;padding-right:12px;white-space:nowrap}
+tr:first-child td{border-top:0}
+.fx{list-style:none;margin:0;padding:0}
+.fx li{padding:7px 0;border-top:1px solid var(--line);font-size:.96rem}
+.fx li:first-child{border-top:0}
+.fx b{display:block}
+.fx span{color:var(--soft);font-size:.9rem}
+.when{display:inline-block;background:var(--wash);color:var(--green-2);font-weight:700;font-size:.82rem;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+ol.steps{margin:0;padding-left:20px}
+ol.steps li{margin-bottom:6px}
+.kit{display:flex;gap:14px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.95rem}
+.kit svg{width:54px;height:54px;flex:none}
+footer{padding:24px 0;font-size:.9rem;color:var(--soft)}
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .pitch{display:none}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  header .wrap{min-height:66px;gap:10px}
+  .lg{display:none}
+  .club svg{width:42px;height:42px}.club b{font-size:1.1rem}
+  .hero{padding:18px 0 22px}
+  .lead{font-size:1rem;margin-bottom:16px}
+  .acts{display:none}
+  .jump{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .jump a{display:flex;align-items:center;gap:8px;min-height:54px;padding:0 14px;border-radius:12px;background:var(--white);color:var(--green-2);font-weight:800;text-decoration:none}
+  .jump a.join{background:var(--gold);color:var(--ink)}
+  .jump svg{width:20px;height:20px}
+  .info{padding:18px 0 40px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="badge" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#F3C13A"/><circle cx="30" cy="30" r="23" fill="#1E5E3B"/><path d="M16 26 30 36l14-10" fill="none" stroke="#F3C13A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 36 30 46l14-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m30 11 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="i-join" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z" fill="currentColor"/></symbol>
+</svg>
+
+<header><div class="wrap">
+<a class="club" href="#"><svg aria-hidden="true"><use href="#badge"/></svg><div><b>Kingsmead Colts</b><span>Youth Football Club</span></div></a>
+<nav aria-label="Main"><ul><li><a href="#training">Training</a></li><li><a href="#fixtures">Fixtures</a></li><li><a href="#join">How to join</a></li><li><a href="#kit">Kit</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<a class="btn btn-gold" href="#join">Join<span class="lg">&nbsp;the club</span></a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<h1>Football for girls and boys, <em>Under 7s to Under 16s</em></h1>
+<p class="lead">We train every week at Fernbrook Playing Fields. New players are always welcome to come and try a free session first.</p>
+<div class="acts"><a class="btn btn-gold" href="#join">How to join</a><a class="btn btn-line" href="#training">Training times</a></div>
+<div class="jump">
+<a href="#training"><svg aria-hidden="true"><use href="#i-clock"/></svg>Training</a>
+<a href="#fixtures"><svg aria-hidden="true"><use href="#i-cal"/></svg>Fixtures</a>
+<a class="join" href="#join"><svg aria-hidden="true"><use href="#i-join"/></svg>How to join</a>
+<a href="#kit"><svg aria-hidden="true"><use href="#i-shirt"/></svg>Kit</a>
+</div>
+</div>
+<svg class="pitch" viewBox="0 0 520 300" role="img" aria-label="Drawing of an empty football pitch with a goal">
+<rect width="520" height="300" fill="#2F7A4D"/>
+<g fill="#38875A"><rect y="0" width="520" height="40"/><rect y="80" width="520" height="40"/><rect y="160" width="520" height="40"/><rect y="240" width="520" height="40"/></g>
+<g fill="none" stroke="#fff" stroke-width="4" opacity=".9"><rect x="20" y="20" width="480" height="260"/><path d="M260 20v260"/><circle cx="260" cy="150" r="46"/><rect x="20" y="85" width="62" height="130"/><rect x="438" y="85" width="62" height="130"/></g>
+<g stroke="#fff" stroke-width="5" fill="none"><path d="M500 118h14v64h-14"/></g>
+<circle cx="260" cy="150" r="5" fill="#fff"/>
+<circle cx="330" cy="176" r="11" fill="#fff"/><path d="m330 168 5 4-2 6h-6l-2-6z" fill="#18211B"/>
+</svg>
+</div></section>
+
+<section class="info"><div class="wrap grid">
+<div class="panel" id="training">
+<h2><svg aria-hidden="true"><use href="#i-clock"/></svg>Training times</h2>
+<table>
+<tr><td>Under 7s and 8s</td><td>Saturday 9:00 to 10:00am</td></tr>
+<tr><td>Under 9s and 10s</td><td>Tuesday 6:00 to 7:00pm</td></tr>
+<tr><td>Under 11s and 12s</td><td>Wednesday 6:00 to 7:15pm</td></tr>
+<tr><td>Under 13s to 16s</td><td>Thursday 6:30 to 8:00pm</td></tr>
+<tr><td>Girls Under 9s to 13s</td><td>Monday 5:30 to 6:30pm</td></tr>
+</table>
+</div>
+<div class="panel" id="fixtures">
+<h2><svg aria-hidden="true"><use href="#i-cal"/></svg>This weekend</h2>
+<span class="when">Saturday 5 December</span>
+<ul class="fx">
+<li><b>Under 9s v Brookfield Juniors</b><span>Home, 10:00am kick-off</span></li>
+<li><b>Under 11s v Hollins Wood</b><span>Away, 10:30am kick-off</span></li>
+<li><b>Under 13s v Larch Lane Youth</b><span>Home, 11:00am kick-off</span></li>
+</ul>
+</div>
+<div class="panel" id="join">
+<h2><svg aria-hidden="true"><use href="#i-join"/></svg>How to join</h2>
+<ol class="steps"><li>Come to a free taster session at your child&rsquo;s training time.</li><li>Fill in the short joining form online.</li><li>We&rsquo;ll order kit and add you to the team group.</li></ol>
+<div class="kit" id="kit"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 8 8 15l5 12 5-2v27h24V25l5 2 5-12-12-7a10 10 0 0 1-20 0z" fill="#1E5E3B"/><path d="M20 8a10 10 0 0 0 20 0" fill="none" stroke="#F3C13A" stroke-width="3"/></svg><div><b>Kit:</b> green shirt, gold shorts, green socks. Ordered through the club when you join.</div></div>
+</div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">Kingsmead Colts YFC, Fernbrook Playing Fields. <a href="tel:01632960001">01632 960001</a> &middot; <a href="mailto:info@kingsmeadcolts.example">info@kingsmeadcolts.example</a><br>Example site made by MPAI. Kingsmead Colts YFC is not a real club.</div></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>KINGSMEAD COLTS YOUTH FOOTBALL CLUB</title>
+<!-- Example project: the "before" version. Kingsmead Colts YFC is a made-up youth football club, drawn by MPAI to show
+     what a hard-to-use club site looks like before a rebuild. Fixed width with no phone layout (no viewport tag),
+     a big banner first, training times not on the page, old fixtures and no clear way to join.
+     The badge is simple shapes and the "pitch" banner is drawn with CSS. No photos of anyone, no outside fonts or scripts. -->
+<style>
+body{margin:0;background:#E9E9E9;font:15px/1.6 Arial,Helvetica,sans-serif;color:#555}
+#page{width:980px;margin:0 auto;background:#fff}
+#top{height:150px;display:flex;align-items:center;justify-content:center;background:#fff}
+#top svg{width:110px;height:110px}
+#bar{height:60px;background:#222;position:relative}
+#bar i{position:absolute;right:26px;top:16px;width:36px;height:4px;background:#fff;box-shadow:0 10px 0 #fff,0 20px 0 #fff}
+#banner{height:430px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.0) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.15) 100%),
+    linear-gradient(176deg,transparent 0 58%,rgba(255,255,255,.85) 58.4% 59.6%,transparent 60%),
+    repeating-linear-gradient(90deg,#4E8A3C 0 70px,#5A974A 70px 140px);
+  filter:blur(1.5px) saturate(.8)}
+#banner:before{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(#9DB3A6,#7A9A84);filter:blur(6px)}
+#card{margin:-40px 30px 0;position:relative;background:#F4F4F4;border-top:4px solid #1E5E3B;padding:28px 34px 34px}
+h1{margin:0 0 14px;font:bold 46px/1.05 "Arial Narrow",Arial,sans-serif;color:#333;text-transform:uppercase;letter-spacing:-.5px}
+p{margin:0 0 12px}
+h2{font:bold 22px Arial;color:#333;margin:26px 0 8px;text-transform:uppercase}
+.news{border-top:1px solid #ddd;padding:10px 0}
+.news b{color:#1E5E3B}
+a{color:#1E5E3B}
+#foot{background:#222;color:#999;font-size:12px;padding:18px 30px;margin-top:30px}
+</style>
+</head>
+<body>
+<div id="page">
+<div id="top"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#F3C13A"/><circle cx="30" cy="30" r="23" fill="#1E5E3B"/><path d="M16 26 30 36l14-10" fill="none" stroke="#F3C13A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 36 30 46l14-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m30 11 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></svg></div>
+<div id="bar"><i></i></div>
+<div id="banner"></div>
+<div id="card">
+<h1>Kingsmead Colts Youth Football Club.</h1>
+<p>Fernbrook Playing Fields, Kingsmead.<br>(Please note this is a no smoking site)</p>
+<p>Club Colours: green shirts, gold shorts, green socks.</p>
+<p>Kingsmead Colts provides coaching and league football for boys and girls. For information on training please contact your team manager. Membership enquiries should be directed to the club secretary via the Contact page. Please note we may not be able to reply during the summer break.</p>
+<h2>Fixtures</h2>
+<p>Fixtures for the 2022/23 season can be downloaded here: <a href="#">fixtures_2022-23_FINAL_v3.pdf</a></p>
+<h2>Club News</h2>
+<div class="news"><b>June 2023</b> - Presentation evening photos now up on the Gallery page!</div>
+<div class="news"><b>April 2023</b> - Under 12s through to the cup semi final. Well done all.</div>
+<div class="news"><b>January 2023</b> - New kit supplier for next season, details to follow.</div>
+</div>
+<div id="foot">&copy; Kingsmead Colts YFC 2019 | Secretary: 01632 960001 | <a href="mailto:info@kingsmeadcolts.example" style="color:#999">info@kingsmeadcolts.example</a> | Site last updated 2023<br>Example site made by MPAI. Kingsmead Colts YFC is not a real club.</div>
+</div>
+</body>
+</html>

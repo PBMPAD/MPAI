@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ashcombe Homes: sales, lettings and property management in Ashcombe</title>
+<!-- Example project. Ashcombe Homes is a made-up estate agent, drawn by MPAI to show a website rebuild.
+     The town, streets, prices and listings are invented. The phone number is an Ofcom drama number and the
+     email uses the reserved .example domain, so neither reaches a real person.
+     Every picture on this page is drawn in code (inline SVG). No photos, no outside fonts or scripts. -->
+<style>
+:root{--slate:#24364B;--slate-2:#33495F;--brass:#B8862F;--brass-ink:#7A5716;--cream:#FBF8F3;--sand:#EFE8DC;--ink:#1E2630;--soft:#55606C;--line:#E2DACB;--sage:#8FA89A;--white:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--slate);margin-right:auto}
+.logo svg{width:38px;height:38px}
+.logo b{font:700 1.4rem/1 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.logo span{display:block;font:600 .68rem/1 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-ink);margin-top:4px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 12px;text-decoration:none;font-weight:600;font-size:.98rem;color:var(--slate)}
+.tel{font-weight:700;color:var(--slate);text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap}
+.btn-main{background:var(--slate);color:var(--white)}
+.btn-line{border:2px solid var(--slate);color:var(--slate);background:var(--white)}
+.btn svg{width:18px;height:18px}
+.hero{padding:44px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);margin:0 0 12px}
+h1{font:700 clamp(2.1rem,3.6vw,3.1rem)/1.08 Georgia,"Times New Roman",serif;color:var(--slate);margin:0 0 16px;letter-spacing:-.01em}
+.lead{font-size:1.15rem;color:var(--soft);margin:0 0 24px;max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{padding:0 18px}
+.street{width:100%;height:auto;display:block;border-radius:16px}
+.listings{padding:8px 0 56px}
+.l-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+h2{font:700 1.6rem/1.2 Georgia,serif;color:var(--slate);margin:0}
+.l-head a{font-weight:700;color:var(--slate)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card svg{display:block;width:100%;height:auto}
+.c-body{padding:14px 16px 16px}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--sand);color:var(--slate)}
+.tag.let{background:#DCE8E1;color:#25513A}
+.tag.offer{background:#F3E4C8;color:var(--brass-ink)}
+.price{font:700 1.35rem/1.2 Georgia,serif;color:var(--slate);margin:8px 0 2px}
+.addr{margin:0;color:var(--ink)}
+.meta{margin:4px 0 0;font-size:.92rem;color:var(--soft)}
+.ways{background:var(--slate);color:var(--white);padding:40px 0}
+.ways .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ways h3{font:700 1.2rem/1.2 Georgia,serif;margin:0 0 6px}
+.ways p{margin:0;color:#D5DEE7}
+footer{padding:26px 0;font-size:.9rem;color:var(--soft)}
+.dock{display:none}
+.call-sm{display:none;width:48px;height:48px;border-radius:8px;align-items:center;justify-content:center;background:var(--slate);color:var(--white)}
+.call-sm svg{width:22px;height:22px}
+@media (max-width:900px){
+  nav,.tel-d{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .street{display:none}
+  .cards{grid-template-columns:1fr}
+  .ways .wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  header .wrap{min-height:64px;gap:10px}
+  .logo svg{width:32px;height:32px}.logo b{font-size:1.2rem}
+  .h-book{display:none}
+  .call-sm{display:inline-flex}
+  .hero{padding:26px 0 18px}
+  .acts .btn{flex:1 1 100%}
+  .acts .btn-line{display:none}
+  .eyebrow{font-size:.75rem;margin-bottom:8px}
+  h1{font-size:1.85rem;margin-bottom:10px}
+  .lead{font-size:1rem;margin-bottom:16px}
+  .listings{padding-top:0}
+  .l-head{margin-bottom:10px}.l-head h2{font-size:1.3rem}.l-head a{font-size:.9rem}
+  .cards{gap:12px}
+  .card{display:grid;grid-template-columns:120px minmax(0,1fr)}
+  .card svg{height:100%;object-fit:cover}
+  .c-body{padding:10px 12px}
+  .price{font-size:1.15rem;margin-top:4px}
+  .addr,.meta{font-size:.9rem}
+  .dock{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px;z-index:5}
+  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none;color:var(--slate);background:var(--sand)}
+  .dock a.main{background:var(--slate);color:var(--white)}
+  .dock svg{width:20px;height:20px;margin-bottom:2px}
+  body{padding-bottom:80px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10v11h6v-6h6v6h6V10z"/></symbol>
+</svg>
+
+<header><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#24364B"/><path d="M8 22 20 11l12 11" fill="none" stroke="#B8862F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21v9h14v-9" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><div><b>Ashcombe Homes</b><span>Sales &middot; Lettings &middot; Management</span></div></a>
+<nav aria-label="Main"><ul><li><a href="#">Buy</a></li><li><a href="#">Rent</a></li><li><a href="#">Landlords</a></li><li><a href="#">About us</a></li></ul></nav>
+<a class="tel tel-d" href="tel:01632960000">01632 960000</a>
+<a class="btn btn-main h-book" href="#">Book a valuation</a>
+<a class="call-sm" href="tel:01632960000" aria-label="Call 01632 960000"><svg><use href="#i-phone"/></svg></a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">Ashcombe, Essex, and the villages around it</p>
+<h1>Selling or letting in Ashcombe? Talk to people who live here.</h1>
+<p class="lead">Sales, lettings and property management from one local team, from the first viewing to handing over the keys.</p>
+<div class="acts">
+<a class="btn btn-main" href="#"><svg><use href="#i-key"/></svg>Book a free valuation</a>
+<a class="btn btn-line" href="tel:01632960000"><svg><use href="#i-phone"/></svg>Call 01632 960000</a>
+<a class="btn btn-line" href="mailto:hello@ashcombe.example"><svg><use href="#i-chat"/></svg>Send a message</a>
+</div>
+</div>
+<svg class="street" viewBox="0 0 560 330" role="img" aria-label="Drawing of a row of houses on a quiet street">
+<rect width="560" height="330" fill="#E9EFEA"/>
+<circle cx="470" cy="70" r="34" fill="#F3E4C8"/>
+<rect y="262" width="560" height="68" fill="#CFC6B6"/>
+<rect y="256" width="560" height="8" fill="#B9AF9C"/>
+<g><path d="M30 150 95 100l65 50v106H30z" fill="#F7F2E8"/><path d="M22 154 95 96l73 58" fill="none" stroke="#24364B" stroke-width="8" stroke-linejoin="round"/><rect x="80" y="206" width="30" height="50" fill="#24364B"/><rect x="48" y="168" width="24" height="24" fill="#8FA89A"/><rect x="120" y="168" width="24" height="24" fill="#8FA89A"/></g>
+<g><path d="M182 132 262 78l80 54v124H182z" fill="#E6D3B0"/><path d="M172 137 262 72l90 65" fill="none" stroke="#33495F" stroke-width="8" stroke-linejoin="round"/><rect x="245" y="200" width="34" height="56" fill="#B8862F"/><rect x="200" y="150" width="30" height="30" fill="#fff"/><rect x="294" y="150" width="30" height="30" fill="#fff"/><rect x="200" y="205" width="30" height="30" fill="#fff"/><rect x="294" y="205" width="30" height="30" fill="#fff"/></g>
+<g><path d="M364 160 440 112l76 48v96H364z" fill="#F7F2E8"/><path d="M356 164 440 106l84 58" fill="none" stroke="#24364B" stroke-width="8" stroke-linejoin="round"/><rect x="424" y="208" width="30" height="48" fill="#24364B"/><rect x="382" y="178" width="26" height="24" fill="#8FA89A"/><rect x="472" y="178" width="26" height="24" fill="#8FA89A"/></g>
+<g fill="#6F8F7D"><circle cx="172" cy="236" r="16"/><circle cx="352" cy="240" r="12"/><circle cx="536" cy="236" r="16"/></g>
+</svg>
+</div></section>
+
+<section class="listings"><div class="wrap">
+<div class="l-head"><h2>New this week</h2><a href="#">All homes for sale and to let</a></div>
+<div class="cards">
+<article class="card">
+<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#E9EFEA"/><rect y="180" width="400" height="40" fill="#CFC6B6"/><path d="M110 110 200 50l90 60v70H110z" fill="#F7F2E8"/><path d="M100 114 200 44l100 70" fill="none" stroke="#24364B" stroke-width="9" stroke-linejoin="round"/><rect x="185" y="130" width="30" height="50" fill="#24364B"/><rect x="132" y="124" width="30" height="28" fill="#8FA89A"/><rect x="238" y="124" width="30" height="28" fill="#8FA89A"/></svg>
+<div class="c-body"><span class="tag">For sale</span><p class="price">&pound;425,000</p><p class="addr">3 bed semi-detached, Orchard Rise</p><p class="meta">Added 1 December</p></div>
+</article>
+<article class="card">
+<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#EEE8DD"/><rect y="180" width="400" height="40" fill="#CFC6B6"/><rect x="120" y="60" width="160" height="120" fill="#E6D3B0"/><path d="M110 64h180" stroke="#33495F" stroke-width="10"/><g fill="#fff"><rect x="140" y="80" width="28" height="26"/><rect x="186" y="80" width="28" height="26"/><rect x="232" y="80" width="28" height="26"/><rect x="140" y="122" width="28" height="26"/><rect x="232" y="122" width="28" height="26"/></g><rect x="186" y="130" width="28" height="50" fill="#B8862F"/></svg>
+<div class="c-body"><span class="tag let">To let</span><p class="price">&pound;1,350 pcm</p><p class="addr">2 bed flat, Mill Lane</p><p class="meta">Added 30 November</p></div>
+</article>
+<article class="card">
+<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#E4EAEF"/><rect y="180" width="400" height="40" fill="#CFC6B6"/><path d="M90 120 160 74l70 46v60H90z" fill="#F7F2E8"/><path d="M82 124 160 68l78 56" fill="none" stroke="#24364B" stroke-width="9" stroke-linejoin="round"/><rect x="230" y="108" width="90" height="72" fill="#F7F2E8"/><path d="M226 110h98" stroke="#24364B" stroke-width="8"/><rect x="146" y="136" width="28" height="44" fill="#24364B"/><rect x="252" y="128" width="46" height="26" fill="#8FA89A"/><circle cx="350" cy="160" r="20" fill="#6F8F7D"/></svg>
+<div class="c-body"><span class="tag offer">Under offer</span><p class="price">&pound;315,000</p><p class="addr">2 bed cottage, Church Walk</p><p class="meta">Updated 29 November</p></div>
+</article>
+</div>
+</div></section>
+
+<section class="ways"><div class="wrap">
+<div><h3>Thinking of selling?</h3><p>Book a free valuation and we&rsquo;ll tell you what your home could sell for, and why.</p></div>
+<div><h3>Letting a home?</h3><p>Choose tenant-find only, or full management with rent collected and repairs sorted.</p></div>
+<div><h3>Looking to buy or rent?</h3><p>Every home we have is on this site, updated the day it changes.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Ashcombe Homes, High Street, Ashcombe. <a href="tel:01632960000">01632 960000</a> &middot; <a href="mailto:hello@ashcombe.example">hello@ashcombe.example</a><br>Example site made by MPAI. Ashcombe Homes is not a real business.</div></footer>
+
+<nav class="dock" aria-label="Quick contact">
+<a href="tel:01632960000"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+<a href="mailto:hello@ashcombe.example"><svg aria-hidden="true"><use href="#i-chat"/></svg>Message</a>
+<a class="main" href="#"><svg aria-hidden="true"><use href="#i-key"/></svg>Valuation</a>
+</nav>
+</body>
+</html>
