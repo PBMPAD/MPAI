@@ -42,3 +42,11 @@ document.addEventListener('DOMContentLoaded',function(){
   jobs();
   if(mq.addEventListener)mq.addEventListener('change',jobs);
 });
+document.addEventListener('DOMContentLoaded',function(){
+  var d=document.querySelector('details.nav-call');if(!d)return;
+  var close=function(){d.open=false};
+  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){close();d.querySelector('summary').focus()}});
+  d.querySelector('.call-menu').addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(close,0)});
+  d.addEventListener('toggle',function(){if(d.open)document.documentElement.classList.remove('nav-open')});
+});
