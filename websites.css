@@ -162,7 +162,7 @@ html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-was
     background:
       linear-gradient(180deg,rgba(243,234,221,0) 62%,#F3EADD 97%) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
       linear-gradient(90deg,#F3EADD 0%,rgba(243,234,221,.92) 40%,rgba(243,234,221,.5) 54%,rgba(243,234,221,0) 66%) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
-      url(images/hero-web.webp) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
+      url(images/hero-web.webp?v=2) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
       #F3EADD;
     padding-bottom:calc(150px + var(--radius))}
   .wb-hero .hb-lead{max-width:40ch}
@@ -172,7 +172,7 @@ html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-was
     padding-top:calc(var(--bh) + var(--bt) - 10px);
     background:
       linear-gradient(180deg,rgba(243,234,221,0) calc(var(--bh) + var(--bt) - 90px),#F3EADD calc(var(--bh) + var(--bt) - 15px)),
-      url(images/hero-web.webp) right -2vw top var(--bt)/var(--bw) auto no-repeat,
+      url(images/hero-web.webp?v=2) right -2vw top var(--bt)/var(--bw) auto no-repeat,
       #F3EADD}
 }
 
