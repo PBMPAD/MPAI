@@ -48,7 +48,7 @@ main>section.hb-hero.wb-hero{background:var(--navy);padding-top:calc(100px + cla
 main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));background:var(--paper);border-radius:var(--radius) var(--radius) 0 0;padding-top:clamp(40px,5vw,64px)}
 .wb-h2{margin-bottom:.3em}
 .wb-sub{margin:0 0 28px;color:var(--soft);max-width:60ch}
-[id^="web-"]{scroll-margin-top:110px}
+[id^="web-"]{scroll-margin-top:0}
 
 /* Before-and-after case study. To add a third, copy one <article class="ba-case"> block and change the names. */
 .ba-case{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,30px);margin-bottom:24px}

@@ -8,6 +8,10 @@
   var cta=document.querySelector("header.site .nav-cta");
   var ctas={ai:cta&&{href:cta.getAttribute("href"),html:cta.innerHTML},
             websites:{href:"#web-contact",html:'<span class="cta-full">Talk to me about a website</span><span class="cta-short" aria-hidden="true">Get in touch</span>'}};
+  // The menu follows the side too. Websites has no pages of its own, so its links jump down this page.
+  var nav=document.querySelector("#site-nav ul");
+  var navs={ai:nav&&nav.innerHTML,
+            websites:'<li><a href="#web-work">Before and after</a></li><li><a href="#web-how">How it works</a></li><li><a href="#web-prices">Prices</a></li><li><a href="about.html">About</a></li><li><a href="blog/">Blog</a></li>'};
   var cur=null;
 
   function fromHash(){
@@ -29,6 +33,7 @@
     });
     document.title=titles[side];
     if(cta&&ctas[side]){cta.setAttribute("href",ctas[side].href);cta.innerHTML=ctas[side].html;}
+    if(nav&&navs[side]) nav.innerHTML=navs[side];
     if(fade){root.classList.remove("side-in");void root.offsetWidth;root.classList.add("side-in");}
     return true;
   }
