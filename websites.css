@@ -1,0 +1,179 @@
+/* Websites side palette (02/12/26). Same layout, type and navy as the AI side; only the accent changes.
+   AI side: teal and mint (cool). Websites side: apricot (warm), so the switch makes an obvious change.
+   Neutrals are tinted towards the accent (warm paper, lines and body text). Checked contrast:
+   navy on apricot 9.6:1, apricot on navy 9.6:1, apricot-ink on warm paper 5.6:1, warm-soft on warm paper 6.6:1.
+   The shared tokens are swapped here, so every rule that uses them follows without its own override. */
+html[data-side="websites"] main>[data-side="websites"],
+html[data-side="websites"] header.site,
+html[data-side="websites"] footer.site{
+  --mint:var(--apricot);--mint-wash:var(--apricot-wash);--teal:var(--apricot-deep);--teal-ink:var(--apricot-ink);
+  --paper:var(--warm-paper);--line:var(--warm-line);--soft:var(--warm-soft);--on-navy-soft:#CBBFAE}
+html[data-side="websites"] .sheet{background:
+  radial-gradient(120% 70% at 25% 100%,#5B3B2A 0 30%,transparent 30.5%) center bottom/100% 640px no-repeat,
+  radial-gradient(90% 60% at 85% 100%,#8C5B33 0 34%,transparent 34.5%) center bottom/100% 640px no-repeat,
+  linear-gradient(to bottom,var(--warm-paper) 0,#F6EBDD 28%,#F3D4AC 52%,#D99A55 70%,#3E2E2B 86%,var(--navy) 100%) center bottom/100% 640px no-repeat,
+  var(--warm-paper)}
+html[data-side="websites"] footer.site{background:linear-gradient(to bottom,rgba(224,150,62,0),rgba(110,70,40,.75) 36px,rgba(15,27,45,.92) 80px)}
+html[data-side="websites"] .wb-hero .side-opt:hover{background:rgba(242,182,109,.16)}
+
+/* Home: the two sides (AI and Websites) and the Websites side itself. Loaded after site.css and home.css.
+   Each section in <main> carries data-side="ai" or data-side="websites". A small script in the <head> sets
+   html[data-side] from the address (#ai, #websites, or an id starting "web-") before the page draws,
+   so the right side shows straight away. Without JavaScript both sides show, one after the other. */
+html.js[data-side="ai"] main>[data-side="websites"],
+html.js[data-side="websites"] main>[data-side="ai"]{display:none}
+@media (prefers-reduced-motion:no-preference){
+  html.side-in main>[data-side]{animation:side-in .18s ease-out}
+  @keyframes side-in{from{opacity:0}to{opacity:1}}
+}
+
+/* The switch in the hero: bigger, on navy */
+.hb-hero .side-switch{background:rgba(238,243,248,.08);border-color:rgba(238,243,248,.28);padding:4px;margin:0 0 26px}
+.hb-hero .side-opt{min-height:52px;padding:0 26px;font-size:1.08rem;color:var(--on-navy)}
+.hb-hero .side-opt:hover{background:rgba(127,216,207,.16)}
+.hb-hero .side-opt[aria-pressed="true"]{color:var(--navy)}
+.hb-hero .side-opt:focus-visible{outline-color:var(--mint)}
+.side-ask{font-family:var(--label);font-weight:600;font-size:.92rem;letter-spacing:.04em;color:var(--on-navy-soft);margin:0 0 10px}
+@media (max-width:560px){.hb-hero .side-switch{display:grid;grid-template-columns:1fr 1fr;width:100%}.hb-hero .side-opt{padding:0 12px}}
+
+/* Websites hero: same navy first screen as the AI side, without the desk photo */
+main>section.hb-hero.wb-hero{background:var(--navy);padding-top:calc(100px + clamp(36px,5vw,68px));padding-bottom:calc(64px + var(--radius))}
+.wb-hero h1 em{display:block}
+.wb-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.btn-mint{background:var(--mint);color:var(--navy)}
+.btn-mint:hover{background:var(--on-navy)}
+@media (max-width:640px){main>section.hb-hero.wb-hero{padding-top:calc(100px + 28px);padding-bottom:calc(36px + var(--radius))}}
+
+/* Light sheet pulled up over the navy, as on the AI side */
+main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));background:var(--paper);border-radius:var(--radius) var(--radius) 0 0;padding-top:clamp(40px,5vw,64px)}
+.wb-h2{margin-bottom:.3em}
+.wb-sub{margin:0 0 28px;color:var(--soft);max-width:60ch}
+[id^="web-"]{scroll-margin-top:110px}
+
+/* Before-and-after case study. To add a third, copy one <article class="ba-case"> block and change the names. */
+.ba-case{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,30px);margin-bottom:24px}
+.ba-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:6px}
+.ba-head h3{font-size:1.3rem;margin:0}
+.ba-cap{margin:0 0 18px;color:var(--ink)}
+.ba-pair{display:grid;grid-template-columns:minmax(0,3.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.ba-pair figure{margin:0}
+.ba-pair figcaption{font-size:.92rem;color:var(--soft);margin-top:8px}
+.ba-tag-ex{display:inline-block;font-family:var(--label);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);border:1.5px solid var(--line);border-radius:999px;padding:2px 11px}
+
+/* The slider: "before" underneath, "after" on top, cut from the left at the handle. A native range input,
+   stretched over both, does the work, so mouse, touch and arrow keys all work with no library. */
+.ba-view{--pos:50%;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--line);aspect-ratio:var(--ar,16/10);isolation:isolate}
+.ba-view.is-phone{--ar:390/760}
+.ba-view picture,.ba-view img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba-view img{object-fit:cover;object-position:top}
+.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100vh}
+.ba-range::-moz-range-thumb{width:2px;height:100vh;border:0}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--white);box-shadow:0 0 0 1px rgba(15,27,45,.35);z-index:2;pointer-events:none}
+.ba-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6 3 12l6 6M15 6l6 6-6 6' fill='none' stroke='%23EEF3F8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;border:3px solid var(--white);box-shadow:0 6px 16px -6px rgba(15,27,45,.6)}
+.ba-range:focus-visible+.ba-handle::after{outline:3px solid var(--teal-ink);outline-offset:3px}
+.ba-label{position:absolute;top:10px;z-index:2;pointer-events:none;font-family:var(--label);font-weight:600;font-size:.82rem;line-height:1;padding:6px 10px;border-radius:999px;background:var(--navy);color:var(--on-navy)}
+.ba-label.b{left:10px}
+.ba-label.a{right:10px;background:var(--mint);color:var(--navy)}
+.ba-ex{position:absolute;left:10px;bottom:10px;z-index:2;pointer-events:none;font-family:var(--label);font-weight:600;font-size:.76rem;line-height:1;padding:6px 10px;border-radius:999px;background:var(--white);color:var(--navy);box-shadow:0 1px 4px rgba(15,27,45,.25)}
+.ba-view.is-phone .ba-label{font-size:.74rem;padding:5px 8px}
+@media (max-width:640px){
+  .ba-pair{grid-template-columns:minmax(0,1fr)}
+  .ba-pair .ba-desk{display:none}           /* phones see the phone pair, where most of the change shows */
+  .ba-view.is-phone{max-width:360px;margin:0 auto;aspect-ratio:390/600}
+}
+
+/* What you get, How it works, Price */
+.wb-get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.wb-get li{list-style:none}
+.wb-get{padding:0}
+.wb-steps{margin-top:26px}
+.wb-steps ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wb-prices .plans{margin-top:26px}
+.wb-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px;margin:20px auto 0}
+.wb-extra .hb-fact{text-align:center}
+.wb-extra .hb-big{font-size:1.9rem}
+@media (max-width:980px){.wb-get{grid-template-columns:minmax(0,1fr)}.wb-steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wb-steps ol{grid-template-columns:minmax(0,1fr)}.wb-steps li p{display:block !important}.wb-extra{grid-template-columns:minmax(0,1fr)}}
+
+/* Get in touch */
+.wb-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;max-width:760px;margin:26px auto 0;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.wb-form .wide{grid-column:1/-1}
+.wb-form label,.wb-form legend{display:block;font-family:var(--label);font-weight:600;color:var(--navy);margin-bottom:6px}
+.wb-form input[type=text],.wb-form input[type=email],.wb-form textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:50px}
+.wb-form textarea{min-height:110px;resize:vertical}
+.wb-form input:focus-visible,.wb-form textarea:focus-visible{outline:3px solid var(--teal-ink);outline-offset:1px;border-color:var(--teal-ink)}
+.wb-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.wb-checks{display:flex;flex-wrap:wrap;gap:10px}
+.wb-checks label{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;margin:0;font-weight:500;color:var(--ink);cursor:pointer}
+.wb-checks input{width:20px;height:20px;accent-color:var(--teal-ink);margin:0}
+.wb-opt{font-weight:400;color:var(--soft)}
+.wb-form .btn{justify-self:start}
+.wb-msg{margin:0;font-size:1rem;color:var(--soft)}
+.wb-msg.err{color:#A3261B}
+.wb-hp{position:absolute;left:-9999px}
+@media (max-width:640px){.wb-form{grid-template-columns:minmax(0,1fr);padding:18px 16px}.wb-form .btn{justify-self:stretch}}
+.wb-form{text-align:left}
+
+/* Websites hero picture (wide screens only): the two "after" examples, in a browser and a phone frame */
+.wb-art{display:none}
+@media (min-width:981px){
+  .wb-hero .wrap{position:relative}
+  .wb-hero .hb-lead{max-width:40ch}
+  .wb-art{display:block;position:absolute;right:32px;top:50%;width:min(46%,520px);transform:translateY(-46%)}
+  .wb-browser{background:#EFE6DA;border-radius:14px;padding:26px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);position:relative;overflow:hidden}
+  .wb-dots{position:absolute;top:9px;left:12px;display:flex;gap:6px}
+  .wb-dots i{width:9px;height:9px;border-radius:50%;background:#CDBBA4}
+  .wb-browser img{display:block;width:100%;height:auto}
+  .wb-phone{position:absolute;right:-14px;bottom:-40px;width:31%;border-radius:22px;border:6px solid #0A1220;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.8);aspect-ratio:390/760}
+  .wb-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+}
+
+/* Home on phones: one switch at a time. While the hero switch is on screen the header shows its usual button;
+   once the hero scrolls away, the header switch takes the button's place in the same row, so nothing moves. */
+@media (max-width:560px){
+  .home header.site .wrap{padding-bottom:0}
+  .home header.site .side-switch{order:1;width:auto;margin:0 4px 0 0;display:inline-flex}
+  .home header.site .side-opt{padding:0 12px;min-height:44px}
+  html.hero-switch-on .home header.site .side-switch{display:none}
+  html:not(.hero-switch-on) .home .nav-cta{display:none}
+  html:not(.js) .home header.site .side-switch{display:none}
+}
+
+/* Websites side in light mode (02/12/26). The AI side stays dark (navy first screen and frame); the Websites side
+   is light from top to bottom: warm paper, navy text, apricot as the accent. Apricot is too pale for text on a
+   light background, so text accents use apricot-ink (5.6:1) and the main button is navy. */
+html[data-side="websites"] body{background:#E9DDCB}
+html[data-side="websites"] .sheet{background:
+  radial-gradient(120% 70% at 25% 100%,#E3C69F 0 30%,transparent 30.5%) center bottom/100% 640px no-repeat,
+  radial-gradient(90% 60% at 85% 100%,#EAD3B2 0 34%,transparent 34.5%) center bottom/100% 640px no-repeat,
+  linear-gradient(to bottom,var(--warm-paper) 0,#F7EEE2 40%,#F1E1CA 75%,#ECD7BA 100%) center bottom/100% 640px no-repeat,
+  var(--warm-paper)}
+
+/* Hero: light sand instead of navy */
+main>section.hb-hero.wb-hero{background:#F3EADD;color:var(--ink);box-shadow:0 -600px 0 #F3EADD}
+.wb-hero h1{color:var(--navy)}
+.wb-hero h1 em{color:var(--apricot-ink)}
+.wb-hero .hb-eyebrow{color:var(--apricot-ink)}
+.wb-hero .hb-lead{color:var(--warm-soft)}
+.wb-hero .side-ask{color:var(--warm-soft)}
+.wb-hero .hb-see a{color:var(--navy);text-decoration-color:var(--apricot-deep)}
+.wb-hero .hb-see a:hover{color:var(--apricot-ink)}
+.wb-hero :focus-visible{outline-color:var(--apricot-ink)}
+.wb-hero .btn-mint{background:var(--navy);color:var(--on-navy);box-shadow:0 10px 24px -12px rgba(15,27,45,.6)}
+.wb-hero .btn-mint:hover{background:var(--apricot-ink);color:#fff}
+.wb-hero .side-switch{background:var(--white);border-color:var(--warm-line)}
+.wb-hero .side-opt{color:var(--ink)}
+html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-wash)}
+.wb-hero .side-opt[aria-pressed="true"]{color:var(--navy)}
+@media (min-width:981px){
+  .wb-browser{box-shadow:0 30px 60px -34px rgba(60,40,20,.45)}
+  .wb-phone{box-shadow:0 30px 50px -26px rgba(60,40,20,.55)}
+}
+
+/* The light sheet below the hero, a shade lighter so the rounded edge still shows */
+main>section.wb-zone{box-shadow:0 -1px 0 var(--warm-line)}
+
+/* Footer: navy text on the warm foot of the page */
+html[data-side="websites"] footer.site{--on-navy:var(--navy);--on-navy-soft:var(--warm-soft);--mint:var(--apricot-ink);background:none}

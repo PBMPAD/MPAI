@@ -5,6 +5,9 @@ Open this folder in Claude Code and say: "Read BRIEF.md and continue from Next c
 ## What MPAI is
 Bespoke Claude set-ups for small businesses. Simple to use, no AI experience needed, gets work done. Founder: Matthew Price, a chartered surveyor who automated his own working day first. The site never names his employer.
 
+## Showing a change of look (rule, 02/12/26)
+Any significant change to how the site looks (colours, light or dark, layout, type, hero) must be shown to Matthew as a before and after, with the AI side and the Websites side next to each other, before it is called done. Run: node tools/compare-sides.js <before-commit> <out-folder>. It writes compare-desktop.png and compare-phone.png (rows: before and after; columns: AI side and Websites side). Send both.
+
 ## Who it's for
 Any small business owner who isn't technical and is busy. Reading level: plain English, no jargon, no hype.
 
@@ -29,10 +32,11 @@ Home, How it works, About, Contact, plus Thanks (after the form).
 - Accessible: keyboard focus visible, labels on every field, works at phone width, respects reduced motion.
 
 ## Search engines
+(02/12/26: the _headers file only works on Netlify. On GitHub Pages the thanks page relies on its own robots meta tag.)
 The site is currently hidden from search engines (a noindex meta tag on every page and a `_headers` file). To launch publicly: remove the robots meta tag from each page and delete `_headers`, then redeploy.
 
 ## Hosting
-Static files on Netlify (free). The form uses Netlify Forms (data-netlify="true"), with email notifications to matthew@mpai.site set in the Netlify dashboard. Domain mpai.site pointed at Netlify once registered.
+Static files on GitHub Pages, served from the main branch, custom domain mpai.site (CNAME). The domain name is managed at Netlify. Forms post to Formspree (FORM_ACTION in solutions.js), with email notifications to Matthew set in the Formspree dashboard. Work on a branch and merge by pull request; never push straight to main. See README.md.
 
 ## Placeholders to fill
 - [Your photo] on Home and About.
@@ -120,10 +124,32 @@ Static files on Netlify (free). The form uses Netlify Forms (data-netlify="true"
 
 ## Update (24/11/26, later): website work taken down
 - The Websites page, the before and after sliders and the Websites menu item are off the site: both examples are concepts, not live sites. The work is kept in git history at commit ea7fc4f (restore with: git checkout ea7fc4f -- websites.html images/work).
-- Still live: the four-week trial, five jobs maximum, the three website prices on Pricing, the surveyor wording removed, the Great Danes folder removed.
+- Still live: the four-week trial, five jobs maximum, the three website prices on Pricing, the surveyor wording removed, the club handover folder removed.
 
 ## Update (26/11/26): blog links and audio
 - Every blog post links to about three other relevant posts, in the body text. A new post links out to three and gets a link from at least one older post.
 - Every blog post has a listen.mp3 in Matthew's professional voice clone (ElevenLabs), with the same player block under the date. Scripts read dates in full and leave out buttons and source lines.
 - External links cite original sources and stay followed; paid or affiliate links get rel="sponsored", sites not vouched for get rel="nofollow".
 - The same rules are in the mpai-blog-writer skill.
+
+## Update (02/12/26): AI | Websites switch, websites as an equal side
+- This replaces "Websites stay a quoted extra (principle 5): no Websites menu item" (23/11/26) and the take-down of 24/11/26. Websites are now an equal side of the site.
+- Every page has an AI | Websites switch in the header. On Home it is two buttons (aria-pressed) and also sits in the hero; on other pages it is two links to index.html#ai and index.html#websites.
+- Home holds both sides. Each section in <main> has data-side="ai" or data-side="websites"; ids on the Websites side start "web-". A small script in the <head> picks the side from the address before the page draws, side.js does the switching (history entries, so Back and Forward work). Nothing is stored in the browser. Without JavaScript both sides show, one after the other. Default side: AI.
+- The Websites side, in order: hero, before and after, what you get, how it works, prices, get in touch. Styles in websites.css; sliders and the form in websites.js.
+- The form uses the same Formspree address as the AI side, with "side: Websites" and subject "Website enquiry:".
+- Before and after: two made-up example businesses, Ashcombe Homes (estate agent) and Kingsmead Colts YFC (youth football club), labelled "Example project". Their before and after home pages are in work/ (noindex) and the images in assets/work/ are made from them with: node tools/shoot-work.js. No real names, photos or contact details: the phone numbers are Ofcom drama numbers and the emails use .example.
+- To add a third example: copy one <article class="ba-case"> block on Home, add a before and after page under work/, add its name to tools/shoot-work.js and run it.
+- Website prices on the Websites side match Pricing. Google Business Profile set-up is a separate price and Hosting and care is a monthly price: Google Business Profile set-up is £150 for one office; Hosting and care is from £10 a month (02/12/26). Both also appear on Pricing.
+- Hosting and care covers hosting only (keeping the site online). Don't promise updates or changes under it until that is decided.
+- On Home phones only one switch shows at a time: the hero switch while it is on screen, then the header switch in place of the header button.
+- The Kingsmead "before" page is a generic dated club layout, deliberately not modelled on any real club's site.
+- The footer line on every page now reads "AI set-ups and websites for small businesses in Brentwood and surrounding areas", and every footer has a Websites link.
+
+
+## Update (02/12/26, later): Websites side palette
+- The Websites side keeps the same layout, type and navy, but swaps the cool teal and mint for warm apricot, so the switch makes an obvious change.
+- Tokens (site.css :root): apricot #F2B66D (accent: buttons, hero italic, the selected Websites switch), apricot-deep #E0963E (lines and borders only), apricot-ink #8F520E (small text and links on light backgrounds), apricot-wash #FBE7CC, warm-paper #F8F4EE, warm-line #E8DDCE, warm-soft #5C5650 (body text).
+- Contrast: navy on apricot 9.6:1, apricot on navy 9.6:1, apricot-ink on warm paper 5.6:1, warm-soft on warm paper 6.6:1. Don't use apricot or apricot-deep for small text on a light background.
+- How it works: websites.css swaps the shared tokens (mint, teal, paper, line, soft) on the Websites sections, header and footer while html[data-side="websites"], and warms the painted foot of the page. The AI side is unchanged.
+- (02/12/26, later) Light and dark: the AI side stays dark (navy first screen and frame); the Websites side is light from top to bottom (sand hero #F3EADD, warm paper, light frame, navy footer text). On light backgrounds apricot is used for fills only (the switch, "After" labels, lines); text accents use apricot-ink and the main hero button is navy.

@@ -1,9 +1,9 @@
-# Putting the site live (about 20 minutes)
+# How the site goes live
 
-1. Create a free account at netlify.com.
-2. In Netlify: Add new site, Deploy manually, then drag this whole folder onto the page. You get a test address straight away.
-3. Forms: in the site's settings, open Forms, enable form detection, then redeploy (drag the folder again). Under Forms, Form notifications, add an email notification to your address.
-4. Test it: fill in the form on the live site and check the email arrives.
-5. Domain: once mpai.site is registered, add it under Domain management and follow Netlify's instructions to point the domain at the site. Keep the Microsoft 365 email records in place.
+- **Hosting:** GitHub Pages, served from the `main` branch of this repository. The `CNAME` file holds the custom domain, mpai.site. The domain name itself is managed at Netlify, pointed at GitHub Pages; keep the Microsoft 365 email records in place.
+- **Changes:** work on a branch, open a pull request, check it, then merge into `main`. GitHub Pages republishes within a few minutes. Don't push straight to `main`.
+- **Forms:** every form posts to Formspree (the address is `FORM_ACTION` in `solutions.js`). Email notifications to Matthew are set in the Formspree dashboard. Each enquiry carries a "source" line, and enquiries from the Websites side also carry "side: Websites".
+- **Search engines:** the thanks page is kept out of Google by its own robots meta tag. The `_headers` file only works on Netlify and does nothing on GitHub Pages.
+- **Slider images:** the before-and-after images in `assets/work/` are made from the example pages in `work/` with `node tools/shoot-work.js`.
 
-To change anything later, open the folder in Claude Code and ask, or edit and drag the folder onto Netlify again.
+To change anything, open the folder in Claude Code and ask.
