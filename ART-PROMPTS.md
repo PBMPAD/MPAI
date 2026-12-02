@@ -46,3 +46,25 @@ This is a separate image from the painted slots above. It is a photo rather than
 - AI-drawn text on screens is often misspelt. Expect to redraw any wording yourself, so it's exact and easy to change later.
 - Check every image for brand logos, especially on laptops and phones.
 - The upscaled original is on the ElevenLabs flow "SxZqTqAUOfvg5SYfvieP" (generation `i3wUppqJCHoBY5DSFtY7`). Start from that if the phone wording needs changing again.
+
+## Websites hero: `images/hero-web.webp` (2400 x 1355), added 02/12/26
+
+**The idea:** the same desk as the AI photo, so the two sides feel like one business. The wall is warm sand instead of navy, the laptop is now open, and the laptop and phone both show the same simple home page for a made-up bakery.
+
+**How it was made**
+
+1. **Edited** from the AI original (generation `i3wUppqJCHoBY5DSFtY7`, flow "SxZqTqAUOfvg5SYfvieP") in ElevenLabs with `gpt-image-2.5-sunburst`, 16:9, 1K, high quality, 4 variations. Variation 2 (generation `4kzkoghHFLDtevo2DVBw`) was used because the mug, phone and stand stayed in exactly the same places. Prompt:
+
+   > Wide 16:9 editorial photograph for a website hero, edited from the input photo. Change: 1. The wall on the left is repainted a warm, light, off-white sand colour (close to #F3EADD), matt plaster, softly lit by the same window light, with the same gentle shadow towards the left edge. It stays plain and empty: nothing on it, no pictures, no text. 2. The silver laptop is now open, in the same position on the desk, its screen tilted back and turned slightly towards the camera so the whole screen is clearly visible. The laptop screen is lit and shows a plain, evenly bright, blank white screen with nothing on it. 3. The phone in the stand also shows a plain, evenly bright, blank white screen with nothing on it, filling the whole display edge to edge. Preserve exactly: the camera angle and framing, the sash window and the Essex fields outside, the late afternoon 4:30 pm sunlight from the right, the wooden desk and drawers, the file organiser and papers, the white mug of tea, the potted plant, the phone and its stand, the skirting board, the colours and grain of the photo. Constraints: no logos anywhere (no logo on the laptop lid or phone), no text or words anywhere, no app icons, no people, no hands, no new objects, no change to the room.
+
+2. **Enlarged** from 1280 x 720 to 2400 x 1355 (Lanczos and a light sharpen). No Topaz this time.
+3. **Screens added by hand:** real screenshots of `work/millbrook/index.html` (desktop at 1280 x 800, phone at 390 x 844 with a gap at the top for the camera cut-out) were warped onto each screen in perspective, at full size so the text stays sharp, then warmed and dimmed slightly with a faint sheen from the window. The phone leans about 7 degrees in this variation; its screen corners were measured from the image, not guessed.
+4. **Saved** as WebP at quality 82.
+
+**To change what's on the screens:** edit `work/millbrook/index.html`, re-screenshot it, and re-run the compositing over variation 2. No new generation is needed.
+
+**Lessons**
+
+- An edit model holds the room much better than a fresh prompt; ask for blank white screens and put the real page on afterwards.
+- Expect some variations to move objects (mug, phone size). Pick the one that matches the original framing, so both heroes line up.
+- Find screen corners from the screen's straight edges, not its extreme points: rounded phone corners throw the extreme points off.

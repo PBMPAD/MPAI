@@ -116,19 +116,6 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
 @media (max-width:640px){.wb-form{grid-template-columns:minmax(0,1fr);padding:18px 16px}.wb-form .btn{justify-self:stretch}}
 .wb-form{text-align:left}
 
-/* Websites hero picture (wide screens only): the two "after" examples, in a browser and a phone frame */
-.wb-art{display:none}
-@media (min-width:981px){
-  .wb-hero .wrap{position:relative}
-  .wb-hero .hb-lead{max-width:40ch}
-  .wb-art{display:block;position:absolute;right:32px;top:50%;width:min(46%,520px);transform:translateY(-46%)}
-  .wb-browser{background:#EFE6DA;border-radius:14px;padding:26px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);position:relative;overflow:hidden}
-  .wb-dots{position:absolute;top:9px;left:12px;display:flex;gap:6px}
-  .wb-dots i{width:9px;height:9px;border-radius:50%;background:#CDBBA4}
-  .wb-browser img{display:block;width:100%;height:auto}
-  .wb-phone{position:absolute;right:-14px;bottom:-40px;width:31%;border-radius:22px;border:6px solid #0A1220;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.8);aspect-ratio:390/760}
-  .wb-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-}
 
 /* Home on phones: one switch at a time. While the hero switch is on screen the header shows its usual button;
    once the hero scrolls away, the header switch takes the button's place in the same row, so nothing moves. */
@@ -167,9 +154,26 @@ main>section.hb-hero.wb-hero{background:#F3EADD;color:var(--ink);box-shadow:0 -6
 .wb-hero .side-opt{color:var(--ink)}
 html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-wash)}
 .wb-hero .side-opt[aria-pressed="true"]{color:var(--navy)}
+/* Hero photo: the same desk as the AI side, laptop open, both screens showing a made-up bakery site
+   (images/hero-web.webp, 2400x1355, made from hero-desk; see ART-PROMPTS.md). Same size and position
+   as the AI photo (the --hh/--hw/--ht/--hx and --bw/--bh/--bt values come from home.css), shaded into sand. */
 @media (min-width:981px){
-  .wb-browser{box-shadow:0 30px 60px -34px rgba(60,40,20,.45)}
-  .wb-phone{box-shadow:0 30px 50px -26px rgba(60,40,20,.55)}
+  main>section.hb-hero.wb-hero{
+    background:
+      linear-gradient(180deg,rgba(243,234,221,0) 62%,#F3EADD 97%) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
+      linear-gradient(90deg,#F3EADD 0%,rgba(243,234,221,.92) 40%,rgba(243,234,221,.5) 54%,rgba(243,234,221,0) 66%) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
+      url(images/hero-web.webp?v=2) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
+      #F3EADD;
+    padding-bottom:calc(150px + var(--radius))}
+  .wb-hero .hb-lead{max-width:40ch}
+}
+@media (max-width:980px){
+  main>section.hb-hero.wb-hero{
+    padding-top:calc(var(--bh) + var(--bt) - 10px);
+    background:
+      linear-gradient(180deg,rgba(243,234,221,0) calc(var(--bh) + var(--bt) - 90px),#F3EADD calc(var(--bh) + var(--bt) - 15px)),
+      url(images/hero-web.webp?v=2) right -2vw top var(--bt)/var(--bw) auto no-repeat,
+      #F3EADD}
 }
 
 /* The light sheet below the hero, a shade lighter so the rounded edge still shows */
