@@ -121,7 +121,7 @@ main>section.hb-next{position:relative;padding:clamp(48px,6vw,80px) 0 clamp(32px
 .hb-next li p{font-size:1rem;color:var(--soft);margin:0}
 .hb-next-more{margin:26px 0 0}
 
-main>section.hb-facts{padding:0 0 clamp(40px,5vw,72px);background:var(--paper)}
+main>section.hb-facts{padding:0 0 clamp(32px,4vw,52px);background:var(--paper)}
 .hb-facts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .hb-fact{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px 26px}
 .hb-fact p{margin:0 0 .7em;font-size:1.03rem}

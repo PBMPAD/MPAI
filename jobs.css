@@ -2,7 +2,7 @@
    A finished morning brief beside the heading, then a timeline with each job shown as the thing it produces. */
 :root{--amber-wash:#FFF4DC;--amber-ink:#6B4A00;--amber:#D99A00}
 
-main>section.jd-hero{padding:clamp(40px,5vw,76px) 0 clamp(56px,6vw,88px)}
+main>section.jd-hero{padding:clamp(40px,5vw,76px) 0 clamp(36px,4vw,60px)}
 .jd-hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center}
 .jd-hero h1{font-size:clamp(2.6rem,4.5vw,3.8rem)}
 .jd-lead{font-size:clamp(1.15rem,1.5vw,1.3rem);color:var(--soft);max-width:46ch;margin-bottom:28px}
