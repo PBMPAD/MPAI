@@ -126,7 +126,15 @@ main>section.wb-zone{position:relative;margin-top:calc(-1*var(--radius));backgro
   html.hero-switch-on .home header.site .side-switch{display:none}
   html:not(.hero-switch-on) .home .nav-cta{display:none}
   html:not(.js) .home header.site .side-switch{display:none}
+  /* Logo, switch, phone and menu share one row: trim the spacing so the menu button never drops to a second line */
+  .home header.site .side-switch{margin-right:0}
+  .home header.site .side-opt{padding:0 8px;font-size:.9rem}
+  .home header.site .brand{gap:6px}
+  .home header.site .brand svg{width:30px;height:30px}
+  .home .nav-call{margin-right:2px}
+  .home .burger{width:42px;padding:0 10px}
 }
+@media (max-width:380px){.home header.site .brand{font-size:1.1rem}.home .burger{width:40px;padding:0 9px}}
 
 /* Websites side in light mode (02/12/26). The AI side stays dark (navy first screen and frame); the Websites side
    is light from top to bottom: warm paper, navy text, apricot as the accent. Apricot is too pale for text on a
