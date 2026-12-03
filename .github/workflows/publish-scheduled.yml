@@ -1,0 +1,84 @@
+# Publishes Website blog posts held in _scheduled/ on their date. See .github/scripts/publish-scheduled.mjs.
+#
+# MPAI tasks only run Monday to Friday, 08:30 to 17:30 UK time. GitHub's cron runs on UTC, so there is
+# one run for summer time and one for winter time; the script checks UK time itself and does nothing
+# outside those hours, so only the run that lands at 09:00 UK can publish first thing.
+# The 13:00 UTC run is a catch-up in case GitHub drops or badly delays a morning run, and gives a held
+# post (one waiting for a page it links to) a second chance the same day. It is still inside UK hours.
+name: Publish scheduled website blog posts
+on:
+  schedule:
+    - cron: '0 8 * * 1-5'   # 09:00 UK in summer (BST)
+    - cron: '0 9 * * 1-5'   # 09:00 UK in winter (GMT)
+    - cron: '0 13 * * 1-5'  # catch-up, 13:00 or 14:00 UK
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: say what would be published, change nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish posts that are due
+        id: pub
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node .github/scripts/publish-scheduled.mjs --dry-run --ignore-hours
+          else
+            node .github/scripts/publish-scheduled.mjs
+          fi
+
+      - name: Commit and push
+        if: steps.pub.outputs.published != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A websites-blog _scheduled sitemap.xml
+          git commit -m "Website blog: publish ${{ steps.pub.outputs.published }}"
+          git push origin HEAD:main
+
+      # A push made with the workflow's own token does not start other workflows, so the usual
+      # "pages build and deployment" run may not happen on its own. Ask GitHub Pages to build.
+      - name: Ask GitHub Pages to rebuild the site
+        if: steps.pub.outputs.published != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Check each new post is live
+        if: steps.pub.outputs.published != ''
+        run: |
+          for slug in ${{ steps.pub.outputs.published }}; do
+            url="https://mpai.site/websites-blog/$slug/"
+            for i in $(seq 1 30); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "$url")
+              [ "$code" = "200" ] && { echo "Live: $url"; continue 2; }
+              sleep 20
+            done
+            echo "::error::$url still not live after 10 minutes"; exit 1
+          done
+
+      # The IndexNow workflow only runs on pushes from a person, so tell search engines here.
+      - name: Tell search engines (IndexNow)
+        if: steps.pub.outputs.published != ''
+        run: |
+          urls=$(for s in ${{ steps.pub.outputs.published }}; do printf '"https://mpai.site/websites-blog/%s/",' "$s"; done)
+          urls="${urls}\"https://mpai.site/websites-blog/\",\"https://mpai.site/sitemap.xml\""
+          body="{\"host\":\"mpai.site\",\"key\":\"c7536371326e5f30136da2a620fd1c9f\",\"keyLocation\":\"https://mpai.site/c7536371326e5f30136da2a620fd1c9f.txt\",\"urlList\":[$urls]}"
+          code=$(curl -sS -o /tmp/r.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow answered $code"; cat /tmp/r.txt

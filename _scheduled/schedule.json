@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "seo-tools-mostly-free",
+    "date": "2026-12-04"
+  },
+  {
+    "slug": "why-google-doesnt-show-your-website-yet",
+    "date": "2026-12-07"
+  },
+  {
+    "slug": "one-page-per-service",
+    "date": "2026-12-08"
+  },
+  {
+    "slug": "check-website-security-first",
+    "date": "2026-12-09",
+    "requires": "/security/"
+  }
+]
