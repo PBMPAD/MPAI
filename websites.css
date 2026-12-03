@@ -16,10 +16,8 @@ html[data-side="websites"] .sheet{background:
 html[data-side="websites"] footer.site{background:linear-gradient(to bottom,rgba(224,150,62,0),rgba(110,70,40,.75) 36px,rgba(15,27,45,.92) 80px)}
 html[data-side="websites"] .wb-hero .side-opt:hover{background:rgba(242,182,109,.16)}
 
-/* Home: the two sides (AI and Websites) and the Websites side itself. Loaded after site.css and home.css.
-   Each section in <main> carries data-side="ai" or data-side="websites". A small script in the <head> sets
-   html[data-side] from the address (#ai, #websites, or an id starting "web-") before the page draws,
-   so the right side shows straight away. Without JavaScript both sides show, one after the other. */
+/* The two sides (AI and Websites). Loaded after site.css and home.css. Since 03/12/26 the Websites side is its
+   own page (/websites/) and each page sets html[data-side] itself; sections in <main> still carry data-side. */
 html.js[data-side="ai"] main>[data-side="websites"],
 html.js[data-side="websites"] main>[data-side="ai"]{display:none}
 @media (prefers-reduced-motion:no-preference){
@@ -31,7 +29,7 @@ html.js[data-side="websites"] main>[data-side="ai"]{display:none}
 .hb-hero .side-switch{background:rgba(238,243,248,.08);border-color:rgba(238,243,248,.28);padding:4px;margin:0 0 26px}
 .hb-hero .side-opt{min-height:52px;padding:0 26px;font-size:1.08rem;color:var(--on-navy)}
 .hb-hero .side-opt:hover{background:rgba(127,216,207,.16)}
-.hb-hero .side-opt[aria-pressed="true"]{color:var(--navy)}
+.hb-hero .side-opt[aria-pressed="true"],.hb-hero .side-opt[aria-current]{color:var(--navy)}
 .hb-hero .side-opt:focus-visible{outline-color:var(--mint)}
 .side-ask{font-family:var(--label);font-weight:600;font-size:.92rem;letter-spacing:.04em;color:var(--on-navy-soft);margin:0 0 10px}
 @media (max-width:560px){.hb-hero .side-switch{display:grid;grid-template-columns:1fr 1fr;width:100%}.hb-hero .side-opt{padding:0 12px}}
@@ -153,7 +151,7 @@ main>section.hb-hero.wb-hero{background:#F3EADD;color:var(--ink);box-shadow:0 -6
 .wb-hero .side-switch{background:var(--white);border-color:var(--warm-line)}
 .wb-hero .side-opt{color:var(--ink)}
 html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-wash)}
-.wb-hero .side-opt[aria-pressed="true"]{color:var(--navy)}
+.wb-hero .side-opt[aria-pressed="true"],.wb-hero .side-opt[aria-current]{color:var(--navy)}
 /* Hero photo: the same desk as the AI side, laptop open, both screens showing a made-up bakery site
    (images/hero-web.webp, 2400x1355, made from hero-desk; see ART-PROMPTS.md). Same size and position
    as the AI photo (the --hh/--hw/--ht/--hx and --bw/--bh/--bt values come from home.css), shaded into sand. */
@@ -196,8 +194,18 @@ main>section.wb-zone{padding-bottom:clamp(28px,4vw,52px)}
 .wb-incl{margin-top:24px}
 .wb-steps-full li p{display:block}
 @media (max-width:640px){.wb-two{grid-template-columns:minmax(0,1fr)}.wb-steps-full li p{display:block !important;grid-column:2;margin-top:4px}.wb-more{flex-direction:column}}
-/* Website blog pages (03/12/26): the header switch is two links, so the current side is marked with aria-current */
-.side-opt[aria-current="page"]{background:var(--apricot);color:var(--navy);cursor:default}
+/* The switch is two links on every page (03/12/26): / for AI and /websites/ for Websites. The current side is
+   marked with aria-current: "page" on / and /websites/, "true" on the pages under each side. */
+.side-opt[aria-current]{background:var(--apricot);color:var(--navy);cursor:default}
+.side-opt[data-side-btn="ai"][aria-current]{background:var(--teal);color:var(--navy)}
+
+/* Home: a short teaser for the Websites page, under the price and set-up facts */
+main>section.hb-web-teaser{padding:0 0 clamp(32px,4vw,52px);background:var(--paper)}
+.wb-teaser{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;border-left:6px solid var(--apricot)}
+.wb-teaser .hb-h2{margin:0 0 .35em}
+.wb-teaser p{max-width:60ch}
+.wb-teaser .btn{flex:none}
+@media (max-width:640px){.wb-teaser{flex-direction:column;align-items:flex-start}}
 
 /* Website blog list: the hero already leaves room, so the posts start straight after it */
 .wb-page-hero + .page-head{padding-top:clamp(28px,3vw,40px) !important}

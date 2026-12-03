@@ -27,7 +27,9 @@ const views = {
     for (const [name, opts] of Object.entries(views)) {
       const ctx = await br.newContext(opts); const p = await ctx.newPage(); const shots = {};
       for (const [state, dir] of [['before', wt], ['after', root]]) for (const side of ['ai', 'websites']) {
-        await p.goto('file://' + path.join(dir, 'index.html') + '#' + side);
+        // Since 03/12/26 the Websites side is its own page; older copies still have it on Home at #websites
+        const web = path.join(dir, 'websites', 'index.html');
+        await p.goto(side === 'websites' && fs.existsSync(web) ? 'file://' + web : 'file://' + path.join(dir, 'index.html') + '#' + side);
         await p.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager'));
         await p.waitForTimeout(1200);
         const f = path.join(out, `${name}-${state}-${side}.png`);
