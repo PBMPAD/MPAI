@@ -11,9 +11,11 @@ MPAI at mpai.site is not connected with any other organisation of the same name.
 - [Your business](https://mpai.site/contact.html): pick your five jobs and get in touch.
 
 ## Websites
-- [Websites](https://mpai.site/websites/): website rebuilds for small businesses in Brentwood, Essex and East London, plus Google Business Profile set-up and hosting.
+- [Websites](https://mpai.site/websites/): website rebuilds for small businesses in Brentwood, Essex and East London, plus Google Business Profile set-up, hosting and SEO set-up.
 - [Before and after](https://mpai.site/websites-before-and-after.html): example projects.
 - [How a website comes together](https://mpai.site/websites-how-it-works.html): a first chat, a plan, you check every page, then it goes live.
+- [SEO set-up](https://mpai.site/seo/): the free Google tools set up properly, a security check, and a plain-English review in two to four weeks, whoever built the site. Quoted once the site has been seen.
+- [Website security checks](https://mpai.site/security/): the checks run on every website job, and how to do them yourself in Chrome.
 - [Website prices](https://mpai.site/websites-prices.html): one page from £150, two to four pages from £350, five or more on request. Google Business Profile set-up £150. Hosting from £10 a month.
 
 ## About
