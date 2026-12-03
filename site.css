@@ -681,7 +681,7 @@ header.site nav a{white-space:nowrap}
 .listen audio{display:block;width:100%}
 
 /* AI | Websites switch (02/12/26). In the header on every page, and in the hero on Home.
-   Home uses real buttons with aria-pressed (side.js); other pages use two plain links to /#ai and /#websites.
+   Two plain links on every page: / for AI and /websites/ for Websites (03/12/26). The current side has aria-current (websites.css).
    Selected: AI in teal with navy text, Websites in apricot with navy text (both above 4.5:1). */
 .side-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--white);border:1.5px solid var(--line);flex:none}
 .side-opt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-family:var(--label);font-weight:600;font-size:.98rem;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
