@@ -181,3 +181,18 @@ main>section.wb-zone{box-shadow:0 -1px 0 var(--warm-line)}
 
 /* Footer: navy text on the warm foot of the page */
 html[data-side="websites"] footer.site{--on-navy:var(--navy);--on-navy-soft:var(--warm-soft);--mint:var(--apricot-ink);background:none}
+
+/* The Websites pages (websites-before-and-after.html, websites-how-it-works.html, websites-prices.html) and the
+   "see more" links on the home page's Websites side that lead to them. */
+.wb-more{display:flex;flex-wrap:wrap;gap:12px 28px;margin:26px 0 0;font-family:var(--label);font-weight:600}
+main>section.hb-hero.wb-page-hero{padding-bottom:calc(48px + var(--radius))}
+.wb-page-hero .hb-lead{max-width:460px}
+main>section.wb-zone{padding-bottom:clamp(40px,5vw,72px)}
+.wb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,52px)}
+.wb-list{margin:8px 0 0;padding-left:1.2em}
+.wb-list li{margin:6px 0}
+.wb-faq-title,.wb-sub-title{margin-top:clamp(40px,5vw,64px)}
+.wb-faq-title+.faq{margin-left:0}
+.wb-incl{margin-top:24px}
+.wb-steps-full li p{display:block}
+@media (max-width:640px){.wb-two{grid-template-columns:minmax(0,1fr)}.wb-steps-full li p{display:block !important;grid-column:2;margin-top:4px}.wb-more{flex-direction:column}}

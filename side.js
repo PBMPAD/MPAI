@@ -8,10 +8,10 @@
   var cta=document.querySelector("header.site .nav-cta");
   var ctas={ai:cta&&{href:cta.getAttribute("href"),html:cta.innerHTML},
             websites:{href:"#web-contact",html:'<span class="cta-full">Talk to me about a website</span><span class="cta-short" aria-hidden="true">Get in touch</span>'}};
-  // The menu follows the side too. Websites has no pages of its own, so its links jump down this page.
+  // The menu follows the side too. On the Websites side it links to the Websites pages.
   var nav=document.querySelector("#site-nav ul");
   var navs={ai:nav&&nav.innerHTML,
-            websites:'<li><a href="#web-work">Before and after</a></li><li><a href="#web-how">How it works</a></li><li><a href="#web-prices">Prices</a></li><li><a href="about.html">About</a></li><li><a href="blog/">Blog</a></li>'};
+            websites:'<li><a href="websites-before-and-after.html">Before and after</a></li><li><a href="websites-how-it-works.html">How it works</a></li><li><a href="websites-prices.html">Prices</a></li><li><a href="about.html">About</a></li><li><a href="blog/">Blog</a></li>'};
   var cur=null;
 
   function fromHash(){

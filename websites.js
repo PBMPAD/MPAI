@@ -39,7 +39,7 @@
     fd.append("side","Websites");
     fd.append("name",n); fd.append("email",em); fd.append("business",bname);
     fd.append("website",clip($("wb-site").value,200)); fd.append("wants",want);
-    fd.append("note",clip($("wb-note").value,1000)); fd.append("source","Home page, Websites side");
+    fd.append("note",clip($("wb-note").value,1000)); fd.append("source",f.getAttribute("data-source")||"Home page, Websites side");
     b.disabled=true; b.textContent="Sending…";
     fetch(window.MPAI.FORM_ACTION,{method:"POST",body:fd,headers:{"Accept":"application/json"}})
       .then(function(r){if(!r.ok)throw 0;sent=true;b.textContent="Sent";say("Thank you, "+n.split(/\s+/)[0]+". I’ll reply by email.")})
