@@ -228,6 +228,10 @@ footer.site a{color:var(--on-navy)}
 .f-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .f-links a{font-family:var(--label);font-weight:500;text-decoration:none}
 .f-links a:hover,footer.site a:hover{color:var(--mint)}
+/* Desktop: the footer links run across the page in one line, under the name, badge and contact details */
+@media (min-width:981px){
+  .f-links{grid-column:1/-1;order:9;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 26px;padding-top:22px;font-size:.94rem;border-top:1px solid color-mix(in srgb,var(--on-navy) 18%,transparent)}
+}
 
 
 /* ---------- Inner pages (same world as Home) ---------- */
