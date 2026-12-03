@@ -739,11 +739,11 @@ details.nav-call > summary{list-style:none}
 }
 @media (max-width:380px){.nav-call{margin-right:4px}.nav-call summary{width:40px;height:40px}.nav-cta{padding:0 12px}.brand{gap:8px;font-size:1.2rem}.burger{width:42px;padding:0 10px}}
 
-/* 03/12/26: on phones only, once the page scrolls the header slims to one row:
+/* 03/12/26: on phones only, once the page scrolls the header slims to one row (pages with the AI / Web switch drop the logo):
    no logo, switch reads AI / Web, and Get in touch stays next to the phone and menu. Desktop is unchanged. */
 .so-short{display:none}
 @media (max-width:560px){
-  .is-scrolled header.site .brand{display:none}
+  .is-scrolled header.site .wrap:has(.side-switch) .brand{display:none}
   .is-scrolled .side-opt .so-full{display:none}
   .is-scrolled .side-opt .so-short{display:inline}
   .is-scrolled header.site .wrap{gap:0;padding:0 6px}
