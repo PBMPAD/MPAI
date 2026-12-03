@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /work/
+Disallow: /tools/
+Disallow: /thanks.html
+
+Sitemap: https://mpai.site/sitemap.xml
