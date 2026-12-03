@@ -738,3 +738,32 @@ details.nav-call > summary{list-style:none}
   .call-menu{top:60px;left:8px;right:auto;min-width:220px}
 }
 @media (max-width:380px){.nav-call{margin-right:4px}.nav-call summary{width:40px;height:40px}.nav-cta{padding:0 12px}.brand{gap:8px;font-size:1.2rem}.burger{width:42px;padding:0 10px}}
+
+/* Concept 03/12/26: once the page scrolls, the header slims down. Logo only, switch reads AI / Web, Get in touch stays */
+.brand-txt{transition:opacity .2s}
+.so-short{display:none}
+.is-scrolled header.site .brand{gap:0;font-size:0;margin-right:0}
+.is-scrolled header.site .brand-txt{display:none}
+.is-scrolled .side-opt .so-full{display:none}
+.is-scrolled .side-opt .so-short{display:inline}
+@media (max-width:560px){
+  .is-scrolled header.site .wrap{padding-bottom:0}
+  .is-scrolled header.site .side-switch{order:1;width:auto;margin:0 6px 0 8px;display:inline-flex}
+  .is-scrolled header.site .side-opt{padding:0 11px;min-height:40px}
+  .is-scrolled header.site .brand{margin-right:0}
+  .is-scrolled .nav-call{margin-left:auto}
+}
+/* Concept: seasonal decoration hides with the word MPAI, so it never sits over the switch */
+.is-scrolled header.site .season-fx,.is-scrolled header.site .season-badge{display:none}
+/* Concept, phones: Get in touch stays in the slim row next to the logo, AI / Web, phone and menu */
+@media (max-width:560px){
+  html.is-scrolled body.home header.site .nav-cta{display:inline-flex}
+  .is-scrolled header.site .wrap{gap:0;padding-left:10px;padding-right:6px}
+  .is-scrolled header.site .brand svg{width:32px;height:32px}
+  .is-scrolled header.site .side-switch{margin:0 0 0 6px}
+  .is-scrolled header.site .side-opt{padding:0 9px;min-height:38px;min-width:38px;font-size:.9rem}
+  .is-scrolled .nav-call{margin:0 4px 0 auto}
+  .is-scrolled .nav-call summary{width:38px;height:38px}
+  .is-scrolled .nav-cta{min-height:40px;padding:0 12px;font-size:.88rem}
+  .is-scrolled .burger{width:40px;padding:0 9px}
+}

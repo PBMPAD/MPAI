@@ -50,3 +50,8 @@ document.addEventListener('DOMContentLoaded',function(){
   d.querySelector('.call-menu').addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(close,0)});
   d.addEventListener('toggle',function(){if(d.open)document.documentElement.classList.remove('nav-open')});
 });
+(function(){
+  var r=document.documentElement,on=false;
+  var f=function(){var s=window.scrollY>60;if(s!==on){on=s;r.classList.toggle('is-scrolled',s)}};
+  window.addEventListener('scroll',f,{passive:true});f();
+})();
