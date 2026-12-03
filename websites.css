@@ -164,7 +164,7 @@ html[data-side="websites"] .wb-hero .side-opt:hover{background:var(--apricot-was
       linear-gradient(90deg,#F3EADD 0%,rgba(243,234,221,.92) 40%,rgba(243,234,221,.5) 54%,rgba(243,234,221,0) 66%) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
       url(images/hero-web.webp?v=2) right var(--hx) top var(--ht)/var(--hw) var(--hh) no-repeat,
       #F3EADD;
-    padding-bottom:calc(150px + var(--radius))}
+    padding-bottom:calc(64px + var(--radius))}
   .wb-hero .hb-lead{max-width:40ch}
 }
 @media (max-width:980px){
@@ -203,3 +203,6 @@ main>section.wb-zone{padding-bottom:clamp(40px,5vw,72px)}
 .wb-page-hero + .page-head{padding-top:clamp(28px,3vw,40px) !important}
 .wb-page-hero + .page-head .posts{margin-top:0}
 @media (max-width:640px){main>section.hb-hero.wb-page-hero:has(+ .page-head){padding-bottom:calc(20px + var(--radius))}.wb-page-hero + .page-head{padding-top:24px !important}.wb-page-hero:has(+ .page-head) .hb-lead{margin-bottom:0}}
+
+/* Websites landing hero on a phone: a little less room under the buttons */
+@media (max-width:640px){main>section.hb-hero.wb-hero:not(.wb-page-hero){padding-bottom:calc(20px + var(--radius))}}
