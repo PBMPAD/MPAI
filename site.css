@@ -228,8 +228,8 @@ footer.site a{color:var(--on-navy)}
 .f-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .f-links a{font-family:var(--label);font-weight:500;text-decoration:none}
 .f-links a:hover,footer.site a:hover{color:var(--mint)}
-/* Desktop: the footer links run across the page in one line, under the name, badge and contact details */
-@media (min-width:981px){
+/* Tablet and desktop: the footer links run across the page, under the name, badge and contact details. Phones keep the stacked list. */
+@media (min-width:641px){
   .f-links{grid-column:1/-1;order:9;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 26px;padding-top:22px;font-size:.94rem;border-top:1px solid color-mix(in srgb,var(--on-navy) 18%,transparent)}
 }
 
@@ -308,7 +308,7 @@ footer.site a{color:var(--on-navy)}
 /* Blog and badges */
 .prose{max-width:68ch;margin:0 auto}
 .prose h1{font-size:clamp(2.4rem,4.6vw,3.6rem);text-align:left}
-.prose h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,2.6vw,2.1rem);line-height:1.15;color:var(--navy);margin:1.8em 0 .5em}
+.prose h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,2.6vw,2.1rem);line-height:1.15;color:var(--navy);margin:1.3em 0 .45em}
 .prose p{max-width:none}
 .meta{display:block;font-family:var(--label);font-weight:500;font-size:.92rem;color:var(--soft);margin-bottom:1.4em}
 .crumb{font-family:var(--label);font-weight:500;font-size:.95rem;margin-bottom:.6em}

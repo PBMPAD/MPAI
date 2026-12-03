@@ -206,3 +206,7 @@ main>section.wb-zone{padding-bottom:clamp(28px,4vw,52px)}
 
 /* Websites landing hero on a phone: a little less room under the buttons */
 @media (max-width:640px){main>section.hb-hero.wb-hero:not(.wb-page-hero){padding-bottom:calc(20px + var(--radius))}}
+
+/* Websites side: the footer has no colour fade, so it needs less space above it */
+html[data-side="websites"] footer.site{padding-top:16px}
+html[data-side="websites"] main>section.page-end:last-child,html[data-side="websites"] main>section.close:last-child{padding-bottom:clamp(28px,4vw,48px) !important}
