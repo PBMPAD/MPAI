@@ -756,3 +756,7 @@ details.nav-call > summary{list-style:none}
   .is-scrolled .nav-call{margin:0 8px 0 auto}
   .is-scrolled .burger{width:40px;padding:0 9px}
 }
+/* 03/12/26: every page's header switch shows which side you're on (aria-current), not just the two home pages */
+header.site .side-opt[data-side-btn="ai"][aria-current]{background:var(--teal);color:var(--navy)}
+header.site .side-opt[data-side-btn="websites"][aria-current]{background:var(--apricot);color:var(--navy)}
+header.site .side-opt[aria-current="true"]{cursor:pointer}
