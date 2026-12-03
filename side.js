@@ -11,7 +11,7 @@
   // The menu follows the side too. On the Websites side it links to the Websites pages.
   var nav=document.querySelector("#site-nav ul");
   var navs={ai:nav&&nav.innerHTML,
-            websites:'<li><a href="websites-before-and-after.html">Before and after</a></li><li><a href="websites-how-it-works.html">How it works</a></li><li><a href="websites-prices.html">Prices</a></li><li><a href="about.html">About</a></li><li><a href="blog/">Blog</a></li>'};
+            websites:'<li><a href="websites-before-and-after.html">Before and after</a></li><li><a href="websites-how-it-works.html">How it works</a></li><li><a href="websites-prices.html">Prices</a></li><li><a href="about.html">About</a></li><li><a href="websites-blog/">Blog</a></li>'};
   var cur=null;
 
   function fromHash(){

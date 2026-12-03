@@ -196,3 +196,5 @@ main>section.wb-zone{padding-bottom:clamp(40px,5vw,72px)}
 .wb-incl{margin-top:24px}
 .wb-steps-full li p{display:block}
 @media (max-width:640px){.wb-two{grid-template-columns:minmax(0,1fr)}.wb-steps-full li p{display:block !important;grid-column:2;margin-top:4px}.wb-more{flex-direction:column}}
+/* Website blog pages (03/12/26): the header switch is two links, so the current side is marked with aria-current */
+.side-opt[aria-current="page"]{background:var(--apricot);color:var(--navy);cursor:default}
