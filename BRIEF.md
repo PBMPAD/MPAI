@@ -163,3 +163,12 @@ Static files on GitHub Pages, served from the main branch, custom domain mpai.si
 - Old links to /#websites go to /websites/, and old /#web-... links go to the same section on /websites/, via a small script in the home page's <head>.
 - 404.html is served by GitHub Pages for any missing address, so every link and file in it starts with "/". It is noindex and not in sitemap.xml.
 - Titles stay at 60 characters or fewer and descriptions at 160 or fewer. og:title, og:description, twitter:title and twitter:description match the page's title and description.
+
+## Update (03/12/26): search engines and answer engines
+- Each page carries hidden information for Google and AI tools (JSON-LD in the <head>): breadcrumbs on inner pages; Article details on blog posts; the AI set-up as a Service on How it works and Pricing; the website rebuild as a Service on /websites/ and Websites prices; MPAI as a ProfessionalService and the WebSite on Home; Matthew as a Person on About; FAQPage on both How it works pages.
+- The prices in that hidden information are copies of the visible prices. If a price changes on Pricing, Websites prices, How it works or llms.txt, change the hidden copy on the same page too.
+- The FAQPage information copies the visible questions and answers word for word. Change both together.
+- llms.txt is a plain summary of the site for AI tools. Keep it in step with prices and pages.
+- IndexNow: .github/workflows/indexnow.yml sends every sitemap URL to Bing and the other IndexNow engines on each push to main. The key file at the site root (c7536371326e5f30136da2a620fd1c9f.txt) must stay.
+- "MPAI" is also the name of an unrelated standards body (mpai.community), so Home says plainly who this MPAI is (disambiguatingDescription), and llms.txt says the same.
+- Areas (03/12/26): in person in Brentwood, Romford, Chelmsford, Basildon and Billericay, and across Essex and East London; the rest of the UK over Teams. Titles keep "Brentwood" (the Google Business Profile address); the hidden "areaServed" lists, llms.txt and Home's description for Google name the towns. Set the same areas as the service area on the Google Business Profile.

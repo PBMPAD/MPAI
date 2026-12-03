@@ -1,0 +1,22 @@
+# Tells Bing and the other IndexNow search engines when mpai.site changes, so new and updated pages are
+# crawled within days instead of weeks. ChatGPT search and Copilot get their results from Bing.
+# Runs on every push to main. The key is public by design: the same key is served at https://mpai.site/c7536371326e5f30136da2a620fd1c9f.txt
+name: Notify search engines (IndexNow)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - name: Send every page in the sitemap to IndexNow
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#<loc>\(.*\)</loc>#"\1"#' | paste -sd, -)
+          body="{\"host\":\"mpai.site\",\"key\":\"c7536371326e5f30136da2a620fd1c9f\",\"keyLocation\":\"https://mpai.site/c7536371326e5f30136da2a620fd1c9f.txt\",\"urlList\":[$urls]}"
+          code=$(curl -sS -o /tmp/r.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow answered $code"; cat /tmp/r.txt
+          case "$code" in 200|202) ;; *) exit 1;; esac
