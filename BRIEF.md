@@ -172,3 +172,7 @@ Static files on GitHub Pages, served from the main branch, custom domain mpai.si
 - IndexNow: .github/workflows/indexnow.yml sends every sitemap URL to Bing and the other IndexNow engines on each push to main. The key file at the site root (c7536371326e5f30136da2a620fd1c9f.txt) must stay.
 - "MPAI" is also the name of an unrelated standards body (mpai.community), so Home says plainly who this MPAI is (disambiguatingDescription), and llms.txt says the same.
 - Areas (03/12/26): in person in Brentwood, Romford, Chelmsford, Basildon and Billericay, and across Essex and East London; the rest of the UK over Teams. Titles keep "Brentwood" (the Google Business Profile address); the hidden "areaServed" lists, llms.txt and Home's description for Google name the towns. Set the same areas as the service area on the Google Business Profile.
+
+## Update (11/12/26): Where I stand on AI
+- New page at /where-i-stand-on-ai/ (copy from where-i-stand-on-ai.md in OneDrive, mpai-site folder). The Substack sentence was dropped until there is a Substack. Review the page every few months and change "Last reviewed".
+- Linked from every footer (both sides), from the home hero ("Worried about AI? Where I stand on it") and from the Hello, I'm Matthew block on Home. In sitemap.xml and llms.txt.
