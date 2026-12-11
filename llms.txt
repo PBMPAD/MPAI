@@ -20,6 +20,7 @@ MPAI at mpai.site is not connected with any other organisation of the same name.
 
 ## About
 - [About Matthew](https://mpai.site/about.html): Matthew Price, founder of MPAI, based in Brentwood, Essex.
+- [Where I stand on AI](https://mpai.site/where-i-stand-on-ai/): an honest view of AI, what none of us can change, what we can, and how MPAI sets AI up to give a team time back.
 - [Blog](https://mpai.site/blog/): plain-English posts on using AI in a small business.
 - [Website blog](https://mpai.site/websites-blog/): posts on small business websites.
 
