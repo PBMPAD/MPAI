@@ -15,6 +15,7 @@ main>section.hb-hero{box-shadow:0 -600px 0 var(--navy);margin-top:-100px;padding
 .hb-line{display:block}
 .hb-line+.hb-line{margin-top:.55em}
 .hb-hero .hb-home{margin:-12px 0 30px}
+.hb-hero .hb-home+.hb-stand{margin-top:-18px}
 #your-business.hb-ask{scroll-margin-top:110px}
 .hb-ask fieldset{border:0;margin:0;padding:0;min-width:0}
 .hb-ask legend{font-family:var(--label);font-weight:600;font-size:1.1rem;color:var(--on-navy);padding:0;margin-bottom:12px}
