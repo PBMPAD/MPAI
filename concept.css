@@ -593,8 +593,8 @@ body.p2{background:var(--white)}
 
 /* ---------------------------------------------------------------- Concept 2: "Clear sky" (chosen 12/12/26)
    A clear sky over a local high street at the top, the page set inside rounded white panels on a light grey
-   frame, navy and teal only. The sky photo is an AI-made PLACEHOLDER: replace
-   images/concept2-sky-placeholder.* with Matthew's own photo before this goes live. */
+   frame, navy and teal only. The hero photo is a PLACEHOLDER: replace
+   images/places/high-street.jpg with Matthew's own photo before this goes live. */
 .p2{--sky:#DCEBF5;--sky-2:#EAF2F8;--frame:#EEF0F2}
 body.p2{background:var(--frame)}
 .p2 header.cs{background:rgba(238,240,242,.94)}
@@ -604,7 +604,7 @@ body.p2{background:var(--frame)}
 .p2 main>section.sec-tight{padding:56px 0}
 .hero-p{position:relative;isolation:isolate;background:linear-gradient(180deg,var(--sky) 0,var(--sky-2) 60%,var(--white) 100%)!important;padding:56px 0 64px}
 .hero-p::before{content:"";position:absolute;inset:0 0 auto 0;height:900px;z-index:-1;
-  background:image-set(url(images/concept2-sky-placeholder.webp) type("image/webp"),url(images/concept2-sky-placeholder.jpg) type("image/jpeg")) center 35%/cover no-repeat;
+  background:linear-gradient(180deg,rgba(234,242,248,.35) 0,rgba(234,242,248,.6) 32%,rgba(234,242,248,.72) 60%,rgba(234,242,248,.5) 100%),url(images/places/high-street.jpg) center top/cover no-repeat;
   -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 .hero-p .eyebrow{color:var(--navy);background:rgba(255,255,255,.75);display:table;padding:6px 14px;border-radius:999px}
 .hero-p h1{color:var(--navy)}
@@ -645,3 +645,21 @@ h1,h2{font-stretch:120%;font-weight:800;letter-spacing:-.01em}
 h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .btn,header.cs nav a,.brand span,.eyebrow{font-stretch:106%;letter-spacing:0}
 @media (max-width:520px){h1{font-size:2.05rem;letter-spacing:-.015em}}
+
+/* Brentwood places. The photos in images/places/ are placeholders, not committed: Matthew replaces them
+   with his own (woods.jpg, high-street.jpg, aerial.jpg). If a file is missing, the sky colour shows. */
+.p2 .hero-strand{position:relative;isolation:isolate;background:var(--sky)!important;padding:64px 0 72px}
+.p2 .hero-strand::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(244,247,250,.94) 0,rgba(244,247,250,.86) 42%,rgba(244,247,250,.35) 75%,rgba(244,247,250,.1) 100%),var(--place) var(--place-y,40%)/cover no-repeat}
+[data-strand="ai"]{--place:url(images/places/woods.jpg);--place-y:35%}
+[data-strand="web"]{--place:url(images/places/aerial.jpg);--place-y:55%}
+[data-strand="coach"]{--place:url(images/places/woods.jpg);--place-y:35%}
+.p2[data-strand="coach"] .hero-strand{background:var(--navy)!important}
+.p2[data-strand="coach"] .hero-strand::before{background:linear-gradient(90deg,rgba(15,27,45,.93) 0,rgba(15,27,45,.85) 45%,rgba(15,27,45,.45) 78%,rgba(15,27,45,.25) 100%),var(--place) var(--place-y)/cover no-repeat}
+.hero-strand .crumbs,.hero-strand .crumbs a{position:relative}
+@media (max-width:760px){
+  .p2 .hero-strand{padding:40px 0 48px}
+  .p2 .hero-strand::before{background:linear-gradient(180deg,rgba(244,247,250,.55) 0,rgba(244,247,250,.9) 30%,rgba(244,247,250,.95) 100%),var(--place) var(--place-y,40%)/cover no-repeat}
+  .p2[data-strand="coach"] .hero-strand::before{background:linear-gradient(180deg,rgba(15,27,45,.6) 0,rgba(15,27,45,.9) 30%,rgba(15,27,45,.95) 100%),var(--place) var(--place-y)/cover no-repeat}
+}
+.p2 .hero-strand h1{max-width:12em}
