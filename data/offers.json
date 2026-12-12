@@ -4,13 +4,14 @@
   "website_rebuild_floor": 1250,
   "website_band_top": 2500,
   "prices": {
-    "coach_intro": 125,
-    "coach_session": 250,
-    "coach_package": 895,
-    "coach_after_intro": 770,
-    "coach_both": 1695,
+    "coach_session": 125,
+    "coach_package_ai": 500,
+    "coach_package_web": 625,
+    "coach_rest_ai": 375,
+    "coach_rest_web": 500,
+    "coach_both": 1125,
     "graduate_credit": 150,
-    "ads_session": 250,
+    "ads_session": 125,
     "ai_trial": 250,
     "ai_setup": 1000,
     "ai_extra_person": 250,
@@ -25,25 +26,91 @@
   },
   "schema": {
     "coaching/index.html": [
-      {"name": "Coaching intro session", "key": "coach_intro", "description": "Two hours, AI or website, half price."},
-      {"name": "Coaching session", "key": "coach_session", "description": "Two hours."},
-      {"name": "Ten hours of coaching", "key": "coach_package", "description": "Five two-hour sessions, AI or website."},
-      {"name": "AI and website coaching together", "key": "coach_both", "description": "Twenty hours: both tracks."},
-      {"name": "Run your own Google Ads", "key": "ads_session", "description": "A two-hour session, once your website and tracking are ready."}
+      {
+        "name": "Coaching session",
+        "key": "coach_session",
+        "description": "Two hours, AI or website."
+      },
+      {
+        "name": "Ten hours of AI coaching",
+        "key": "coach_package_ai",
+        "description": "Five two-hour sessions on Claude for your business."
+      },
+      {
+        "name": "Ten hours of website coaching",
+        "key": "coach_package_web",
+        "description": "Five two-hour sessions on your own website."
+      },
+      {
+        "name": "AI and website coaching together",
+        "key": "coach_both",
+        "description": "Twenty hours: both tracks."
+      },
+      {
+        "name": "Run your own Google Ads",
+        "key": "ads_session",
+        "description": "A two-hour session, once your website and tracking are ready."
+      }
     ],
     "ai-automations/index.html": [
-      {"name": "Four-week trial", "key": "ai_trial", "description": "One job of your choice, for one person, for four weeks."},
-      {"name": "Set-up, all five jobs", "key": "ai_setup", "from": true, "description": "For one person."},
-      {"name": "Extra team member", "key": "ai_extra_person", "description": "Each extra person on the set-up."},
-      {"name": "Maintenance care plan", "key": "ai_care", "monthly": true, "description": "Optional, after set-up."},
-      {"name": "Growth care plan", "key": "ai_growth", "monthly": true, "description": "Optional, after set-up."}
+      {
+        "name": "Four-week trial",
+        "key": "ai_trial",
+        "description": "One job of your choice, for one person, for four weeks."
+      },
+      {
+        "name": "Set-up, all five jobs",
+        "key": "ai_setup",
+        "from": true,
+        "description": "For one person."
+      },
+      {
+        "name": "Extra team member",
+        "key": "ai_extra_person",
+        "description": "Each extra person on the set-up."
+      },
+      {
+        "name": "Maintenance care plan",
+        "key": "ai_care",
+        "monthly": true,
+        "description": "Optional, after set-up."
+      },
+      {
+        "name": "Growth care plan",
+        "key": "ai_growth",
+        "monthly": true,
+        "description": "Optional, after set-up."
+      }
     ],
     "websites/index.html": [
-      {"name": "One-page website", "key": "web_one_page", "from": true},
-      {"name": "Two to four page website", "key": "web_small", "from": true},
-      {"name": "Website rebuild", "key": "web_rebuild", "from": true, "description": "A full rebuild in your own words."},
-      {"name": "Google Business Profile set-up", "key": "web_gbp", "description": "For one office."},
-      {"name": "Hosting and care", "key": "web_hosting", "from": true, "monthly": true}
+      {
+        "name": "One-page website",
+        "key": "web_one_page",
+        "from": true
+      },
+      {
+        "name": "Two to four page website",
+        "key": "web_small",
+        "from": true
+      },
+      {
+        "name": "Website rebuild",
+        "key": "web_rebuild",
+        "from": true,
+        "description": "A full rebuild in your own words."
+      },
+      {
+        "name": "Google Business Profile set-up",
+        "key": "web_gbp",
+        "description": "For one office."
+      },
+      {
+        "name": "Hosting and care",
+        "key": "web_hosting",
+        "from": true,
+        "monthly": true
+      }
     ]
-  }
+  },
+  "_coaching_rule": "Coaching is half the price of the same result done for you: a session is half of one AI job (ai_trial), ten hours of AI coaching half of ai_setup, ten hours of website coaching half of web_rebuild, both tracks half of both. coach_rest_* is the ten hours less the first session."
 }

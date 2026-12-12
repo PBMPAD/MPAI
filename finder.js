@@ -71,8 +71,8 @@
 
   function coach(track, lvl, why) {
     var t = track === "ai" ? "AI coaching" : "Website coaching";
-    return { strand: "coach", tag: "Coaching, done with you", title: t + (lvl === "intro" ? ": an intro session" : ": 10 hours"),
-      price: lvl === "intro" ? m(P.coach_intro) + " for two hours, half price" : m(P.coach_package) + " for five two-hour sessions",
+    return { strand: "coach", lvl: lvl, tag: "Coaching, done with you", title: t + (lvl === "intro" ? ": one two-hour session" : ": 10 hours"),
+      price: lvl === "intro" ? m(P.coach_session) + " for two hours" : m(track === "ai" ? P.coach_package_ai : P.coach_package_web) + " for five two-hour sessions",
       why: why, href: link("coaching/", { track: track, level: lvl }), go: "See " + (track === "ai" ? "AI coaching" : "website coaching") };
   }
   function recs() {
@@ -84,13 +84,13 @@
     if (a.diy === "learn") {
       if (ai && web && a.exp !== "new" && lb[a.ai] + lb[a.web] >= P.coach_both) {
         return [{ strand: "coach", tag: "Coaching, done with you", title: "AI and website coaching together", price: m(P.coach_both) + " for 20 hours, both tracks",
-          why: "You want both and you’re happy to learn. Doing both tracks together costs less than booking them one at a time.", href: link("coaching/", { track: "ai", level: "learn" }), go: "See coaching" }];
+          why: "You want both and you’re happy to learn: twenty hours across AI and your website, at half the price of having both done for you.", href: link("coaching/", { track: "ai", level: "learn" }), go: "See coaching" }];
       }
       if (ai) out.push(coach("ai", learnLvl(a.ai), whyLearn(a.ai)));
       if (web) out.push(coach("web", learnLvl(a.web), whyLearn(a.web)));
       if (out.length === 1) {
         var only = out[0];
-        if (only.title.indexOf("intro") > -1 && !(a.ai === "u" || (!ai && a.web === "u"))) out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. After the intro, the other four sessions cost " + m(P.coach_after_intro) + "."));
+        if (only.lvl === "intro" && !(a.ai === "u" || (!ai && a.web === "u"))) out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. Your first session counts, so the other four cost " + m(ai ? P.coach_rest_ai : P.coach_rest_web) + "."));
         else if (ai && (a.ai === "b2" || a.ai === "b3")) out.push(setup("Prefer me to do it after all? I set it up and make sure it works."));
         else if (ai && a.ai === "b1") out.push(trial());
         else if (web && (a.web === "w2" || a.web === "w3")) out.push(rebuild("Prefer me to do it after all? I rebuild it and you check every page."));
@@ -109,22 +109,22 @@
         else if (ai && a.ai === "b1") out.push(trial());
         else if (web && (a.web === "w2" || a.web === "w3")) out.push(rebuild(hand));
         else if (web && a.web === "w1") out.push(small());
-        else if (out[0].title.indexOf("intro") > -1 && a.ai !== "u" && a.web !== "u") out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. After the intro, the other four cost " + m(P.coach_after_intro) + "."));
+        else if (out[0].lvl === "intro" && a.ai !== "u" && a.web !== "u") out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. Your first session counts, so the other four cost " + m(ai ? P.coach_rest_ai : P.coach_rest_web) + "."));
       }
       return out.slice(0, 2);
     }
     // Do it for me
     var aiRec = null, webRec = null, aiNext = null, webNext = null;
     if (ai) {
-      if (a.ai === "u") { aiRec = coach("ai", "intro", "AI set-ups start at " + m(P.ai_setup) + ". A two-hour intro shows you what Claude can do on your own work, for " + m(P.coach_intro) + ", and you keep what you build."); }
-      else if (a.ai === "b1") { aiRec = trial(); aiNext = coach("ai", "intro", "Or learn to do some of it yourself: two hours, half price, at your own keyboard."); }
+      if (a.ai === "u") { aiRec = coach("ai", "intro", "AI set-ups start at " + m(P.ai_setup) + ". A two-hour session shows you what Claude can do on your own work, for " + m(P.coach_session) + ", and you keep what you build."); }
+      else if (a.ai === "b1") { aiRec = trial(); aiNext = coach("ai", "intro", "Or learn to do some of it yourself: two hours at your own keyboard, for " + m(P.coach_session) + "."); }
       else if (a.ai === "unsure") { aiRec = chat(); aiNext = trial(); }
       else { aiRec = setup(a.exp === "new" ? "You don’t need to know anything about AI. I set it up in your own email and files, and show you how to use it." : "It fits your budget: five jobs set up in your own email and files, and I make sure they work.");
         aiNext = care(); }
     }
     if (web) {
-      if (a.web === "u" || a.web === "unsure") { webRec = check(a.web === "u" ? "Not ready to spend much yet? I’ll look at your site for free and tell you three things I’d fix first." : "Not sure what it needs yet? I’ll look at your site for free and tell you three things I’d fix first."); webNext = coach("web", "intro", "Or learn to improve your own site: two hours, half price, and you keep a scorecard of how your site is doing now."); }
-      else if (a.web === "w1") { webRec = small(); webNext = coach("web", "intro", "Or learn to improve the site you have: two hours, half price, and you keep a scorecard of how your site is doing now."); }
+      if (a.web === "u" || a.web === "unsure") { webRec = check(a.web === "u" ? "Not ready to spend much yet? I’ll look at your site for free and tell you three things I’d fix first." : "Not sure what it needs yet? I’ll look at your site for free and tell you three things I’d fix first."); webNext = coach("web", "intro", "Or learn to improve your own site: two hours for " + m(P.coach_session) + ", and you keep a scorecard of how your site is doing now."); }
+      else if (a.web === "w1") { webRec = small(); webNext = coach("web", "intro", "Or learn to improve the site you have: two hours for " + m(P.coach_session) + ", and you keep a scorecard of how your site is doing now."); }
       else { webRec = rebuild("Your budget covers a full rebuild, written in your own words and quick on a phone. You check every page before it goes live."); webNext = gbp(); }
     }
     if (aiRec && webRec) return [aiRec, webRec];

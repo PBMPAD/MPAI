@@ -35,7 +35,8 @@ a:hover{text-decoration-thickness:2px}
 .skip:focus{top:12px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums lining-nums}
-.vat{font-size:.85rem;color:var(--soft);font-weight:400}
+.vat{font-size:.85rem;color:var(--soft);font-weight:400;white-space:nowrap}
+.vat.on-navy-soft{color:var(--on-navy-soft)}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.7em 1.35em;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:var(--white);font:700 1rem/1.2 var(--head);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}

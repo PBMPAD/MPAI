@@ -2,8 +2,8 @@
 // Usage, from the repo root:  node tools/apply-offers.js
 //
 // What it changes, in each page listed in PAGES:
-// 1. Any element with data-price="key" gets the price as its text, e.g. <span data-price="coach_intro">£125</span>.
-//    Sums work too: data-price="coach_package-coach_intro" shows the difference.
+// 1. Any element with data-price="key" gets the price as its text, e.g. <span data-price="coach_session">£125</span>.
+//    Sums work too: data-price="coach_package_ai-coach_session" shows the difference.
 // 2. <script type="application/json" id="offers-data"> gets a copy of the prices, for the finder and the
 //    "next level" sections (no fetch needed, and nothing is stored or sent).
 // 3. <script type="application/ld+json" id="ld-service"> gets its "offers" rebuilt from offers.json "schema".
