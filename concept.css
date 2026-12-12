@@ -802,3 +802,21 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .est-more li{display:flex;justify-content:space-between;gap:12px;font-size:1rem}
 .est-more .inv-a{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.est-more li{flex-direction:column;gap:0}.est-more .inv-a{text-align:left}}
+
+/* AI page: the example morning brief (from the live site) */
+.brief{background:var(--navy);color:var(--on-navy);border-radius:22px;padding:24px 26px 20px;max-width:440px;box-shadow:var(--shadow)}
+.brief-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brief-title{margin:0;font:700 1.1rem/1.2 var(--head);color:var(--white)}
+.brief-tag{font:700 .72rem/1 var(--head);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--on-navy-soft);border-radius:999px;padding:5px 9px;color:var(--on-navy)}
+.brief-time{margin:10px 0 6px;font:700 2.6rem/1 var(--head);color:var(--white);font-variant-numeric:tabular-nums}
+.brief-time small{font-size:1rem;font-weight:400;color:var(--on-navy-soft);margin-left:6px}
+.brief dl{margin:0}
+.brief dl div{padding:12px 0;border-top:1px solid rgba(220,230,238,.22)}
+.brief dt{font:700 .78rem/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:4px}
+.brief dd{margin:0;color:var(--white)}
+.brief-foot{margin:8px 0 0;font-size:.92rem;color:var(--on-navy-soft)}
+/* Websites page: an example site on a phone in the hero */
+.hero-phone{margin:0;justify-self:center;max-width:270px;width:100%}
+.hero-phone img{display:block;width:100%;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:30px;border:8px solid var(--navy);box-shadow:var(--shadow);background:var(--white)}
+.hero-phone figcaption{text-align:center;font-size:.92rem;font-weight:600;color:var(--navy);margin-top:10px}
+@media (max-width:760px){.hero-phone{max-width:230px}}
