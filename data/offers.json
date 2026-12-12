@@ -1,0 +1,49 @@
+{
+  "_read_me": "Every price on the concept pages comes from here. Change a number, then run: node tools/apply-offers.js. That writes the prices into each page, its hidden Google data and the finder. All prices are in pounds, no VAT added.",
+  "vat_note": "No VAT added",
+  "website_rebuild_floor": 1250,
+  "website_band_top": 2500,
+  "prices": {
+    "coach_intro": 125,
+    "coach_session": 250,
+    "coach_package": 895,
+    "coach_after_intro": 770,
+    "coach_both": 1695,
+    "graduate_credit": 150,
+    "ads_session": 250,
+    "ai_trial": 250,
+    "ai_setup": 1000,
+    "ai_extra_person": 250,
+    "ai_care": 100,
+    "ai_growth": 250,
+    "claude_pro": 18,
+    "web_one_page": 150,
+    "web_small": 350,
+    "web_rebuild": 1250,
+    "web_gbp": 150,
+    "web_hosting": 10
+  },
+  "schema": {
+    "coaching/index.html": [
+      {"name": "Coaching intro session", "key": "coach_intro", "description": "Two hours, AI or website, half price."},
+      {"name": "Coaching session", "key": "coach_session", "description": "Two hours."},
+      {"name": "Ten hours of coaching", "key": "coach_package", "description": "Five two-hour sessions, AI or website."},
+      {"name": "AI and website coaching together", "key": "coach_both", "description": "Twenty hours: both tracks."},
+      {"name": "Run your own Google Ads", "key": "ads_session", "description": "A two-hour session, once your website and tracking are ready."}
+    ],
+    "ai-automations/index.html": [
+      {"name": "Four-week trial", "key": "ai_trial", "description": "One job of your choice, for one person, for four weeks."},
+      {"name": "Set-up, all five jobs", "key": "ai_setup", "from": true, "description": "For one person."},
+      {"name": "Extra team member", "key": "ai_extra_person", "description": "Each extra person on the set-up."},
+      {"name": "Maintenance care plan", "key": "ai_care", "monthly": true, "description": "Optional, after set-up."},
+      {"name": "Growth care plan", "key": "ai_growth", "monthly": true, "description": "Optional, after set-up."}
+    ],
+    "websites/index.html": [
+      {"name": "One-page website", "key": "web_one_page", "from": true},
+      {"name": "Two to four page website", "key": "web_small", "from": true},
+      {"name": "Website rebuild", "key": "web_rebuild", "from": true, "description": "A full rebuild in your own words."},
+      {"name": "Google Business Profile set-up", "key": "web_gbp", "description": "For one office."},
+      {"name": "Hosting and care", "key": "web_hosting", "from": true, "monthly": true}
+    ]
+  }
+}
