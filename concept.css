@@ -59,6 +59,7 @@ header.cs .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
 #cs-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font:600 1rem/1 var(--head)}
 #cs-nav a:hover{background:rgba(15,27,45,.06)}
 #cs-nav a[aria-current]{color:var(--navy);box-shadow:inset 0 -3px 0 var(--acc)}
+.nav-msg{display:none}
 .nav-call{position:relative}
 .nav-call summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line-2);color:var(--navy);cursor:pointer}
 .nav-call summary::-webkit-details-marker{display:none}
@@ -78,6 +79,7 @@ header.cs .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
   html:not(.js) header.cs .wrap{flex-wrap:wrap;padding-bottom:8px}
   html:not(.js) #cs-nav ul{flex-direction:row;flex-wrap:wrap}
   .nav-cta{display:none}
+  .js .nav-msg{display:block;margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
 }
 
 /* Home hero and finder */
@@ -124,9 +126,10 @@ header.cs .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 8px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:.98rem;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s}
 .chip span:hover{border-color:var(--teal)}
-.chip input:checked+span{border-color:var(--teal-ink);background:var(--mint-wash);color:var(--navy)}
+.chip input:checked+span{border-color:var(--teal-ink);background:var(--teal-ink);color:#fff}
+.chip input:checked+span::before{content:"";width:14px;height:14px;margin-right:6px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-.chip.wide span{font-weight:400}
+
 .fd-go{margin-top:20px;width:100%}
 .fd-hint{font-size:.95rem;color:var(--soft);margin:10px 0 0}
 .fd-note{margin:16px 0 0;font-size:.92rem;color:var(--soft);display:flex;gap:8px;align-items:flex-start}
@@ -153,6 +156,7 @@ header.cs .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
 .rec h3{margin:0 0 4px;font-size:1.25rem}
 .rec .price{font:700 1.05rem/1.3 var(--head);color:var(--navy);margin:0 0 8px}
 .rec .why{font-size:1rem;margin:0 0 12px;color:var(--ink)}
+.fd-recap{font-size:.95rem;color:var(--soft);margin:-4px 0 0}
 .rec .why b{font-family:var(--head)}
 .rec a.go{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
 .fd-after{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
@@ -192,6 +196,7 @@ header.cs .wrap{display:flex;align-items:center;gap:18px;min-height:72px}
 .strand .how{font:600 1rem/1.3 var(--head);color:var(--soft);margin:0}
 .strand ul{margin:0;padding-left:1.1em}
 .strand li{margin-bottom:4px}
+.strand .more{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .strand .from{font:700 1.5rem/1.1 var(--head);color:var(--navy);margin:0 0 4px}
 @media (max-width:820px){.strand{grid-template-columns:minmax(0,1fr);gap:12px;padding:28px 0}}
 
@@ -250,6 +255,20 @@ table.nl td .ask{display:inline-flex;min-height:44px;align-items:center;font-wei
   table.nl td::before{content:attr(data-name);display:block;font:700 .95rem/1.25 var(--head);color:var(--navy);margin-bottom:4px}
   table.nl td.cur::after{content:"Where you’d start";display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:var(--navy);color:#fff;font:600 .8rem/1.2 var(--head)}
 }
+
+/* Phone: the levels as one card per level, the visitor's level first (built by concept.js) */
+.nl-cards{display:none;list-style:none;margin:0;padding:0;gap:12px}
+.nl-card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px 16px}
+.nl-card.cur{outline:3px solid var(--acc);outline-offset:0}
+.nl-card .rung{display:block;font:600 .9rem/1.2 var(--head);color:var(--soft)}
+.nl-card h3{margin:2px 0 6px;font-size:1.25rem}
+.nl-card .pr{font:700 1.3rem/1.2 var(--head);color:var(--navy)}
+.nl-card .here{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;font:600 .85rem/1.2 var(--head)}
+.nl-card dl{margin:10px 0 0}
+.nl-card dt{font:700 .95rem/1.3 var(--head);color:var(--navy);margin-top:10px}
+.nl-card dd{margin:4px 0 0;font-size:1rem}
+.nl-card dd ul{margin:0;padding-left:1.1em}
+@media (max-width:760px){.js .nl-cards{display:grid}.js table.nl{display:none}}
 
 /* Content blocks */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
@@ -375,6 +394,7 @@ details.faq .a p:last-child{margin-bottom:0}
 .cf input:focus-visible,.cf textarea:focus-visible,.cf select:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--teal-ink)}
 .cf .answers{background:var(--mint-wash);border-radius:14px;padding:14px 16px}
 .cf .answers textarea{background:#fff;min-height:120px}
+.cf .answers .added{margin:0 0 8px;font-weight:700;color:var(--navy);font-size:1rem}
 .cf .answers p{margin:6px 0 0;font-size:.92rem;color:var(--soft)}
 .cf .hp{position:absolute;left:-9999px}
 .cf .msg{margin:0;font-weight:700;min-height:1.4em}
@@ -392,7 +412,7 @@ details.faq .a p:last-child{margin-bottom:0}
 /* Footer */
 footer.cs{background:#0B1422;color:#AFC0CF;padding:56px 0 40px;font-size:1rem}
 footer.cs .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
-footer.cs a{color:#DCE6EE;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+footer.cs a{color:#DCE6EE;text-decoration:none;display:inline-flex;min-height:44px;min-width:44px;align-items:center}
 footer.cs a:hover{text-decoration:underline}
 footer.cs ul{list-style:none;margin:0;padding:0}
 footer.cs .bw{font:700 1.4rem/1 var(--head);color:#fff;margin-bottom:10px}

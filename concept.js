@@ -27,13 +27,15 @@
     exp: { "new": "New to it", dab: "I've dabbled", conf: "Confident" },
     diy: { learn: "Learn it myself", both: "A bit of both", me: "Do it for me" }
   };
+  // Only known answers are read from the address; anything else is ignored.
+  var ALLOWED = { exp: ["new", "dab", "conf"], diy: ["learn", "both", "me"], ai: ["u", "b1", "b2", "b3", "unsure", "none"], web: ["u", "w1", "w2", "w3", "unsure", "none"], track: ["ai", "web"], want: ["check", "chat"] };
   var KEYS = ["exp", "diy", "ai", "web", "level", "track", "to", "want"];
 
   function parse(h) {
     var out = {};
     String(h || "").replace(/^#/, "").split("&").forEach(function (kv) {
       var p = kv.split("="), k = p[0], v = decodeURIComponent(p[1] || "");
-      if (KEYS.indexOf(k) > -1 && /^[a-z0-9]{1,12}$/.test(v)) out[k] = v;
+      if (KEYS.indexOf(k) > -1 && /^[a-z0-9]{1,12}$/.test(v) && (!ALLOWED[k] || ALLOWED[k].indexOf(v) > -1)) out[k] = v;
     });
     return out;
   }
@@ -54,7 +56,7 @@
     if (a.web && o) lines.push("Budget for the website: " + bandLabel(o, "web", a.web));
     return lines.join("\n");
   }
-  window.MPAIF = { offers: offers, money: money, bands: bands, parse: parse, build: build, summary: summary, LABELS: LABELS };
+  window.MPAIF = { offers: offers, money: money, bands: bands, parse: parse, build: build, summary: summary, bandLabel: bandLabel, LABELS: LABELS };
 
   document.addEventListener("DOMContentLoaded", function () {
     var o = offers(), a = parse(location.hash);
@@ -93,6 +95,23 @@
       var here = t.querySelector('thead th[data-l="' + lvl + '"]');
       if (here) { var s = document.createElement("span"); s.className = "here"; s.textContent = a.level ? "Where you’d start" : "Where most people start"; here.appendChild(s); }
       apply(false);
+      // Phone: one card per level, the visitor's level first, then the next level up, then the one below
+      var rows = [].slice.call(t.querySelectorAll("tbody tr"));
+      var cards = document.createElement("ul"); cards.className = "nl-cards"; cards.setAttribute("aria-label", "Levels compared");
+      var buildCards = function (list) {
+        cards.innerHTML = "";
+        list.forEach(function (l) {
+          var th = t.querySelector('thead th[data-l="' + l + '"]'), li = document.createElement("li");
+          li.className = "nl-card" + (l === lvl ? " cur" : "");
+          var html = (l === lvl ? '<span class="here">' + (a.level ? "Where you’d start" : "Where most people start") + "</span>" : "") +
+            '<span class="rung">' + th.querySelector(".rung").textContent + "</span><h3>" + th.querySelector(".lvl").textContent + "</h3><dl>";
+          rows.forEach(function (r) { var td = r.querySelector('td[data-l="' + l + '"]'); html += "<dt>" + r.querySelector("th").textContent + "</dt><dd>" + td.innerHTML + "</dd>"; });
+          li.innerHTML = html + "</dl>"; cards.appendChild(li);
+        });
+      };
+      var ordered = [lvl].concat(i < levels.length - 1 ? [levels[i + 1]] : [], i > e && i > 0 ? [levels[i - 1]] : []);
+      buildCards(ordered);
+      t.parentNode.appendChild(cards);
       var tg = document.getElementById("nl-all");
       if (tg) {
         tg.hidden = false;
@@ -101,6 +120,7 @@
           tg.setAttribute("aria-expanded", all ? "true" : "false");
           tg.textContent = all ? "Show fewer levels" : "Show every level side by side";
           apply(all);
+          buildCards(all ? levels : ordered);
         });
       }
       var cap = document.getElementById("nl-cap");
@@ -110,7 +130,7 @@
       if (note && a.level && levels.indexOf(a.level) > -1) {
         var price = t.querySelector('td[data-l="' + lvl + '"] .pr');
         note.innerHTML = "";
-        var p1 = document.createElement("p"); var bb = document.createElement("b"); bb.textContent = "From your answers: start at " + name(lvl) + (price ? ", " + price.textContent.trim() : "") + ".";
+        var p1 = document.createElement("p"); var bb = document.createElement("b"); bb.textContent = "Your starting point, from your answers: " + name(lvl) + (price ? " (" + price.textContent.trim() + ")" : "") + ".";
         p1.appendChild(bb); note.appendChild(p1);
         var p2 = document.createElement("p"); var l1 = document.createElement("a"); l1.href = "#levels"; l1.textContent = "See what the next level gets you";
         var l2 = document.createElement("a"); l2.href = note.getAttribute("data-home") + "#" + build({ exp: a.exp, diy: a.diy, ai: a.ai, web: a.web }); l2.textContent = "change your answers";
@@ -131,9 +151,10 @@
   function initForm(f, a, o) {
     var $ = function (id) { return document.getElementById(id); };
     var box = $("cf-answers-box"), ta = $("cf-answers");
-    function fill(ans) {
+    function fill(ans, fromFinder) {
       var s = summary(ans || {}, o);
       if (s && box && ta) { ta.value = s; box.hidden = false; } else if (box) { box.hidden = true; }
+      var added = $("cf-added"); if (added) added.hidden = !fromFinder;
     }
     fill(a);
     window.MPAIF.fillForm = fill;

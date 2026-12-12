@@ -73,7 +73,7 @@
     var t = track === "ai" ? "AI coaching" : "Website coaching";
     return { strand: "coach", tag: "Coaching, done with you", title: t + (lvl === "intro" ? ": an intro session" : ": 10 hours"),
       price: lvl === "intro" ? m(P.coach_intro) + " for two hours, half price" : m(P.coach_package) + " for five two-hour sessions",
-      why: why, href: link("coaching/", { track: track, level: lvl }), go: "See " + t.toLowerCase() };
+      why: why, href: link("coaching/", { track: track, level: lvl }), go: "See " + (track === "ai" ? "AI coaching" : "website coaching") };
   }
   function recs() {
     var a = answers, out = [], ai = a.ai !== "none", web = a.web !== "none";
@@ -90,16 +90,27 @@
       if (web) out.push(coach("web", learnLvl(a.web), whyLearn(a.web)));
       if (out.length === 1) {
         var only = out[0];
-        if (only.title.indexOf("intro") > -1) out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. After the intro, the other four sessions cost " + m(P.coach_after_intro) + "."));
-        else out.push(ai ? setup("Prefer me to do it after all? I set it up and make sure it works.") : rebuild("Prefer me to do it after all? I rebuild it and you check every page."));
+        if (only.title.indexOf("intro") > -1 && !(a.ai === "u" || (!ai && a.web === "u"))) out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. After the intro, the other four sessions cost " + m(P.coach_after_intro) + "."));
+        else if (ai && (a.ai === "b2" || a.ai === "b3")) out.push(setup("Prefer me to do it after all? I set it up and make sure it works."));
+        else if (ai && a.ai === "b1") out.push(trial());
+        else if (web && (a.web === "w2" || a.web === "w3")) out.push(rebuild("Prefer me to do it after all? I rebuild it and you check every page."));
+        else if (web && a.web === "w1") out.push(small());
       }
       return out.slice(0, 2);
     }
     if (a.diy === "both") {
-      var credit = " Want me to take over after that? Once you’ve finished the ten hours, " + m(P.graduate_credit) + " comes off the done-for-you price.";
+      var credit = " If you go on to finish the ten hours and then want me to take over, " + m(P.graduate_credit) + " comes off the done-for-you price.";
       if (ai) out.push(coach("ai", learnLvl(a.ai), "Learn the basics on your own business first." + credit));
       if (web) out.push(coach("web", learnLvl(a.web), "Learn what makes your site work first." + credit));
-      if (out.length === 1) out.push(ai ? setup("This is the done-for-you step, for when you’re ready to hand it over.") : rebuild("This is the done-for-you step, for when you’re ready to hand it over."));
+      if (out.length === 1) {
+        // The second card never goes above the budget they gave
+        var hand = "The done-for-you step, for when you’re ready to hand it over. It fits the budget you gave.";
+        if (ai && (a.ai === "b2" || a.ai === "b3")) out.push(setup(hand));
+        else if (ai && a.ai === "b1") out.push(trial());
+        else if (web && (a.web === "w2" || a.web === "w3")) out.push(rebuild(hand));
+        else if (web && a.web === "w1") out.push(small());
+        else if (out[0].title.indexOf("intro") > -1 && a.ai !== "u" && a.web !== "u") out.push(coach(ai ? "ai" : "web", "learn", "When you’re ready for more: five sessions, five things built and working. After the intro, the other four cost " + m(P.coach_after_intro) + "."));
+      }
       return out.slice(0, 2);
     }
     // Do it for me
@@ -112,8 +123,8 @@
         aiNext = care(); }
     }
     if (web) {
-      if (a.web === "u" || a.web === "unsure") { webRec = check(a.web === "u" ? "Not ready to spend much yet? I’ll look at your site for free and tell you three things I’d fix first." : "Not sure what it needs yet? I’ll look at your site for free and tell you three things I’d fix first."); webNext = coach("web", "intro", "Or learn to improve your own site: two hours, half price, and you keep a baseline scorecard of how it’s doing."); }
-      else if (a.web === "w1") { webRec = small(); webNext = coach("web", "intro", "Or learn to improve the site you have: two hours, half price, and you keep a baseline scorecard of how it’s doing."); }
+      if (a.web === "u" || a.web === "unsure") { webRec = check(a.web === "u" ? "Not ready to spend much yet? I’ll look at your site for free and tell you three things I’d fix first." : "Not sure what it needs yet? I’ll look at your site for free and tell you three things I’d fix first."); webNext = coach("web", "intro", "Or learn to improve your own site: two hours, half price, and you keep a scorecard of how your site is doing now."); }
+      else if (a.web === "w1") { webRec = small(); webNext = coach("web", "intro", "Or learn to improve the site you have: two hours, half price, and you keep a scorecard of how your site is doing now."); }
       else { webRec = rebuild("Your budget covers a full rebuild, written in your own words and quick on a phone. You check every page before it goes live."); webNext = gbp(); }
     }
     if (aiRec && webRec) return [aiRec, webRec];
@@ -141,12 +152,12 @@
       return '<h2 id="fd-q" tabindex="-1">Just having a look?</h2><p>You don’t need AI or a website right now, and that’s fine. Here’s everything, no pressure.</p>' +
         '<div class="fd-after"><a class="btn btn-line" href="#everything">Show me everything</a><button type="button" class="textbtn" id="fd-again">Start again</button></div>';
     }
-    return '<h2 id="fd-q" tabindex="-1">Here’s where I’d start</h2><ul class="rec-list">' + r.map(function (c, i) {
+    return '<h2 id="fd-q" tabindex="-1">Here’s where I’d start</h2><p class="fd-recap">From your answers: ' + esc(recap()) + '</p><ul class="rec-list">' + r.map(function (c, i) {
       return '<li class="rec' + (i === 0 ? " first" : "") + '" data-strand="' + c.strand + '"><span class="tag">' + esc(c.tag) + '</span><h3>' + esc(c.title) + '</h3>' +
-        '<p class="price">' + esc(c.price) + ' <span class="vat">' + esc(o.vat) + '</span></p><p class="why"><b>Why this fits you:</b> ' + esc(c.why) + '</p>' +
+        '<p class="price">' + esc(c.price) + (/^Free/.test(c.price) ? "" : ' <span class="vat">' + esc(o.vat) + '</span>') + '</p><p class="why"><b>Why this fits you:</b> ' + esc(c.why) + '</p>' +
         '<a class="go' + (c.send ? " fd-send" : "") + '" href="' + esc(c.href) + '">' + esc(c.go) + ' <span aria-hidden="true">→</span></a></li>';
-    }).join("") + '</ul><div class="fd-after"><a class="btn fd-send" href="#send">Send me this</a><button type="button" class="textbtn" id="fd-again">Start again</button></div>' +
-      '<p class="fd-note">' + ICON_LOCK + '<span>“Send me this” fills in the form below with your answers. Nothing is sent until you press Send.</span></p>';
+    }).join("") + '</ul><div class="fd-after"><a class="btn fd-send" href="#send">Send these answers to Matthew</a><button type="button" class="textbtn" id="fd-again">Start again</button></div>' +
+      '<p class="fd-note">' + ICON_LOCK + '<span>This puts your answers into the form below. Nothing is sent until you add your name and press “Send me this”.</span></p>';
   }
 
   function go(step) { st.step = step; render(true); }
@@ -172,10 +183,15 @@
   app.addEventListener("change", function (e) { var err = document.getElementById("fd-err"); if (err && e.target.name) err.hidden = true; });
 
   function openSend() {
-    if (F.fillForm) F.fillForm(answers);
-    var s = document.getElementById("send"); if (!s) return;
-    s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    var n = document.getElementById("cf-name"); if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 350);
+    if (F.fillForm) F.fillForm(answers, true);
+    var f = document.getElementById("cf"); if (!f) return;
+    f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    // On a phone, don't pop the keyboard up over the answers: just move there. With a keyboard or mouse, focus the name field.
+    var n = document.getElementById("cf-name");
+    if (n && !matchMedia("(pointer: coarse)").matches) setTimeout(function () { n.focus({ preventScroll: true }); }, 350);
+  }
+  function recap() {
+    return [F.LABELS.exp[answers.exp], F.LABELS.diy[answers.diy], "AI: " + F.bandLabel(o, "ai", answers.ai), "website: " + F.bandLabel(o, "web", answers.web)].join(" · ");
   }
 
   // Coming back from a strand page with "change your answers": open at the results.
