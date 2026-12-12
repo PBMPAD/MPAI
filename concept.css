@@ -646,14 +646,14 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .btn,header.cs nav a,.brand span,.eyebrow{font-stretch:106%;letter-spacing:0}
 @media (max-width:520px){h1{font-size:2.05rem;letter-spacing:-.015em}}
 
-/* Brentwood places. The photos in images/places/ are placeholders, not committed: Matthew replaces them
-   with his own (woods.jpg, high-street.jpg, aerial.jpg). If a file is missing, the sky colour shows. */
+/* Places. The photos in images/places/ are AI-made stand-ins (no real place, no copied photo): Matthew replaces them
+   with his own (sky.jpg, high-street.jpg, high-street-2.jpg). If a file is missing, the sky colour shows. */
 .p2 .hero-strand{position:relative;isolation:isolate;background:var(--sky)!important;padding:64px 0 72px}
 .p2 .hero-strand::before{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,rgba(244,247,250,.94) 0,rgba(244,247,250,.86) 42%,rgba(244,247,250,.35) 75%,rgba(244,247,250,.1) 100%),var(--place) var(--place-y,40%)/cover no-repeat}
-[data-strand="ai"]{--place:url(images/places/woods.jpg);--place-y:35%}
-[data-strand="web"]{--place:url(images/places/aerial.jpg);--place-y:55%}
-[data-strand="coach"]{--place:url(images/places/woods.jpg);--place-y:35%}
+[data-strand="ai"]{--place:url(images/places/sky.jpg);--place-y:35%}
+[data-strand="web"]{--place:url(images/places/high-street-2.jpg);--place-y:30%}
+[data-strand="coach"]{--place:url(images/places/sky.jpg);--place-y:35%}
 .p2[data-strand="coach"] .hero-strand{background:var(--navy)!important}
 .p2[data-strand="coach"] .hero-strand::before{background:linear-gradient(90deg,rgba(15,27,45,.93) 0,rgba(15,27,45,.85) 45%,rgba(15,27,45,.45) 78%,rgba(15,27,45,.25) 100%),var(--place) var(--place-y)/cover no-repeat}
 .hero-strand .crumbs,.hero-strand .crumbs a{position:relative}
@@ -666,9 +666,9 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 
 /* ---------------------------------------------------------------- Concept 2: the rest of the site
    About, blog and posts, SEO, security, before and after, badges, privacy, thanks, 404. */
-.ph-woods{--place:url(images/places/woods.jpg);--place-y:35%}
+.ph-sky{--place:url(images/places/sky.jpg);--place-y:35%}
 .ph-high-street{--place:url(images/places/high-street.jpg);--place-y:30%}
-.ph-aerial{--place:url(images/places/aerial.jpg);--place-y:55%}
+.ph-street2{--place:url(images/places/high-street-2.jpg);--place-y:30%}
 .p2 .hero-strand.plain{background:linear-gradient(180deg,var(--sky) 0,var(--sky-2) 100%)!important;padding:56px 0 48px}
 .p2 .hero-strand.plain::before{display:none}
 .hero-strand.pg h1{max-width:16em}
