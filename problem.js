@@ -63,6 +63,7 @@
     var money = function (n) { return "£" + Math.round(n).toLocaleString("en-GB"); };
     var amt = function (key) { return key == null ? null : key === "quote" ? "tbc" : (offers[key] != null ? offers[key] : "tbc"); };
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    // Laid out like an invoice: one line per problem, any adjustments, then the total.
     function estimate() {
       if (!est) return;
       var rows = [], seen = {}, lines = ta.value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
@@ -74,42 +75,55 @@
         found.forEach(function (k) { if (!seen[k]) { seen[k] = 1; rows.push({ k: k, words: line }); } });
       });
       var howEl = f.querySelector('input[name="how"]:checked'), how = howEl ? howEl.value : "Not sure";
-      var wantC = how !== "Solve it for me", wantS = how !== "Show me how";
+      var cols = how === "Show me how" ? ["c"] : how === "Solve it for me" ? ["s"] : ["c", "s"];
+      var head = { c: "Show me how", s: "Solve it for me" };
       estBody.innerHTML = "";
-      if (!rows.length) { estBody.appendChild(el("p", "est-empty", "Pick a problem in step 2, or write your own, and a rough price appears here.")); return; }
-      var cT = 0, sAI = 0, sOther = 0, tbcC = 0, tbcS = 0, noS = 0, ul = el("ul", "est-list");
-      rows.forEach(function (r) {
-        var li = el("li", "est-row"), name = el("span", "est-n");
-        if (r.own) {
-          name.textContent = "“" + (r.own.length > 70 ? r.own.slice(0, 67) + "…" : r.own) + "”";
-          li.appendChild(name); li.appendChild(el("span", "est-p tbc", "Price TBC"));
-          tbcC++; tbcS++; ul.appendChild(li); return;
-        }
-        var p = probs[r.k], c = amt(p.c), s = amt(p.s), parts = [];
-        name.textContent = p.t;
-        if (r.words) name.appendChild(el("span", "est-w", " (matched from what you wrote)"));
-        if (wantC) { if (c === "tbc") { tbcC++; parts.push((wantS ? "Show me how " : "") + "Price TBC"); } else { cT += c; parts.push((wantS ? "Show me how " : "") + money(c)); } }
-        if (wantS) {
-          if (s === null) { noS++; parts.push(wantC ? "Solve it for me not offered yet" : "Not offered yet as done for you. Show me how " + money(c)); }
-          else if (s === "tbc") { tbcS++; parts.push((wantC ? "Solve it for me " : "") + "Price TBC"); }
-          else { if (p.ai) sAI += s; else sOther += s; parts.push((wantC ? "Solve it for me " : "") + "from " + money(s)); }
-        }
-        li.appendChild(name); li.appendChild(el("span", "est-p", parts.join(" · "))); ul.appendChild(li);
-      });
-      estBody.appendChild(ul);
-      var tot = el("div", "est-tot"), aiAll = offers[caps.ai_all], floor = offers[caps.solve_from] || 0;
-      if (wantC && cT) tot.appendChild(el("p", null, "Show me how: " + money(cT) + " for " + (cT / (offers.coach_session || cT) > 1 ? Math.round(cT / offers.coach_session) + " two-hour sessions" : "two hours") + (tbcC ? ", plus anything marked TBC" : "")));
-      if (wantS) {
-        var capped = aiAll && sAI > aiAll, sT = sOther + (capped ? aiAll : sAI);
-        if (sT) {
-          var shown = Math.max(sT, floor);
-          tot.appendChild(el("p", null, "Solve it for me: from " + money(shown) + (tbcS ? ", plus anything marked TBC" : "")));
-          if (capped) tot.appendChild(el("p", "est-note", "All five AI admin jobs together are " + money(aiAll) + ", so your AI jobs are capped at that."));
-          else if (shown > sT) tot.appendChild(el("p", "est-note", "Done-for-you work starts at " + money(floor) + "."));
-        } else if (tbcS && !noS) tot.appendChild(el("p", null, "Solve it for me: Price TBC"));
+      if (!rows.length) { estBody.appendChild(el("p", "est-empty", "Pick a problem in step 2, or write your own, and your rough price appears here.")); return; }
+
+      var tb = el("table", cols.length > 1 ? "inv two" : "inv"), cap = el("caption", "vh", "Rough price for the problems in step 2"), th = el("thead"), hr = el("tr");
+      tb.appendChild(cap);
+      hr.appendChild(el("th", "inv-i", "Problem")); cols.forEach(function (c) { var h = el("th", "inv-a", cols.length > 1 ? head[c] : "Price"); h.scope = "col"; hr.appendChild(h); });
+      hr.firstChild.scope = "col"; th.appendChild(hr); tb.appendChild(th);
+      var body = el("tbody"), sum = { c: 0, s: 0 }, ai = 0, off = 0, tbc = { c: 0, s: 0 }, priced = { c: 0, s: 0 };
+      function line(label, cells, cls) {
+        var tr = el("tr", cls), t = el("th", "inv-i"); t.scope = "row";
+        if (label.nodeType) t.appendChild(label); else t.textContent = label;
+        tr.appendChild(t); cols.forEach(function (c) { tr.appendChild(el("td", "inv-a", cells[c] == null ? "" : cells[c])); }); body.appendChild(tr);
       }
-      if (tot.childNodes.length) estBody.appendChild(tot);
-      estBody.appendChild(el("p", "est-note", "A rough guide, not a quote. I fix the price with you before you pay anything."));
+      rows.forEach(function (r) {
+        var cells = {}, lab = document.createElement("span");
+        if (r.own) {
+          lab.textContent = "“" + (r.own.length > 60 ? r.own.slice(0, 57) + "…" : r.own) + "”";
+          cols.forEach(function (c) { cells[c] = "TBC"; tbc[c]++; });
+          return line(lab, cells, "tbc");
+        }
+        var p = probs[r.k]; lab.textContent = p.t;
+        if (r.words) lab.appendChild(el("span", "est-w", " matched from what you wrote"));
+        cols.forEach(function (c) {
+          var v = amt(p[c]);
+          if (v === null) { cells[c] = "Not offered"; off++; }
+          else if (v === "tbc") { cells[c] = "TBC"; tbc[c]++; }
+          else { cells[c] = money(v); sum[c] += v; priced[c]++; if (c === "s" && p.ai) ai += v; }
+        });
+        line(lab, cells);
+      });
+      // Adjustments, shown as their own lines so the total still adds up
+      var aiAll = offers[caps.ai_all], floor = offers[caps.solve_from] || 0, notes = [];
+      if (cols.indexOf("s") > -1) {
+        if (aiAll && ai > aiAll) { var cut = ai - aiAll; sum.s -= cut; line("All five AI admin jobs together are " + money(aiAll), { s: "−" + money(cut) }, "adj"); }
+        if (priced.s && sum.s < floor) { var up = floor - sum.s; sum.s = floor; line("Done for you starts at " + money(floor), { s: "+" + money(up) }, "adj"); }
+      }
+      tb.appendChild(body);
+      var tf = el("tfoot"), tr = el("tr", "inv-tot"), tt = el("th", "inv-i", "Total, from"); tt.scope = "row"; tr.appendChild(tt);
+      cols.forEach(function (c) {
+        var txt = priced[c] ? money(sum[c]) + (tbc[c] ? " + TBC" : "") : (tbc[c] ? "TBC" : "Not offered");
+        tr.appendChild(el("td", "inv-a", txt));
+      });
+      tf.appendChild(tr); tb.appendChild(tf); estBody.appendChild(tb);
+      if (cols.indexOf("c") > -1 && priced.c > 1) notes.push("Show me how is " + money(offers.coach_session) + " for each two-hour session.");
+      if (off) notes.push("“Not offered” means I coach that one rather than do it for you, so choose Show me how for it.");
+      notes.push("A rough guide, not a quote. I fix the price with you before you pay anything.");
+      estBody.appendChild(el("p", "est-note", notes.join(" ")));
     }
     f.addEventListener("change", function (e) { if (e.target.name === "how") estimate(); });
     if (est) { est.hidden = false; estimate(); }

@@ -717,7 +717,7 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .pf .chips-wrap{margin-bottom:16px}
 
 /* Rough price on the homepage form (shown only with JavaScript; nothing stored) */
-.est{margin-top:20px;padding:16px 0 0 16px;border-left:4px solid var(--teal-ink)}
+.est{margin-top:20px;padding:18px 20px;border:1px solid var(--line-2);border-top:4px solid var(--teal-ink);border-radius:6px;background:var(--white)}
 .est-h{margin:0 0 10px;font-size:1.1rem;font-weight:700;color:var(--navy)}
 .est-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .est-row{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
@@ -759,3 +759,33 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .ba-one figure{margin:0}
 .ba-one figcaption{font-size:.92rem;color:var(--soft);margin-top:8px}
 .ba-note{margin-top:14px;max-width:46em}
+
+/* Rough price as an invoice */
+.inv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}
+.inv th,.inv td{padding:9px 0;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.inv thead th{font:700 .82rem/1.2 var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);border-bottom:2px solid var(--navy);padding-top:0}
+.inv .inv-i{font-weight:600;color:var(--navy);padding-right:12px}
+.inv tbody .inv-i{font-weight:400;color:var(--ink)}
+.inv .inv-a{text-align:right;white-space:nowrap;padding-left:12px;width:1%}
+.inv thead .inv-a{white-space:normal;min-width:5.5em}
+.inv tr.tbc td,.inv tr.adj th,.inv tr.adj td{color:var(--soft)}
+.inv tr.adj th{font-style:italic}
+.inv .est-w{display:block;font-size:.86rem;color:var(--soft)}
+.inv tfoot th,.inv tfoot td{font-weight:700;color:var(--navy);font-size:1.12rem;border-bottom:3px double var(--navy);border-top:2px solid var(--navy);padding-top:12px}
+@media (max-width:420px){.inv{font-size:.95rem}.inv thead .inv-a{min-width:4.5em}}
+@media (max-width:560px){
+.est{padding:16px 14px}
+.inv.two,.inv.two thead,.inv.two tbody,.inv.two tfoot{display:block}
+.inv.two tr{display:grid;grid-template-columns:minmax(0,1fr) 7.4em 7.4em;column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.inv.two th,.inv.two td{border-bottom:0;padding:0}
+.inv.two .inv-i{grid-column:1/-1;padding:0 0 4px}
+.inv.two .inv-a{grid-column:auto;width:auto;min-width:0}
+.inv.two tr>.inv-a:nth-child(2){grid-column:2}
+.inv.two thead tr{border-bottom:2px solid var(--navy)}
+.inv.two thead th{border-bottom:0}
+.inv.two thead .inv-i{display:none}
+.inv.two thead tr::before{content:"";grid-column:1}
+.inv.two tfoot tr{border-top:2px solid var(--navy);border-bottom:3px double var(--navy);padding-top:10px}
+.inv.two tfoot th,.inv.two tfoot td{border:0;padding-top:0}
+.inv.two tbody tr:last-child{border-bottom:0}
+}
