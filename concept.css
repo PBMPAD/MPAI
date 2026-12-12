@@ -820,3 +820,11 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .hero-phone img{display:block;width:100%;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:30px;border:8px solid var(--navy);box-shadow:var(--shadow);background:var(--white)}
 .hero-phone figcaption{text-align:center;font-size:.92rem;font-weight:600;color:var(--navy);margin-top:10px}
 @media (max-width:760px){.hero-phone{max-width:230px}}
+/* Picked problems: numbered in the order picked and crossed off like a to-do list */
+.pf .chip{display:inline-flex;align-items:center;gap:8px}
+.pf .chip{position:relative}
+.pf .chip[aria-pressed=true]{padding-left:46px}
+.pf .chip[aria-pressed=true]::before{content:attr(data-n);position:absolute;left:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--teal-ink);color:var(--white);font-weight:700;font-size:.9rem;line-height:1}
+.pf .chip[aria-pressed=true]{text-decoration:line-through;text-decoration-color:var(--teal-ink);text-decoration-thickness:2px}
+.chips-count{margin:8px 0 0;font-weight:700;color:var(--teal-ink);min-height:1.25em}
+.chips-count:empty{display:none}

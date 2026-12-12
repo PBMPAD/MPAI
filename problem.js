@@ -26,19 +26,30 @@
       var ws = probs[k].k || []; if (ws.length) rx[k] = new RegExp("\\b(" + ws.map(esc).join("|") + ")\\b", "i");
     });
 
+    // Picked examples are kept in a numbered list of their own; the text box is only for the visitor's own words
+    var picked = [], count = $("pf-count");
+    f.noValidate = true;
+    ta.removeAttribute("required");
+    ta.placeholder = "Anything not listed? Write it in your own words.";
     function syncChips() {
       chipsUl.querySelectorAll(".chip").forEach(function (c) {
-        var t = label(c.getAttribute("data-p")) || c.textContent;
-        c.setAttribute("aria-pressed", ta.value.indexOf(t) > -1 ? "true" : "false");
+        var i = picked.indexOf(c.getAttribute("data-p"));
+        c.setAttribute("aria-pressed", i > -1 ? "true" : "false");
+        if (i > -1) c.setAttribute("data-n", i + 1); else c.removeAttribute("data-n");
       });
+      if (count) count.textContent = picked.length ? picked.length + " picked" : "";
       estimate();
     }
-    function add(key) {
-      var t = label(key); if (!t) return;
-      var v = ta.value.trim();
-      if (v.indexOf(t) > -1) ta.value = v.split("\n").filter(function (l) { return l.trim() !== t; }).join("\n");
-      else ta.value = v ? v + "\n" + t : t;
+    function add(key, keep) {
+      if (!label(key)) return;
+      var i = picked.indexOf(key);
+      if (i > -1) { if (!keep) picked.splice(i, 1); }
+      else { picked.push(key); if (!chipsUl.querySelector('.chip[data-p="' + key + '"]')) chipsUl.insertBefore(chip(key), chipsUl.firstChild); }
       syncChips();
+    }
+    function problemText() {
+      var own = ta.value.trim(), list = picked.map(function (k, i) { return (i + 1) + ". " + label(k); }).join("\n");
+      return list && own ? list + "\n\nIn their own words:\n" + own : list || own;
     }
     function chip(key) {
       var li = document.createElement("li"), b = document.createElement("button");
@@ -52,7 +63,8 @@
     var base = [].slice.call(chipsUl.children).map(function (li) { return li.querySelector(".chip").getAttribute("data-p"); });
     var baseLbl = $("pf-chips-lbl").textContent;
     $("pf-type").addEventListener("change", function () {
-      var list = types[this.value], keys = list ? list.map(function (x) { return x[0]; }) : base;
+      var list = types[this.value], keys = list ? list.map(function (x) { return x[0]; }) : base.slice();
+      picked.forEach(function (k) { if (keys.indexOf(k) < 0) keys.unshift(k); });
       chipsUl.innerHTML = ""; keys.forEach(function (k) { chipsUl.appendChild(chip(k)); });
       $("pf-chips-lbl").textContent = list ? "Problems owners like you often bring me. Pick one or more, or write your own below. Each one adds to your rough price in step 3." : baseLbl;
       note.textContent = list ? "The examples below now suit your business." : "";
@@ -66,7 +78,9 @@
     // Laid out like an invoice: one line per problem, any adjustments, then the total.
     function estimate() {
       if (!est) return;
-      var rows = [], seen = {}, lines = ta.value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      var rows = [], seen = {};
+      picked.forEach(function (k) { seen[k] = 1; rows.push({ k: k }); });
+      var lines = ta.value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
       lines.forEach(function (line) {
         var hit = Object.keys(probs).filter(function (k) { return probs[k].t === line; });
         if (hit.length) { if (!seen[hit[0]]) { seen[hit[0]] = 1; rows.push({ k: hit[0] }); } return; }
@@ -150,7 +164,7 @@
     // Start from a problem: links on this page (data-p) and from the service pages (#p=key)
     function start(key, focus) {
       if (!probs[key]) return;
-      if (ta.value.indexOf(label(key)) < 0) add(key);
+      add(key, true);
       $("problem").scrollIntoView({ block: "start" });
       if (focus) ta.focus({ preventScroll: true });
     }
@@ -165,14 +179,14 @@
     var say = function (txt, err) { var el = $("pf-msg"); el.textContent = txt; el.className = "msg" + (err ? " err" : ""); };
     f.addEventListener("submit", function (e) {
       e.preventDefault(); if (sent) return;
-      var pr = clip(ta.value, 1500), nm = clip($("pf-name").value, 80), em = clip($("pf-email").value, 200), btn = $("pf-send");
-      if (!pr) { say("Tell me the problem first, in a line or two.", 1); ta.focus(); return; }
+      var pr = clip(problemText(), 1500), nm = clip($("pf-name").value, 80), em = clip($("pf-email").value, 200), btn = $("pf-send");
+      if (!pr) { say("Pick a problem or tell me yours first, in a line or two.", 1); ta.focus(); return; }
       if (!nm) { say("Add your name, so I know who to reply to.", 1); $("pf-name").focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say("That email address doesn’t look right. Check it and try again.", 1); $("pf-email").focus(); return; }
       if ($("pf-hp").value) { sent = true; say("Sent. I’ll reply by email."); return; }
       var how = f.querySelector('input[name="how"]:checked'), sel = $("pf-type");
       var fd = new FormData();
-      fd.append("_subject", "Problem enquiry: " + pr.split("\n")[0].slice(0, 60));
+      fd.append("_subject", "Problem enquiry: " + pr.split("\n")[0].replace(/^1\. /, "").slice(0, 60));
       fd.append("side", "Problem"); fd.append("source", "Problem homepage");
       fd.append("problem", pr); fd.append("name", nm); fd.append("email", em);
       fd.append("business_type", sel.value ? sel.options[sel.selectedIndex].text : "");
