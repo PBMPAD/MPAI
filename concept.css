@@ -8,7 +8,7 @@
   --acc:var(--teal);--acc-ink:var(--teal-ink);--acc-wash:var(--mint-wash);
   --r:18px;--r-sm:12px;
   --shadow:0 1px 2px rgba(15,27,45,.06),0 18px 40px -18px rgba(15,27,45,.28);
-  --head:"Space Grotesk",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --head:"Archivo",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;
   --focus:#0B6E68;
   --on-navy:#DCE6EE;--on-navy-soft:#C9D6E2;--navy-2:#1d2f4a;--navy-deep:#0B1422;--foot-soft:#AFC0CF;--mint-hover:#BEE8E2;--mint-wash-2:#EAF7F5;--coach-wash:#E6EEF5;--error:#A3261B;--field-edge:#7D8A98;
   color-scheme:light;
@@ -637,3 +637,11 @@ body.p2{background:var(--frame)}
 #asked .case,#asked .case:first-child,#asked .case:last-child{background:none;border:0;border-top:3px solid var(--navy);border-radius:0;padding:22px 0 0}
 #asked .placeholder{background:var(--white)}
 #asked .placeholder{background:none;border-radius:0;border-width:2px 0 0}
+
+/* Headline font: Archivo, set wide like van and shopfront lettering (chosen 12/12/26, replacing Space Grotesk,
+   which reads as an AI and tech-startup default). Body text stays Atkinson Hyperlegible. */
+:root{--head:"Archivo",system-ui,sans-serif}
+h1,h2{font-stretch:120%;font-weight:800;letter-spacing:-.01em}
+h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
+.btn,header.cs nav a,.brand span,.eyebrow{font-stretch:106%;letter-spacing:0}
+@media (max-width:520px){h1{font-size:2.05rem;letter-spacing:-.015em}}
