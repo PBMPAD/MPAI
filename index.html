@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<link rel="stylesheet" href="concept.css?v=20261213i">
+<link rel="stylesheet" href="concept.css?v=20261213m">
 <script>document.documentElement.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play');</script>
 <script src="concept.js?v=20261213a" defer></script>
 <script type="application/ld+json">
@@ -65,38 +65,44 @@
 <p class="hint" id="pf-type-note" aria-live="polite"></p>
 </div>
 
+<fieldset class="stp how area">
+<legend class="stp-h"><span class="n" aria-hidden="true">2</span>What do you need help with?</legend>
+<div class="how-opts area-opts">
+<label class="how-o"><input type="radio" name="area" value="AI" id="pf-area-ai"><span class="how-t">AI</span><span class="how-d">Email, quotes, invoices, calls and paperwork.</span></label>
+<label class="how-o"><input type="radio" name="area" value="Website" id="pf-area-web"><span class="how-t">Website</span><span class="how-d">Your website, Google Maps and getting found.</span></label>
+<label class="how-o"><input type="radio" name="area" value="Both" id="pf-area-both"><span class="how-t">Both</span><span class="how-d">A bit of each.</span></label>
+</div>
+</fieldset>
+
 <div class="stp">
-<label class="stp-h" for="pf-problem"><span class="n" aria-hidden="true">2</span>What’s getting in the way?</label>
-<div class="chips-wrap" id="pf-chips-box"><p class="chips-lbl" id="pf-chips-lbl">Pick one or more, or write your own below. Each one adds to your rough price in step 3.</p>
+<label class="stp-h" for="pf-problem"><span class="n" aria-hidden="true">3</span>What’s getting in the way?</label>
+<p class="hint area-wait" id="pf-area-wait" hidden>Choose AI, Website or Both in step 2 to see the problems I fix.</p>
+<div class="chips-wrap" id="pf-chips-box"><p class="chips-lbl" id="pf-chips-lbl">Pick one or more, or write your own below. Each one adds to your rough price in step 4.</p>
 <ul class="chips" id="pf-chips" aria-labelledby="pf-chips-lbl"><li><button type="button" class="chip" data-p="web_enquiries" aria-pressed="false">My website doesn’t bring in enquiries</button></li><li><button type="button" class="chip" data-p="content" aria-pressed="false">My content sounds like everyone else’s</button></li><li><button type="button" class="chip" data-p="ads" aria-pressed="false">Each enquiry from my Google Ads costs too much</button></li><li><button type="button" class="chip" data-p="evenings" aria-pressed="false">I spend my evenings on emails and quotes</button></li><li><button type="button" class="chip" data-p="invoices" aria-pressed="false">I forget to send and chase invoices</button></li><li><button type="button" class="chip" data-p="start_ai" aria-pressed="false">I don’t know where to start with AI</button></li></ul><p class="chips-count" id="pf-count" aria-live="polite"></p></div>
 <textarea id="pf-problem" name="problem" rows="4" maxlength="1500" required aria-describedby="pf-problem-hint" placeholder="In your own words. Two or three lines is plenty."></textarea>
 <p class="hint" id="pf-problem-hint">For example, “I spend every Sunday writing quotes”. You don’t need to know the answer.</p>
 </div>
 
 <fieldset class="stp how">
-<legend class="stp-h"><span class="n" aria-hidden="true">3</span>How would you like it fixed?</legend>
+<legend class="stp-h"><span class="n" aria-hidden="true">4</span>How would you like it fixed?</legend>
 <div class="how-opts">
 <label class="how-o"><input type="radio" name="how" value="Show me how" id="pf-how-coach"><span class="how-t">Show me how</span><span class="how-d">You fix it at your own keyboard, with me beside you, and go away with homework. Half the price.</span><span class="how-p">From <span data-price="coach_session">£125</span> for two hours</span></label>
 <label class="how-o"><input type="radio" name="how" value="Solve it for me" id="pf-how-solve"><span class="how-t">Solve it for me</span><span class="how-d">I build it, test it on your own accounts and hand it over working.</span><span class="how-p">From <span data-price="solve_from">£250</span>, price agreed first</span></label>
 <label class="how-o how-u"><input type="radio" name="how" value="Not sure" id="pf-how-unsure" checked><span class="how-t">Not sure yet</span><span class="how-d">We’ll work it out on the call.</span></label>
 </div>
-<div class="team"><label for="pf-team">How many people would use it? <span class="opt">(optional, for AI jobs)</span></label>
+<div class="team" id="pf-team-box"><label for="pf-team">How many people would use it? <span class="opt">(optional, for AI jobs)</span></label>
 <select id="pf-team" name="team_size"><option value="">Choose</option><option value="1">Just me</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 to 10 people</option><option value="11">More than 10</option></select></div>
 <div class="est" id="pf-est" hidden aria-live="polite"><p class="est-h">Your rough price</p><div id="pf-est-body"></div></div>
 <p class="vat-l"><span class="vat">No VAT added.</span></p>
 </fieldset>
-
-<div class="stp">
-<label class="stp-h" for="pf-site"><span class="n" aria-hidden="true">4</span>Your website <span class="opt">(optional)</span></label>
-<input type="text" id="pf-site" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" aria-describedby="pf-site-hint">
-<p class="hint" id="pf-site-hint">Helps me understand your business before I reply. I read it myself.</p>
-</div>
 
 <div class="stp who">
 <p class="stp-h" id="pf-who"><span class="n" aria-hidden="true">5</span>Where should I reply?</p>
 <div class="who-g" role="group" aria-labelledby="pf-who">
 <div><label for="pf-name">Your name</label><input type="text" id="pf-name" name="name" autocomplete="name" required></div>
 <div><label for="pf-email">Email</label><input type="email" id="pf-email" name="email" autocomplete="email" required></div>
+<div class="who-site"><label for="pf-site">Your website <span class="opt">(optional)</span></label><input type="text" id="pf-site" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" aria-describedby="pf-site-hint">
+<p class="hint" id="pf-site-hint">Helps me understand your business before I reply. I read it myself.</p></div>
 </div>
 </div>
 
@@ -182,7 +188,7 @@
 <p><a class="btn" href="#problem">Tell me the problem</a></p>
 </div></section>
 </main>
-<script src="problem.js?v=20261213f" defer></script>
+<script src="problem.js?v=20261213h" defer></script>
 <footer class="cs"><div class="wrap">
 <div><p class="bw">MPAI</p><p>More time for the work that matters. Coaching, websites and AI set-ups for small businesses in Brentwood and surrounding areas, and across the UK on Teams.</p><p><a href="badges/">Claude Academy trained</a></p></div>
 <div><ul>

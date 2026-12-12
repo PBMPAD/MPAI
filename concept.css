@@ -828,3 +828,9 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .pf .chip[aria-pressed=true]{text-decoration:line-through;text-decoration-color:var(--teal-ink);text-decoration-thickness:2px}
 .chips-count{margin:8px 0 0;font-weight:700;color:var(--teal-ink);min-height:1.25em}
 .chips-count:empty{display:none}
+/* Step 2: AI, Website or Both */
+.pf [hidden]{display:none!important}
+.area .area-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.area-wait{margin:0}
+.who-g .who-site{grid-column:1/-1}
+@media (max-width:560px){.area .area-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.area .how-o{padding:12px 6px;justify-items:center;text-align:center;min-height:44px}.area .how-o input{position:static;margin:0 0 4px}.area .how-d{display:none}}

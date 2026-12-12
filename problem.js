@@ -59,17 +59,33 @@
     chipsUl.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) add(b.getAttribute("data-p")); });
     ta.addEventListener("input", syncChips);
 
-    // Business type: swap the example problems for ones that type of business often has
-    var base = [].slice.call(chipsUl.children).map(function (li) { return li.querySelector(".chip").getAttribute("data-p"); });
-    var baseLbl = $("pf-chips-lbl").textContent;
-    $("pf-type").addEventListener("change", function () {
-      var list = types[this.value], keys = list ? list.map(function (x) { return x[0]; }) : base.slice();
-      picked.forEach(function (k) { if (keys.indexOf(k) < 0) keys.unshift(k); });
+    // Step 2 (AI, Website or Both) decides which problems show; the business type puts its usual ones first
+    var groups = { AI: [], Website: [] };
+    Object.keys(probs).forEach(function (k) { groups[probs[k].ai ? "AI" : "Website"].push(k); });
+    var chipsBox = $("pf-chips-box"), wait = $("pf-area-wait"), teamBox = $("pf-team-box"), baseLbl = $("pf-chips-lbl").textContent;
+    var area = function () { var a = f.querySelector('input[name="area"]:checked'); return a ? a.value : ""; };
+    function render() {
+      var a = area(), pref = (types[$("pf-type").value] || []).map(function (x) { return x[0]; });
+      var keys = a === "Both" ? groups.AI.concat(groups.Website) : (groups[a] || []).slice();
+      var rank = function (k) { var r = pref.indexOf(k); return r < 0 ? 99 : r; };
+      keys = keys.map(function (k, n) { return [k, n]; }).sort(function (x, y) { return rank(x[0]) - rank(y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
+      picked = picked.filter(function (k) { return keys.indexOf(k) > -1; });
       chipsUl.innerHTML = ""; keys.forEach(function (k) { chipsUl.appendChild(chip(k)); });
-      $("pf-chips-lbl").textContent = list ? "Problems owners like you often bring me. Pick one or more, or write your own below. Each one adds to your rough price in step 3." : baseLbl;
-      note.textContent = list ? "The examples below now suit your business." : "";
+      chipsBox.hidden = !a; wait.hidden = !!a;
+      if (teamBox) teamBox.hidden = a === "Website";
+      var mine = a && pref.some(function (k) { return keys.indexOf(k) > -1; });
+      $("pf-chips-lbl").textContent = mine ? "The ones owners like you bring me most are first. " + baseLbl : baseLbl;
+      note.textContent = $("pf-type").value && a ? "The problems in step 3 now start with ones your kind of business brings me." : "";
       syncChips();
-    });
+    }
+    function setArea(key) {
+      var want = probs[key].ai ? "AI" : "Website", a = area();
+      if (a === want || a === "Both") return;
+      var id = !a ? (want === "AI" ? "pf-area-ai" : "pf-area-web") : "pf-area-both";
+      $(id).checked = true; render();
+    }
+    $("pf-type").addEventListener("change", render);
+    f.addEventListener("change", function (e) { if (e.target.name === "area") render(); });
 
     // Rough price: every problem picked or written adds up. Nothing here is stored or sent.
     var money = function (n) { return "£" + Math.round(n).toLocaleString("en-GB"); };
@@ -92,9 +108,9 @@
       var cols = how === "Show me how" ? ["c"] : how === "Solve it for me" ? ["s"] : ["c", "s"];
       var head = { c: "Show me how", s: "Solve it for me" };
       estBody.innerHTML = "";
-      if (!rows.length) { estBody.appendChild(el("p", "est-empty", "Pick a problem in step 2, or write your own, and your rough price appears here.")); return; }
+      if (!rows.length) { estBody.appendChild(el("p", "est-empty", "Pick a problem in step 3, or write your own, and your rough price appears here.")); return; }
 
-      var tb = el("table", cols.length > 1 ? "inv dual" : "inv"), cap = el("caption", "vh", "Rough price for the problems in step 2"), th = el("thead"), hr = el("tr");
+      var tb = el("table", cols.length > 1 ? "inv dual" : "inv"), cap = el("caption", "vh", "Rough price for the problems in step 3"), th = el("thead"), hr = el("tr");
       tb.appendChild(cap);
       hr.appendChild(el("th", "inv-i", "Problem")); cols.forEach(function (c) { var h = el("th", "inv-a", cols.length > 1 ? head[c] : "Price"); h.scope = "col"; hr.appendChild(h); });
       hr.firstChild.scope = "col"; th.appendChild(hr); tb.appendChild(th);
@@ -159,12 +175,13 @@
       estBody.appendChild(el("p", "est-note", notes.join(" ")));
     }
     f.addEventListener("change", function (e) { if (e.target.name === "how" || e.target.id === "pf-team") estimate(); });
-    if (est) { est.hidden = false; estimate(); }
+    if (est) est.hidden = false;
+    render();
 
     // Start from a problem: links on this page (data-p) and from the service pages (#p=key)
     function start(key, focus) {
       if (!probs[key]) return;
-      add(key, true);
+      setArea(key); add(key, true);
       $("problem").scrollIntoView({ block: "start" });
       if (focus) ta.focus({ preventScroll: true });
     }
@@ -191,8 +208,9 @@
       fd.append("problem", pr); fd.append("name", nm); fd.append("email", em);
       fd.append("business_type", sel.value ? sel.options[sel.selectedIndex].text : "");
       fd.append("how", how ? how.value : "Not sure");
+      fd.append("area", area() || "Not chosen");
       fd.append("website", clip($("pf-site").value, 200));
-      var tm = $("pf-team"); if (tm && tm.value) fd.append("team_size", tm.options[tm.selectedIndex].text);
+      var tm = $("pf-team"); if (tm && tm.value && area() !== "Website") fd.append("team_size", tm.options[tm.selectedIndex].text);
       btn.disabled = true; btn.textContent = "Sending…";
       fetch(FORM_ACTION, { method: "POST", body: fd, headers: { "Accept": "application/json" } })
         .then(function (r) { if (!r.ok) throw 0; sent = true; btn.textContent = "Sent"; say("Thank you, " + nm.split(/\s+/)[0] + ". I’ll read it myself and reply by email."); })
