@@ -546,3 +546,47 @@ footer.cs :focus-visible{outline-color:var(--mint)}
 @media (max-width:760px){.aims{grid-template-columns:minmax(0,1fr)}}
 .pf ::placeholder{color:#5F6B78;opacity:1}
 .case{border-left:1px solid var(--line);background:linear-gradient(var(--mint-wash),var(--mint-wash)) top/100% 6px no-repeat,var(--white)}
+
+/* Concept 2 colour pass: brighter, using the brand teal, mint and apricot rather than greys */
+body.p2{background:var(--white)}
+.p2 .sec{border-top:0}
+.hero-p{background:radial-gradient(60% 55% at 12% 8%,rgba(127,216,207,.55) 0,transparent 70%),radial-gradient(50% 50% at 92% 22%,rgba(242,182,109,.42) 0,transparent 70%),linear-gradient(180deg,var(--mint-wash) 0,var(--white) 85%)}
+.hero-p h1{color:var(--navy)}
+.aims li:first-child{background:var(--mint-wash);border-color:var(--mint)}
+.aims li:last-child{background:var(--apricot-wash);border-color:var(--apricot)}
+.aims li:first-child b{color:var(--teal-ink)}
+.aims li:last-child b{color:var(--apricot-ink)}
+.pf{border-color:var(--mint);box-shadow:0 2px 4px rgba(15,27,45,.05),0 30px 60px -28px rgba(11,110,104,.45)}
+.stp-h .n{background:var(--teal-ink)}
+.chip{border-color:var(--mint)}
+.chip:hover{background:var(--mint-wash-2)}
+.pf-send{background:var(--teal-ink);border-color:var(--teal-ink)}
+.pf-send:hover{background:var(--navy)}
+#steps{background:var(--sand)}
+.steps li::before{background:var(--teal);color:var(--white)}
+.steps li:nth-child(even)::before{background:var(--apricot);color:var(--navy)}
+.steps li:not(:last-child)::after{background:var(--line-2)}
+.cmp-c.solve{background:var(--apricot-wash);border-color:var(--apricot)}
+.cmp-c.solve dt{color:var(--apricot-ink)}
+#library{background:var(--white)}
+.lib-g h3{border-bottom-width:3px}
+.lib-g:nth-of-type(2) h3{border-color:var(--apricot)}
+.lib-g:nth-of-type(3) h3{border-color:var(--teal)}
+.lib-g:nth-of-type(4) h3{border-color:var(--navy)}
+.pb .mine{border-color:var(--teal-ink);color:var(--teal-ink)}
+.pb .mine:hover{background:var(--teal-ink);color:var(--white)}
+.sec-tight .pbs{border-top-color:var(--teal)}
+#asked{background:var(--mint-wash-2)}
+.case:last-child{background:linear-gradient(var(--apricot),var(--apricot)) top/100% 6px no-repeat,var(--white)}
+.case:first-child{background:linear-gradient(var(--teal),var(--teal)) top/100% 6px no-repeat,var(--white)}
+.case:last-child .who-c{color:var(--apricot-ink)}
+.again{background:var(--navy);color:var(--on-navy)}
+.again h2{color:var(--white)}
+.again .btn{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.again .btn:hover{background:var(--mint-hover)}
+.case:first-child,.case:last-child{background:var(--white);border-top:6px solid var(--teal)}
+.case:last-child{border-top-color:var(--apricot)}
+.hero-p .eyebrow{color:#08524D}
+.case:first-child,.case:last-child{border-top:1px solid var(--line)}
+.case .who-c{display:inline-block;background:var(--mint-wash);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.case:last-child .who-c{background:var(--apricot-wash)}
