@@ -657,6 +657,8 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .p2[data-strand="coach"] .hero-strand{background:var(--navy)!important}
 .p2[data-strand="coach"] .hero-strand::before{background:linear-gradient(90deg,rgba(15,27,45,.93) 0,rgba(15,27,45,.85) 45%,rgba(15,27,45,.45) 78%,rgba(15,27,45,.25) 100%),var(--place) var(--place-y)/cover no-repeat}
 .hero-strand .crumbs,.hero-strand .crumbs a{position:relative}
+.hero-strand .crumbs{display:inline-block;background:rgba(255,255,255,.88);border-radius:999px;padding:0 14px;color:var(--ink)}
+.hero-strand .crumbs a,[data-strand="coach"] .hero-strand .crumbs a{color:var(--navy)}
 @media (max-width:760px){
   .p2 .hero-strand{padding:40px 0 48px}
   .p2 .hero-strand::before{background:linear-gradient(180deg,rgba(244,247,250,.55) 0,rgba(244,247,250,.9) 30%,rgba(244,247,250,.95) 100%),var(--place) var(--place-y,40%)/cover no-repeat}

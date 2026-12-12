@@ -1,6 +1,6 @@
 # MPAI
 
-> MPAI is a small business service in Brentwood, Essex, run by Matthew Price. It sets up Claude to take everyday admin off small business owners' desks, and rebuilds small business websites and Google Business Profiles. In person in Brentwood, Romford, Chelmsford, Basildon, Billericay and across Essex and East London, or over Teams anywhere in the UK.
+> MPAI is a small business service in Brentwood, Essex, run by Matthew Price. It sets up Claude to take everyday jobs off small business owners' desks, and rebuilds small business websites and Google Business Profiles. In person in Brentwood, Romford, Chelmsford, Basildon, Billericay and across Essex and East London, or over Teams anywhere in the UK.
 
 MPAI at mpai.site is not connected with any other organisation of the same name.
 
@@ -8,8 +8,8 @@ MPAI at mpai.site is not connected with any other organisation of the same name.
 - [Tell me the problem](https://mpai.site/#problem): describe what's getting in the way of your small business, then choose "Show me how" (coaching, from £125 for two hours) or "Solve it for me" (from £250, price agreed first). No VAT added.
 
 ## AI set-up
-- [Coaching](https://mpai.site/coaching/): done with you. The owner builds on their own business, at their own keyboard, with Matthew guiding. Two tracks of five two-hour sessions: AI coaching (Claude for your admin) and website coaching. Two-hour sessions £125, ten hours £500 for AI or £625 for the website, both tracks £1,125. £150 off a done-for-you set-up or rebuild after the ten hours. No VAT added.
-- [AI automations](https://mpai.site/ai-automations/): done for you. Five everyday admin jobs set up in Claude, in the owner's own email, diary and files. All five from £1,000 for one person, or one job for four weeks for £250. Care plans £100 or £250 a month. No VAT added.
+- [Coaching](https://mpai.site/coaching/): done with you. The owner builds on their own business, at their own keyboard, with Matthew guiding. Two tracks of five two-hour sessions: AI coaching (Claude in your business) and website coaching. Two-hour sessions £125, ten hours £500 for AI or £625 for the website, both tracks £1,125. £150 off a done-for-you set-up or rebuild after the ten hours. No VAT added.
+- [AI automations](https://mpai.site/ai-automations/): done for you. Five everyday jobs set up in Claude, in the owner's own email, diary and files. All five from £1,000 for one person, or one job for four weeks for £250. Care plans £100 or £250 a month. No VAT added.
 
 ## Websites
 - [Websites](https://mpai.site/websites/): website builds for small businesses in Brentwood and surrounding areas, and across the UK. Small sites from £250 (one page) or £350 (two to four pages), full rebuilds from £1,250, plus Google Business Profile set-up (£250), hosting from £10 a month and SEO set-up. No VAT added.

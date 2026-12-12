@@ -113,7 +113,7 @@
       var pkg = offers.coach_package_ai, team = +(($("pf-team") || {}).value || 0), extra = offers.ai_extra_person;
       if (cols.indexOf("c") > -1 && pkg && aiC > pkg) { sum.c -= aiC - pkg; line("Ten hours of AI coaching are " + money(pkg), { c: "−" + money(aiC - pkg) }, "adj"); }
       if (cols.indexOf("s") > -1) {
-        if (aiAll && ai > aiAll) { var cut = ai - aiAll; sum.s -= cut; ai = aiAll; line("All five AI admin jobs together are " + money(aiAll), { s: "−" + money(cut) }, "adj"); }
+        if (aiAll && ai > aiAll) { var cut = ai - aiAll; sum.s -= cut; ai = aiAll; line("All five AI jobs together are " + money(aiAll), { s: "−" + money(cut) }, "adj"); }
         if (hasAI && team > 1) {
           if (team > 10) { line("Your team of more than 10", { s: "TBC" }, "adj"); tbc.s++; }
           else if (ai >= aiAll) { var n = team - 1, add = n * extra; sum.s += add; line((team > 5 ? "At least " + n : n) + " extra team member" + (n > 1 ? "s" : "") + " at " + money(extra) + " each", { s: "+" + money(add) }, "adj"); }
@@ -134,7 +134,7 @@
       var wantS = cols.indexOf("s") > -1, monthly = [];
       if (wantS && hasAI) monthly.push(["Keep your AI jobs running and improving", "from " + money(offers.ai_care) + " a month"]);
       if (wantS && hasSite) monthly.push(["Hosting and care for your website", "from " + money(offers.web_hosting) + " a month"]);
-      if (wantS && hasAI && hasSite) monthly.unshift(["The lot: all five AI admin jobs and a full website rebuild", "from " + money(offers.ai_setup + offers.web_rebuild)]);
+      if (wantS && hasAI && hasSite) monthly.unshift(["The lot: all five AI jobs and a full website rebuild", "from " + money(offers.ai_setup + offers.web_rebuild)]);
       if (monthly.length) {
         var ex = el("div", "est-more"); ex.appendChild(el("p", "est-more-h", "Optional, not in the total"));
         var ul = el("ul"); monthly.forEach(function (m) { var li = el("li"); li.appendChild(el("span", null, m[0])); li.appendChild(el("span", "inv-a", m[1])); ul.appendChild(li); });
