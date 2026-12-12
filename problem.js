@@ -42,7 +42,7 @@
       var list = types[this.value], keys = list ? list.map(function (x) { return x[0]; }) : base;
       chipsUl.innerHTML = ""; keys.forEach(function (k) { chipsUl.appendChild(chip(k)); });
       $("pf-chips-lbl").textContent = list ? "Problems owners like you often bring me:" : "Or start from one of these:";
-      note.textContent = list ? "The examples above have changed to suit your business." : "";
+      note.textContent = list ? "The examples below now suit your business." : "";
       syncChips();
     });
 
