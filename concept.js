@@ -182,3 +182,27 @@
     });
   }
 })();
+
+/* Before-and-after sliders (same as the live site): any .ba-view with a .ba-range inside works. */
+(function(){
+  document.querySelectorAll(".ba-view").forEach(function(v){
+    var r=v.querySelector(".ba-range"); if(!r) return;
+    var set=function(){
+      v.style.setProperty("--pos",r.value+"%");
+      r.setAttribute("aria-valuetext","Divider at "+r.value+"%: before on the left, after on the right");
+    };
+    r.addEventListener("input",set); set();
+    // Touch and pen: move the divider to wherever the finger is, and follow a sideways drag.
+    // Up-and-down swipes still scroll the page (touch-action: pan-y in concept.css).
+    var start=null, drag=false;
+    var at=function(e){var b=v.getBoundingClientRect();r.value=Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*100);set()};
+    r.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;start={x:e.clientX,y:e.clientY,v:r.value};drag=false});
+    r.addEventListener("pointermove",function(e){
+      if(!start) return;
+      if(!drag&&Math.abs(e.clientX-start.x)>6&&Math.abs(e.clientX-start.x)>Math.abs(e.clientY-start.y)) drag=true;
+      if(drag) at(e); else {r.value=start.v;set()}   // not a sideways drag yet: hold the divider still
+    });
+    r.addEventListener("pointerup",function(e){if(start&&!drag&&Math.abs(e.clientY-start.y)<10)at(e);start=null});
+    r.addEventListener("pointercancel",function(){if(start){r.value=start.v;set()}start=null}); // the page scrolled instead
+  });
+})();
