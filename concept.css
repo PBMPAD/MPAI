@@ -775,17 +775,28 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 @media (max-width:420px){.inv{font-size:.95rem}.inv thead .inv-a{min-width:4.5em}}
 @media (max-width:560px){
 .est{padding:16px 14px}
-.inv.two,.inv.two thead,.inv.two tbody,.inv.two tfoot{display:block}
-.inv.two tr{display:grid;grid-template-columns:minmax(0,1fr) 7.4em 7.4em;column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
-.inv.two th,.inv.two td{border-bottom:0;padding:0}
-.inv.two .inv-i{grid-column:1/-1;padding:0 0 4px}
-.inv.two .inv-a{grid-column:auto;width:auto;min-width:0}
-.inv.two tr>.inv-a:nth-child(2){grid-column:2}
-.inv.two thead tr{border-bottom:2px solid var(--navy)}
-.inv.two thead th{border-bottom:0}
-.inv.two thead .inv-i{display:none}
-.inv.two thead tr::before{content:"";grid-column:1}
-.inv.two tfoot tr{border-top:2px solid var(--navy);border-bottom:3px double var(--navy);padding-top:10px}
-.inv.two tfoot th,.inv.two tfoot td{border:0;padding-top:0}
-.inv.two tbody tr:last-child{border-bottom:0}
+.inv.dual,.inv.dual thead,.inv.dual tbody,.inv.dual tfoot{display:block}
+.inv.dual tr{display:grid;grid-template-columns:minmax(0,1fr) 7.4em 7.4em;column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.inv.dual th,.inv.dual td{border-bottom:0;padding:0}
+.inv.dual .inv-i{grid-column:1/-1;padding:0 0 4px}
+.inv.dual .inv-a{grid-column:auto;width:auto;min-width:0}
+.inv.dual tr>.inv-a:nth-child(2){grid-column:2}
+.inv.dual thead tr{border-bottom:2px solid var(--navy)}
+.inv.dual thead th{border-bottom:0}
+.inv.dual thead .inv-i{display:none}
+.inv.dual thead tr::before{content:"";grid-column:1}
+.inv.dual tfoot tr{border-top:2px solid var(--navy);border-bottom:3px double var(--navy);padding-top:10px}
+.inv.dual tfoot th,.inv.dual tfoot td{border:0;padding-top:0}
+.inv.dual tbody tr:last-child{border-bottom:0}
 }
+/* Team size, and the options either side of the rough price */
+.pf .team{margin-top:16px;display:grid;gap:6px;max-width:26em}
+.pf .team label{font-weight:700;color:var(--navy)}
+.pf .team .opt{font-weight:400;color:var(--soft)}
+.est-alt{margin:12px 0 0;font-weight:600;color:var(--teal-ink)}
+.est-more{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.est-more-h{margin:0 0 6px;font:700 .82rem/1.2 var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.est-more ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.est-more li{display:flex;justify-content:space-between;gap:12px;font-size:1rem}
+.est-more .inv-a{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.est-more li{flex-direction:column;gap:0}.est-more .inv-a{text-align:left}}
