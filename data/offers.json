@@ -19,10 +19,10 @@
     "ai_care": 100,
     "ai_growth": 250,
     "claude_pro": 18,
-    "web_one_page": 150,
+    "web_one_page": 250,
     "web_small": 350,
     "web_rebuild": 1250,
-    "web_gbp": 150,
+    "web_gbp": 250,
     "web_hosting": 10
   },
   "schema": {
