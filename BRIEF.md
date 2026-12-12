@@ -176,3 +176,16 @@ Static files on GitHub Pages, served from the main branch, custom domain mpai.si
 ## Update (11/12/26): Where I stand on AI
 - New page at /where-i-stand-on-ai/ (copy from where-i-stand-on-ai.md in OneDrive, mpai-site folder). The Substack sentence was dropped until there is a Substack. Review the page every few months and change "Last reviewed".
 - Linked from every footer (both sides), from the home hero ("Worried about AI? Where I stand on it") and from the Hello, I'm Matthew block on Home. In sitemap.xml and llms.txt.
+
+## Update (12/12/26): coaching, "done with you"
+- A cheaper option under both arms. Done for you: Matthew builds it and is responsible for it working. Done with you: Matthew coaches, the owner does the work and runs it.
+- Two matching pages, one per side, built from one layout so they read the same: /coaching/ (Claude for your own admin, AI side) and /websites/coaching/ (improving your own website content, Websites side). Not in the main menu or on Home, so the main offer stays clear.
+- Signposts: a "Two ways to work with me" block on Pricing and Website prices, and a "Can I do some of it myself?" question on both How it works pages (visible and in the hidden FAQ data, word for word). Both pages are in sitemap.xml and llms.txt.
+- Offer shape: one session (about 90 minutes), three sessions over about six weeks with questions by email for 30 days after, and a top-up session. All "from £TBC" until priced. No coaching prices in the hidden information for Google until they are set.
+- Coaching pages show outcomes only, never tools, prompts or how a set-up is built.
+- Pricing rule: price coaching by Matthew's time, so it doesn't undercut done for you; the three-session block stays close to the done-for-you price for the same result. Consider crediting coaching against a done-for-you build within 30 days.
+- Coaching forms use websites.js with data-subject and data-tag on the form: subjects "Coaching enquiry (AI):" and "Coaching enquiry (Websites):".
+- Client agreement line (add to the agreement): "Coaching. Coaching is guidance, training and feedback. You decide what to publish, send and set up, and you're responsible for your own website content and Claude set-up. Coaching doesn't include building, fixing or looking after anything for you; if you'd like that, I'll quote for it separately as done-for-you work."
+- Before going live: replace every £TBC.
+- (12/12/26, later) Coaching priced at £75 an hour on both sides: one session (an hour) £75, three one-hour sessions over about six weeks £225 (questions by email for 30 days after included), top-up session £75. Sessions changed from about 90 minutes to an hour to keep the prices simple. The coaching pages' hidden Service information now carries the same three prices; change both together.
+- (12/12/26, later still) Three sessions is now £200 (was £225): three hours, taken in one go or split into three sessions over about six weeks, with questions by email for 30 days after. One session and top-ups stay £75 an hour.
