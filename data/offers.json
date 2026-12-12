@@ -13,6 +13,7 @@
     "graduate_credit": 150,
     "ads_session": 125,
     "ai_trial": 250,
+    "solve_from": 250,
     "ai_setup": 1000,
     "ai_extra_person": 250,
     "ai_care": 100,

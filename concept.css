@@ -715,3 +715,16 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .hero-strand.pg .hero-ai h1{font-size:clamp(2.1rem,4vw,3.3rem)}
 .post h2 a{display:block;padding:8px 0}.post h2{margin:-8px 0 .2em}
 .pf .chips-wrap{margin-bottom:16px}
+
+/* Rough price on the homepage form (shown only with JavaScript; nothing stored) */
+.est{margin-top:20px;padding:16px 0 0 16px;border-left:4px solid var(--teal-ink)}
+.est-h{margin:0 0 10px;font-size:1.1rem;font-weight:700;color:var(--navy)}
+.est-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.est-row{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.est-n{font-weight:600;color:var(--navy)}
+.est-w{font-weight:400;color:var(--soft);font-size:.92rem}
+.est-p{font-size:.98rem}
+.est-p.tbc{font-weight:700}
+.est-tot{margin-top:12px;font-weight:700;color:var(--navy)}
+.est-tot p{margin:0 0 4px}
+.est-note,.est-empty{margin:8px 0 0;font-size:.95rem;font-weight:400;color:var(--soft)}
