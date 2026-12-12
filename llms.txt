@@ -8,6 +8,7 @@ MPAI at mpai.site is not connected with any other organisation of the same name.
 - [How it works](https://mpai.site/how-it-works.html): an hour together, a set-up built for your own email, calendar and files on Microsoft 365 or Google, step-by-step instructions, then up to an hour of support.
 - [The five jobs](https://mpai.site/jobs.html): your day briefed, your business on file, paperwork ready to go, invoices sent and chased, and meetings and calls turned into actions.
 - [Pricing](https://mpai.site/pricing.html): all five jobs from £1,000 for one person, £250 for each extra team member, or try one job for four weeks for £250. Optional care plans from £100 a month. Your own Claude Pro plan is separate, about £18 a month.
+- [Claude coaching](https://mpai.site/coaching/): done with you. One-to-one coaching for owners who want to learn to use Claude for their own admin and run it themselves. Prices to be confirmed.
 - [Your business](https://mpai.site/contact.html): pick your five jobs and get in touch.
 
 ## Websites
@@ -16,6 +17,7 @@ MPAI at mpai.site is not connected with any other organisation of the same name.
 - [How a website comes together](https://mpai.site/websites-how-it-works.html): a first chat, a plan, you check every page, then it goes live.
 - [SEO set-up](https://mpai.site/seo/): the free Google tools set up properly, a security check, and a plain-English review in two to four weeks, whoever built the site. Quoted once the site has been seen.
 - [Website security checks](https://mpai.site/security/): the checks run on every website job, and how to do them yourself in Chrome.
+- [Website coaching](https://mpai.site/websites/coaching/): done with you. One-to-one coaching for owners who want to improve their own website content. Prices to be confirmed.
 - [Website prices](https://mpai.site/websites-prices.html): one page from £150, two to four pages from £350, five or more on request. Google Business Profile set-up £150. Hosting from £10 a month.
 
 ## About

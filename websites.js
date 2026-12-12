@@ -35,10 +35,11 @@
     var want=[].map.call(f.querySelectorAll('input[name="want"]:checked'),function(c){return c.value}).join(", ")||"Not said";
     var bname=clip($("wb-bname").value,120);
     var fd=new FormData();
-    fd.append("_subject","Website enquiry: "+(bname||n));
-    fd.append("side","Websites");
+    // Coaching pages set their own subject and tag; every other form keeps the Websites defaults
+    fd.append("_subject",(f.getAttribute("data-subject")||"Website enquiry: ")+(bname||n));
+    fd.append("side",f.getAttribute("data-tag")||"Websites");
     fd.append("name",n); fd.append("email",em); fd.append("business",bname);
-    fd.append("website",clip($("wb-site").value,200)); fd.append("wants",want);
+    fd.append("website",$("wb-site")?clip($("wb-site").value,200):""); fd.append("wants",want);
     fd.append("note",clip($("wb-note").value,1000)); fd.append("source",f.getAttribute("data-source")||"Home page, Websites side");
     b.disabled=true; b.textContent="Sending…";
     fetch(window.MPAI.FORM_ACTION,{method:"POST",body:fd,headers:{"Accept":"application/json"}})
