@@ -53,6 +53,22 @@
       });
       return best;
     }
+    // A want typed in the visitor's own words, matched to the closest fixed-price want on that step's side.
+    // Longer matching words count for more. On the website step, any mention of the site counts as a new or better website.
+    function wantMatch(text, group, t) {
+      var tx = " " + String(text || "").toLowerCase().replace(/[^a-z0-9&\- ]+/g, " ") + " ", best = null, top = 0;
+      WANTS.forEach(function (w) {
+        if (!w.match || w.dfy === "talk") return;
+        if (group === "web" && w.side !== "web") return;
+        if (group === "ai" && (w.side !== "ai" || w.group === "bespoke")) return;
+        if (group === "bespoke" && w.group !== "bespoke") return;
+        if (w.group === "bespoke" && !visible(w, t)) return;
+        var n = 0; w.match.forEach(function (k) { if (tx.indexOf(" " + k) > -1) n += k.length; });
+        if (n > top) { top = n; best = w; }
+      });
+      if (!best && group === "web" && /\b(web ?site|site|web ?page|home ?page|page)/.test(tx)) best = BY.web_enq;
+      return best;
+    }
     function parse(hash) {
       var st = { w: [] };
       var h = String(hash || "").replace(/^#/, "");
@@ -92,6 +108,21 @@
       var ids = all ? WANTS.map(function (w) { return w.id; }) : (st.w || []);
       var chosen = WANTS.filter(function (w) { return ids.indexOf(w.id) > -1 && visible(w, t); });
       var have = {}; chosen.forEach(function (w) { have[w.id] = true; });
+      // Wants in the visitor's own words: priced as the closest fixed-price want, or "I'll come back to you" when nothing is close.
+      // A match already ticked (or already matched) is shown as covered, so nothing is counted twice.
+      var extra = [];
+      if (!all) [["xo", "open"], ["xw", "web"], ["xa", "ai"], ["xb", "bespoke"]].forEach(function (p) {
+        var text = st[p[0]]; if (!text) return;
+        var m = wantMatch(text, p[1], t), x = { group: p[1], text: text };
+        if (m && have[m.id]) { x.covered = have[m.id] === true ? m.result : have[m.id]; extra.push(x); return; }
+        if (m) {
+          var g = p[1] === "open" ? m.group : p[1];
+          var w = {}; Object.keys(m).forEach(function (k) { w[k] = m[k]; });
+          w.id = "x_" + p[0]; w.group = g; w.result = text; w.own = true; w.like = m.id; w.note = "";
+          have[m.id] = "“" + text + "”"; chosen.push(w); return;
+        }
+        extra.push(x);
+      });
       // What done for you already includes, so a price is never counted twice
       var webItems = {}, aiJobs = 0, aiBase = false, intro = { web: false, ai: false }, blocks = { web: 0, ai: 0 }, cSum = { web: 0, ai: 0 }, aiSum = 0, aiHours = 0;
       chosen.forEach(function (w) {
@@ -281,8 +312,6 @@
       }
 
       var typeNote = !all && st.t && TYPES[st.t].note ? TYPES[st.t].note : "";
-      var extra = [];
-      [["xo", "open"], ["xw", "web"], ["xa", "ai"], ["xb", "bespoke"]].forEach(function (p) { if (st[p[0]]) extra.push({ group: p[1], text: st[p[0]] }); });
       return { rows: rows, sum: sum, bundle: bundle, first: first, often: often, cross: cross, typeNote: typeNote, extra: extra, factor: f, all: all };
     }
 
@@ -317,20 +346,28 @@
       rs.forEach(function (r) {
         var w = r.want;
         var who = pl.all && w.group === "bespoke" ? '<span class="opt-for">For ' + esc(w.types.map(function (x) { return C.TYPES[x].short; }).join(", ")) + "</span>" : "";
-        out += '<li class="opt" id="w-' + w.id + '" data-side="' + r.side + '"><h3>' + who + esc(w.result) + "</h3>";
-        if (r.note) out += '<p class="opt-note">' + esc(r.note) + "</p>";
+        if (w.own) who = '<span class="opt-for">In your own words</span>';
+        out += '<li class="opt" id="w-' + w.id + '" data-side="' + r.side + '"><h3>' + who + esc(w.own ? "“" + w.result + "”" : w.result) + "</h3>";
+        if (w.own) out += '<p class="opt-note">Priced as ' + esc(likeLabel(C.BY[w.like])) + ", the closest of my fixed prices. I’ll confirm it when we speak.</p>";
+        else if (r.note) out += '<p class="opt-note">' + esc(r.note) + "</p>";
         out += '<div class="opt-cols">' + colHtml(C.COACH, "coach", r.coach, r.hi === "coach") + colHtml(C.DFY, "dfy", r.dfy, r.hi === "dfy") + "</div>";
         if (r.further) out += '<p class="opt-further"><b>Take it further.</b> ' + esc(r.further) + "</p>";
         out += "</li>";
       });
       ex.forEach(function (x) {
+        var c = x.covered ? { head: "Included", detail: "Covered by " + (x.covered.charAt(0) === "“" ? x.covered : "“" + x.covered + "”") + " above." } :
+          { head: "Let’s talk", detail: "Not one of my fixed prices. I’ll come back to you with one, or we can talk it through on a free 20-minute call." };
         out += '<li class="opt"><h3><span class="opt-for">In your own words</span>“' + esc(x.text) + "”</h3>" +
-          '<div class="opt-cols">' + colHtml(C.COACH, "coach", { head: "Let’s talk", detail: "On a free 20-minute call, before any price." }, false) +
-          colHtml(C.DFY, "dfy", { head: "Let’s talk", detail: "On a free 20-minute call, before any price." }, false) + "</div></li>";
+          '<div class="opt-cols">' + colHtml(C.COACH, "coach", c, false) + colHtml(C.DFY, "dfy", c, false) + "</div></li>";
       });
       out += "</ol></div>";
     });
     return out;
+  }
+  function likeLabel(m) {
+    return { rebuild: "a new or better website", rebuild_edit: "a website you can update yourself", gbp: "a Google Business Profile set-up",
+      seo: "an SEO set-up", gbp_seo: "a Google Business Profile and SEO set-up", feed: "your listings on your own website" }[m.dfy] ||
+      "one AI job, like “" + m.result.charAt(0).toLowerCase() + m.result.slice(1) + "”";
   }
   function colHtml(label, cls, c, hi) {
     return '<div class="opt-col ' + cls + (hi ? " hi" : "") + '">' +
