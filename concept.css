@@ -943,3 +943,9 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 }
 .fd .want-g + .want-g{border-top:0;padding-top:4px}
 .fd-optional{font-weight:400;color:var(--soft);font-size:.92rem}
+/* "Adding it up": labels keep their width; on a phone each price sits under its label */
+.opt-sum-s dl{grid-template-columns:minmax(11em,1fr) minmax(0,1.3fr)}
+@media (max-width:600px){
+  .opt-sum-s dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .opt-sum-s dd{margin-bottom:10px}
+}
