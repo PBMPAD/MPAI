@@ -949,3 +949,20 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
   .opt-sum-s dl{grid-template-columns:minmax(0,1fr);gap:0}
   .opt-sum-s dd{margin-bottom:10px}
 }
+/* Phones: both options side by side in compact boxes */
+@media (max-width:600px){
+  .opt-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .opt-col{padding:10px 10px 9px;border-radius:12px}
+  .opt-col.hi{padding:9px 9px 8px}
+  .opt-col .opt-lbl{font-size:.82rem;gap:6px;align-items:flex-start}
+  .opt-col .opt-lbl::before{width:8px;height:8px;margin-top:.3em}
+  .opt-head{font-size:1.08rem}
+  .opt-detail{font-size:.84rem;line-height:1.35}
+  .opt-detail .vat{font-size:.78rem}
+  .opt-tag{font-size:.74rem;padding:3px 8px;margin-bottom:6px}
+  .opt-tag-x{display:none}
+  .opt-further{font-size:.92rem;margin-top:8px}
+  .chips.capped .fd-more{display:none}
+}
+.fd-showmore{display:none}
+@media (max-width:600px){ .chips.capped + .fd-showmore{display:inline-block;margin-top:10px;min-height:44px} }

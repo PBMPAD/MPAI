@@ -146,8 +146,9 @@
             }
             lastAi = rows.length; break;
           case "rebuild": case "rebuild_edit":
-            d = seenWeb.rebuild ? col("Included", "Part of your website rebuild.") :
-              col("From " + money(P.web_rebuild), w.dfy === "rebuild_edit" ? "Website rebuild, on a platform you can edit yourself." : "Website rebuild, in your own words.", true);
+            d = seenWeb.rebuild ? col("Included", "Part of your new website.") :
+              col("From " + money(P.web_one_page), "One page from " + money(P.web_one_page) + ", two to four pages from " + money(P.web_small) + ", a full rebuild from " + money(P.web_rebuild) +
+                (w.dfy === "rebuild_edit" ? ". On a platform you can edit yourself." : ", in your own words."), true);
             seenWeb.rebuild = true; break;
           case "gbp":
             d = seenWeb.gbp ? col("Included", "Part of your Google Business Profile set-up.") : col(money(P.web_gbp), "Google Business Profile set-up, for one office.", true);
@@ -180,7 +181,7 @@
       var webLine = {
         seo: "Add SEO set-up from " + money(P.web_seo) + ", so you can see how people find you.",
         gbp: "Add your Google Business Profile for " + money(P.web_gbp) + ", so you show up in Maps.",
-        rebuild: "Add a website rebuild from " + money(P.web_rebuild) + ", so the people Google sends you can get in touch.",
+        rebuild: "Add a new website, one page from " + money(P.web_one_page) + ", so the people Google sends you can get in touch.",
         hosting: "I can host it and keep it online, from " + money(P.web_hosting_a_month) + " a month."
       };
       var aiTotal = aiSum;
@@ -188,7 +189,7 @@
         var w = r.want, k = cf(r.side);
         if (w.coach === "talk") return;
         var path = r.hi || (w.coach === "call" ? "dfy" : "coach");
-        if (w.id === "o_web") { r.further = "After the check: website coaching from " + money(P.coach_intro) + ", or a rebuild from " + money(P.web_rebuild) + "."; return; }
+        if (w.id === "o_web") { r.further = "After the check: website coaching from " + money(P.coach_intro) + ", or a new website, one page from " + money(P.web_one_page) + "."; return; }
         if (w.id === "o_ai") {
           r.further = path === "dfy" || k === null ? "After the call: the base set-up from " + money(P.ai_base) + " gets Claude knowing your business, safely." :
             "Liked it? 10 hours of coaching is " + money(up(P.coach_10h * k)) + ", or I can set it up for you from " + money(up(P.ai_base * k)) + ".";
@@ -196,8 +197,9 @@
         }
         if (w.coach === "call") { r.further = "After the call: try the " + money(P.coach_intro) + " AI intro block, or the base set-up from " + money(P.ai_base) + "."; return; }
         if (path === "coach") {
-          r.further = coachRows++ === 0 ? "Rather I did this one for you? Your " + money(P.coach_credit) + " coaching credit comes off the done-for-you price." :
-            "Or I do it for you, less your " + money(P.coach_credit) + " coaching credit.";
+          // The credit is named once: in the line above the rows ("a bit of both"), or else on the first coaching row
+          r.further = coachRows++ === 0 && st.h !== "both" ? "Rather I did this one for you? Your " + money(P.coach_credit) + " coaching credit comes off the done-for-you price." :
+            "Rather I did this one for you? I can, at the price beside it.";
           return;
         }
         if (r.side === "web") {
@@ -243,7 +245,7 @@
           }
         }
         if (side === "ai") o.dfy = aiJobs ? aiTotal : 0;
-        else o.dfy = (webItems.rebuild ? P.web_rebuild : 0) + (webItems.gbp ? P.web_gbp : 0) + (webItems.seo ? P.web_seo : 0) + (webItems.feed ? P.web_feed : 0);
+        else o.dfy = (webItems.rebuild ? P.web_one_page : 0) + (webItems.gbp ? P.web_gbp : 0) + (webItems.seo ? P.web_seo : 0) + (webItems.feed ? P.web_feed : 0);
         o.talk = rs.some(function (r) { return r.dfy.head === "Let’s talk"; });
         var band = BANDS[all ? "dk" : st[side === "web" ? "bw" : "ba"]];
         if (!all && st.h === "done" && band && band.max !== null && o.dfy > band.max)
@@ -332,7 +334,7 @@
   }
   function colHtml(label, cls, c, hi) {
     return '<div class="opt-col ' + cls + (hi ? " hi" : "") + '">' +
-      (hi ? '<span class="opt-tag">Suits you, from your answers</span>' : "") +
+      (hi ? '<span class="opt-tag">Suits you<span class="opt-tag-x">, from your answers</span></span>' : "") +
       '<p class="opt-lbl">' + esc(label) + "</p>" +
       '<p class="opt-head">' + esc(c.head) + "</p>" +
       (c.detail ? '<p class="opt-detail">' + esc(c.detail) + (c.vat ? ' <span class="vat">No VAT added.</span>' : "") + "</p>" : "") +
@@ -433,10 +435,16 @@
         var sub = { web: "Tick as many as you like, or skip if your website is fine.", ai: "Tick as many as you like, or skip if AI isn’t for you right now.", sector: "Jobs owners like you often ask for. Tick any that fit." }[n];
         var x = { web: "xw", ai: "xa", sector: "xb" }[n];
         var ws = stepWants(n), open = ws.filter(function (w) { return w.group === "open"; }), own = ws.filter(function (w) { return w.group !== "open"; });
-        var chips = function (list, gid) { return '<ul class="chips" aria-labelledby="' + gid + '">' + list.map(function (w) { return '<li><button type="button" class="chip" data-w="' + w.id + '" aria-pressed="' + (st.w.indexOf(w.id) > -1) + '">' + esc(w.text) + "</button></li>"; }).join("") + "</ul>"; };
+        var chips = function (list, gid, cap) {
+          var more = cap && list.length > cap ? list.length - cap : 0;
+          return '<ul class="chips' + (more ? " capped" : "") + '" aria-labelledby="' + gid + '">' + list.map(function (w, i) {
+            var on = st.w.indexOf(w.id) > -1;
+            return '<li' + (more && i >= cap && !on ? ' class="fd-more"' : "") + '><button type="button" class="chip" data-w="' + w.id + '" aria-pressed="' + on + '">' + esc(w.text) + "</button></li>"; }).join("") + "</ul>" +
+            (more ? '<button type="button" class="textbtn fd-showmore" data-act="more">Show ' + more + " more</button>" : "");
+        };
         h += '<h2 id="fd-h" tabindex="-1">' + esc(head) + '</h2><p class="hint fd-sub" id="fd-sub">' + esc(sub) + "</p>";
         if (open.length) h += '<div class="want-g"><h3 id="fd-g-open">Not sure where to start?</h3>' + chips(open, "fd-g-open") + "</div>";
-        h += '<div class="want-g">' + chips(own, "fd-h") +
+        h += '<div class="want-g">' + chips(own, "fd-h", n === "ai" ? 6 : 0) +
           '<label class="fd-else" for="fd-' + x + '">Something else? <span class="fd-optional">(optional)</span></label>' +
           '<input type="text" id="fd-' + x + '" data-x="' + x + '" maxlength="200" value="' + esc(st[x] || "") + '" placeholder="I want…"></div>';
         h += nextBtn();
@@ -465,6 +473,11 @@
       var b = e.target.closest("button"); if (!b) return;
       var act = b.getAttribute("data-act");
       if (act === "back") { step--; render(true); return; }
+      if (act === "more") {
+        var ul = b.previousElementSibling; ul.classList.remove("capped");
+        var firstMore = ul.querySelector(".fd-more .chip"); b.remove(); if (firstMore) firstMore.focus();
+        return;
+      }
       if (act === "next") {
         if (!ready()) {
           var msg = { biz: "Say what your business does, and pick a team size.", web: "Tick at least one, here or on an earlier step, or write your own.", ai: "Tick at least one, here or on an earlier step, or write your own.", sector: "Tick at least one, here or on an earlier step, or write your own.", hands: "Pick one to carry on.", budget: "Pick a budget for each, or “I don’t know”." }[cur()];
@@ -561,7 +574,7 @@
       var often = $("opt-often");
       often.hidden = !pl.often.length;
       often.innerHTML = pl.often.length ? "<h2>Often chosen by " + esc(C.TYPES[st.t].short) + '</h2><ul>' + pl.often.map(function (w) {
-        return '<li><span>' + esc(w.result) + '</span><button type="button" class="btn btn-line opt-add" data-add="' + w.id + '">Add this<span class="vh">: ' + esc(w.result) + "</span></button></li>";
+        return '<li><span>' + esc(w.result) + '</span><button type="button" class="btn btn-line opt-add" data-add="' + w.id + '" aria-label="Add ' + esc(w.result.toLowerCase()) + ' to my options">Add this</button></li>';
       }).join("") + "</ul>" : "";
       var cross = $("opt-cross");
       cross.hidden = !pl.cross;
