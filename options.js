@@ -231,7 +231,7 @@
         if (w.coach === "call") { r.further = "After the call: try the " + money(P.coach_intro) + " AI intro block, or the base set-up from " + money(P.ai_base) + "."; return; }
         if (path === "coach") {
           // The credit is named once: in the line above the rows ("a bit of both"), or else on the first coaching row
-          r.further = coachRows++ === 0 && st.h !== "both" ? "Rather I did this one for you? Your " + money(P.coach_credit) + " coaching credit comes off done-for-you work over " + money(P.coach_credit_over) + "." :
+          r.further = coachRows++ === 0 && st.h !== "both" ? "Rather I did this one for you? What you’ve paid for coaching comes off done-for-you work over " + money(P.coach_credit_over) + ", up to " + money(P.coach_credit) + "." :
             "Rather I did this one for you? I can, at the price beside it.";
           return;
         }
@@ -595,7 +595,7 @@
       if (st.ba === "no" && pl.rows.some(function (r) { return r.side === "ai"; })) later.push("No rush on AI. Here’s where you’d start when you’re ready.");
       $("opt-later").hidden = !later.length; $("opt-later").textContent = later.join(" ");
       // Both columns, one row per want
-      var both = !pl.all && st.h === "both" ? '<p class="opt-credit">You said a bit of both, so coaching is highlighted. If you’d like me to do any of it for you later, your ' + C.money(C.P.coach_credit) + " coaching credit comes off any done-for-you work over " + C.money(C.P.coach_credit_over) + ".</p>" : "";
+      var both = !pl.all && st.h === "both" ? '<p class="opt-credit">You said a bit of both, so coaching is highlighted. If you’d like me to do any of it for you later, what you’ve paid for coaching comes off any done-for-you work over ' + C.money(C.P.coach_credit_over) + ", up to " + C.money(C.P.coach_credit) + ".</p>" : "";
       $("opt-rows").innerHTML = both + rowsHtml(C, pl, st);
       // Adding it up
       var sumBox = $("opt-sum"), sh = "";
