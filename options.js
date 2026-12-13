@@ -83,7 +83,7 @@
       var chosen = WANTS.filter(function (w) { return ids.indexOf(w.id) > -1 && visible(w, t); });
       var have = {}; chosen.forEach(function (w) { have[w.id] = true; });
       // What done for you already includes, so a price is never counted twice
-      var webItems = {}, aiJobs = 0, aiBase = false, intro = { web: false, ai: false }, blocks = { web: 0, ai: 0 }, cSum = { web: 0, ai: 0 }, aiSum = 0;
+      var webItems = {}, aiJobs = 0, aiBase = false, intro = { web: false, ai: false }, blocks = { web: 0, ai: 0 }, cSum = { web: 0, ai: 0 }, aiSum = 0, aiHours = 0;
       chosen.forEach(function (w) {
         if (w.dfy === "rebuild" || w.dfy === "rebuild_edit") webItems.rebuild = true;
         if (w.dfy === "gbp" || w.dfy === "gbp_seo") webItems.gbp = true;
@@ -114,6 +114,10 @@
             if (!intro[side]) {
               intro[side] = true; var i0 = up(P.coach_intro * k); cSum[side] += i0 + b;
               c = col("From " + money(i0 + b), "Intro block " + money(i0) + " + " + plural(n, "block", "blocks") + " " + money(b) + ".", true);
+            } else if (side === "ai") {
+              // Each extra AI job is a one-hour session, priced under the same job done for you
+              var j = up(P.coach_ai_job * n * k); blocks.ai -= n; aiHours += n; cSum.ai += j;
+              c = col("+ " + money(j), "One more one-hour session" + (n > 1 ? "s" : "") + " to set up this job yourself.", true);
             } else { cSum[side] += b; c = col("+ " + money(b), plural(n, "more two-hour block", "more two-hour blocks") + ".", true); }
           }
         }
@@ -217,11 +221,16 @@
         if (k === null) { o.lines.push("For 11 or more people I’ll price both on a call."); sum[side] = o; return; }
         var cb = blocks[side];
         o.coach = cSum[side];
-        if (intro[side] && cb >= 4) {
-          var pack = up(P.coach_10h * k) + up(P.coach_block * (cb - 4) * k);
-          o.pack = pack;
-          o.lines.push((cb === 4 ? "10 hours of coaching for " + money(up(P.coach_10h * k)) + " covers all of it" : "10 hours of coaching for " + money(up(P.coach_10h * k)) + ", plus " + plural(cb - 4, "block", "blocks") + ", covers all of it") +
-            ", which saves " + money(o.coach - pack) + ".");
+        // Hours of coaching picked: intro 2, each block 2, each extra AI job 1. Ten or more: the 10-hour price, plus anything past it
+        var hrs = intro[side] ? 2 + cb * 2 + (side === "ai" ? aiHours : 0) : 0;
+        if (hrs >= 10) {
+          var over = hrs - 10, overCost = side === "ai" ? up(P.coach_ai_job * over * k) : up(P.coach_block * over / 2 * k);
+          var pack = up(P.coach_10h * k) + overCost;
+          if (pack < o.coach) {
+            o.pack = pack;
+            o.lines.push("10 hours of coaching for " + money(up(P.coach_10h * k)) + (over ? ", plus " + plural(over, "more hour", "more hours") + ", covers all of it" : " covers all of it") +
+              ", which saves " + money(o.coach - pack) + ".");
+          }
         }
         if (side === "ai") o.dfy = aiJobs ? aiTotal : 0;
         else o.dfy = (webItems.rebuild ? P.web_rebuild : 0) + (webItems.gbp ? P.web_gbp : 0) + (webItems.seo ? P.web_seo : 0) + (webItems.feed ? P.web_feed : 0);

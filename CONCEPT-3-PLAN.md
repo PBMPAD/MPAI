@@ -83,6 +83,7 @@ Price rules:
 |---|---|
 | coach_intro | £125 (2 hours) |
 | coach_block | £250 (2 hours) |
+| coach_ai_job | £100 (1 hour, each extra AI job, added 13/12/26) |
 | coach_10h | £895 |
 | coach_bundle | £1,695 (AI and website, 20 hours) |
 | coach_credit | £150 off done for you |

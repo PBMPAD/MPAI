@@ -11,6 +11,7 @@
   "prices": {
     "coach_intro": 125,
     "coach_block": 250,
+    "coach_ai_job": 100,
     "coach_10h": 895,
     "coach_bundle": 1695,
     "coach_credit": 150,
@@ -45,6 +46,7 @@
     "coaching/index.html": [
       { "name": "Coaching intro block", "key": "coach_intro", "description": "Two hours, AI or website, one-to-one." },
       { "name": "Coaching block", "key": "coach_block", "description": "Two hours, one-to-one." },
+      { "name": "AI coaching, each extra job", "key": "coach_ai_job", "description": "One hour, one-to-one, to set up one more AI job yourself." },
       { "name": "Ten hours of coaching", "key": "coach_10h", "description": "Five two-hour sessions, AI or website." },
       { "name": "AI and website coaching together", "key": "coach_bundle", "description": "Twenty hours: both tracks." }
     ],
