@@ -35,7 +35,7 @@ function evalExpr(expr) {
   return total;
 }
 const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/&pound;/g, '£').replace(/&rsquo;/g, '’').replace(/&lsquo;/g, '‘')
-  .replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.;:?!])/g, '$1').trim();
 // Copies for the page leave out the notes for Matthew (keys starting "_") and the Google data
 const lean = o => JSON.parse(JSON.stringify(o, (k, v) => (k.startsWith('_') || k === 'schema' ? undefined : v)));
 const inline = o => JSON.stringify(lean(o)).replace(/</g, '\\u003c');

@@ -87,6 +87,7 @@ Price rules:
 | coach_10h | £895 |
 | coach_bundle | £1,695 (AI and website, 20 hours) |
 | coach_credit | £150 off done for you |
+| coach_credit_over | credit applies only to done-for-you work over £150 (decided 13/12/26) |
 | ai_setup_sole | from £1,000 (five jobs, one person) |
 | ai_person_small | +£250 per extra person, 2 to 4 people |
 | ai_team_setup | £500 one-off, 5 to 10 people |
