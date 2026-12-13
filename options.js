@@ -1,4 +1,4 @@
-/* MPAI concept 3: the four-step finder (Home), the results page (/your-options/) and "Send me this" (contact.html).
+/* MPAI concept 3: the step-by-step finder (Home), the results page (/your-options/) and "Send me this" (contact.html).
    - Prices come from data/offers.json and the wants from data/wants.json. tools/apply-offers.js copies both into each
      page as <script type="application/json" id="offers-data"> and id="wants-data", so nothing is fetched.
    - The answers travel in the page link (#t=trades&s=1&w=web_enq,ai_inv&h=done&bw=250-1k&ba=dk). Nothing is stored:
@@ -358,7 +358,7 @@
   var TICK = '<span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   function finder(C, box) {
     var st = C.parse(location.hash); if (st.all) st = { w: [] };
-    var step = 1, root = document.getElementById("fd-body"), home = box.getAttribute("data-results") || "your-options/";
+    var step = 0, root = document.getElementById("fd-body"), home = box.getAttribute("data-results") || "your-options/";
     var nojs = document.getElementById("fd-nojs"); if (nojs) nojs.hidden = true;
     root.hidden = false;
     var save = function () { try { history.replaceState(null, "", location.pathname + location.search + (C.build(st) ? "#" + C.build(st) : "")); } catch (e) {} };
@@ -366,10 +366,31 @@
     function opt(attrs, title, hint, on) {
       return '<li><button type="button" class="fd-opt" ' + attrs + ' aria-pressed="' + (on ? "true" : "false") + '"><span><b>' + esc(title) + "</b>" + (hint ? "<small>" + esc(hint) + "</small>" : "") + "</span>" + TICK + "</button></li>";
     }
+    // The steps, in order. "Your kind of business" only when there are jobs for it
+    function flow() {
+      var f = ["biz", "web", "ai"];
+      if (C.WANTS.some(function (w) { return w.group === "bespoke" && C.visible(w, st.t); })) f.push("sector");
+      return f.concat(["hands", "budget"]);
+    }
+    function cur() { return flow()[step]; }
+    var WANT_STEPS = { web: true, ai: true, sector: true };
+    function lastWantStep() { var f = flow(); return cur() === f[f.indexOf("hands") - 1]; }
+    // The wants shown on a step: "Not sure where to start?" ones first, by side, then the step's own
+    function stepWants(name) {
+      return C.WANTS.filter(function (w) {
+        if (!C.visible(w, st.t)) return false;
+        if (name === "sector") return w.group === "bespoke";
+        return (w.group === "open" || w.group === name) && w.side === name;
+      });
+    }
+    function tickedHere() {
+      var n = cur(), x = { web: "xw", ai: "xa", sector: "xb" }[n];
+      return stepWants(n).some(function (w) { return st.w.indexOf(w.id) > -1; }) || !!st[x];
+    }
     function top() {
-      var bar = ""; for (var i = 1; i <= 4; i++) bar += '<i class="' + (i <= step ? "on" : "") + '"></i>';
-      return '<div class="fd-top">' + (step > 1 ? '<button type="button" class="fd-back" data-act="back"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>' : "") +
-        '<span class="fd-step">Step ' + step + " of 4</span><span class=\"fd-bar\" aria-hidden=\"true\">" + bar + "</span></div>";
+      var total = flow().length, bar = ""; for (var i = 0; i < total; i++) bar += '<i class="' + (i <= step ? "on" : "") + '"></i>';
+      return '<div class="fd-top">' + (step > 0 ? '<button type="button" class="fd-back" data-act="back"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>' : "") +
+        '<span class="fd-step">Step ' + (step + 1) + " of " + total + "</span><span class=\"fd-bar\" aria-hidden=\"true\">" + bar + "</span></div>";
     }
     // The line under "What does your business do?": the kind of business it sounds like, and a way to change it
     var picked = !!(st.t && !st.d); // an old link or a hand-picked kind: typing doesn't override it
@@ -384,44 +405,46 @@
       st.t = t; st.w = st.w.filter(function (id) { return C.visible(C.BY[id], st.t); });
     }
     function ready() {
-      if (step === 1) return st.t && st.s;
-      if (step === 2) return st.w.length || st.xo || st.xw || st.xa || st.xb;
-      if (step === 3) return !!st.h;
+      var n = cur();
+      if (n === "biz") return st.t && st.s;
+      if (WANT_STEPS[n]) return !lastWantStep() || st.w.length || st.xo || st.xw || st.xa || st.xb;
+      if (n === "hands") return !!st.h;
       var s = C.sides(st); return (!s.web || st.bw) && (!s.ai || st.ba);
     }
-    function nextBtn(label) {
+    function nextLabel() { return WANT_STEPS[cur()] && !tickedHere() && !lastWantStep() ? "Skip this" : cur() === "budget" ? "Show my options" : "Next"; }
+    function nextBtn() {
       var ok = ready();
-      return '<button type="button" class="btn fd-go" data-act="next"' + (ok ? "" : ' aria-disabled="true"') + ">" + label + "</button>" +
+      return '<button type="button" class="btn fd-go" data-act="next"' + (ok ? "" : ' aria-disabled="true"') + ">" + nextLabel() + "</button>" +
         '<p class="fd-hint" id="fd-hint" aria-live="polite"></p>';
     }
     function render(focus) {
       var h = top();
-      if (step === 1) {
+      var n = cur();
+      if (n === "biz") {
         h += '<h2 id="fd-h" tabindex="-1">About your business</h2>' +
           '<label class="fd-q stp-h" for="fd-d">What does your business do?</label>' +
           '<input type="text" id="fd-d" data-x="d" maxlength="200" autocomplete="off" value="' + esc(st.d || "") + '" placeholder="For example: we fit kitchens and bathrooms">' +
           '<div class="fd-match" id="fd-match" aria-live="polite">' + matchHtml() + '</div>' +
           '<p class="fd-q stp-h" id="fd-q-size">How many people work in it?</p><ul class="fd-opts fd-row" aria-labelledby="fd-q-size">' +
           Object.keys(C.O.team.bands).map(function (k) { return opt('data-k="s" data-v="' + k + '"', C.O.team.bands[k][0], "", st.s === k); }).join("") + "</ul>" +
-          nextBtn("Next");
-      } else if (step === 2) {
-        h += '<h2 id="fd-h" tabindex="-1">What do you want?</h2><p class="hint fd-sub">Tick as many as you like. You can change them later.</p>';
-        var xk = { open: "xo", web: "xw", ai: "xa", bespoke: "xb" };
-        C.GROUP_ORDER.forEach(function (g) {
-          var ws = C.WANTS.filter(function (w) { return w.group === g && C.visible(w, st.t); });
-          if (!ws.length) return;
-          var gid = "fd-g-" + g;
-          h += '<div class="want-g"><h3 id="' + gid + '">' + esc(C.groupLabel(g, st.t)) + '</h3><ul class="chips" aria-labelledby="' + gid + '">' +
-            ws.map(function (w) { return '<li><button type="button" class="chip" data-w="' + w.id + '" aria-pressed="' + (st.w.indexOf(w.id) > -1) + '">' + esc(w.text) + "</button></li>"; }).join("") + "</ul>" +
-            '<label class="fd-else" for="fd-' + xk[g] + '">Something else? <span class="opt">(optional)</span></label>' +
-            '<input type="text" id="fd-' + xk[g] + '" data-x="' + xk[g] + '" maxlength="200" value="' + esc(st[xk[g]] || "") + '" placeholder="I want…"></div>';
-        });
-        h += nextBtn("Next");
-      } else if (step === 3) {
+          nextBtn();
+      } else if (WANT_STEPS[n]) {
+        var head = { web: "What do you want from your website?", ai: "What would you like AI to take off your desk?", sector: "Anything just for " + (st.t && st.t !== "other" ? C.TYPES[st.t].short : "your kind of business") + "?" }[n];
+        var sub = { web: "Tick as many as you like, or skip if your website is fine.", ai: "Tick as many as you like, or skip if AI isn’t for you right now.", sector: "Jobs owners like you often ask for. Tick any that fit." }[n];
+        var x = { web: "xw", ai: "xa", sector: "xb" }[n];
+        var ws = stepWants(n), open = ws.filter(function (w) { return w.group === "open"; }), own = ws.filter(function (w) { return w.group !== "open"; });
+        var chips = function (list, gid) { return '<ul class="chips" aria-labelledby="' + gid + '">' + list.map(function (w) { return '<li><button type="button" class="chip" data-w="' + w.id + '" aria-pressed="' + (st.w.indexOf(w.id) > -1) + '">' + esc(w.text) + "</button></li>"; }).join("") + "</ul>"; };
+        h += '<h2 id="fd-h" tabindex="-1">' + esc(head) + '</h2><p class="hint fd-sub" id="fd-sub">' + esc(sub) + "</p>";
+        if (open.length) h += '<div class="want-g"><h3 id="fd-g-open">Not sure where to start?</h3>' + chips(open, "fd-g-open") + "</div>";
+        h += '<div class="want-g">' + chips(own, "fd-h") +
+          '<label class="fd-else" for="fd-' + x + '">Something else? <span class="fd-optional">(optional)</span></label>' +
+          '<input type="text" id="fd-' + x + '" data-x="' + x + '" maxlength="200" value="' + esc(st[x] || "") + '" placeholder="I want…"></div>';
+        h += nextBtn();
+      } else if (n === "hands") {
         h += '<h2 id="fd-h" tabindex="-1">How hands-on do you want to be?</h2><ul class="fd-opts">' +
           opt('data-k="h" data-v="learn"', "Learn it myself", "You do it at your own keyboard, and I coach you.", st.h === "learn") +
           opt('data-k="h" data-v="both"', "A bit of both", "Learn the basics, and hand me the rest if you’d like.", st.h === "both") +
-          opt('data-k="h" data-v="done"', "Do it for me", "I do it for you, and you check it before it goes live.", st.h === "done") + "</ul>" + nextBtn("Next");
+          opt('data-k="h" data-v="done"', "Do it for me", "I do it for you, and you check it before it goes live.", st.h === "done") + "</ul>" + nextBtn();
       } else {
         var s = C.sides(st);
         h += '<h2 id="fd-h" tabindex="-1">Roughly what budget do you have in mind?</h2><p class="hint fd-sub">It only changes which option is highlighted. You’ll always see both.</p>';
@@ -430,7 +453,7 @@
           h += '<div class="fd-budget"><p class="fd-q stp-h" id="fd-q-' + p[1] + '"><span class="dot ' + p[0] + '" aria-hidden="true"></span>' + p[2] + '</p><ul class="fd-opts fd-grid" aria-labelledby="fd-q-' + p[1] + '">' +
             C.O.budget_bands.map(function (b) { return opt('data-k="' + p[1] + '" data-v="' + b[0] + '"', b[1], "", st[p[1]] === b[0]); }).join("") + "</ul></div>";
         });
-        h += nextBtn("Show my options");
+        h += nextBtn();
       }
       root.innerHTML = h;
       if (focus) {
@@ -444,10 +467,10 @@
       if (act === "back") { step--; render(true); return; }
       if (act === "next") {
         if (!ready()) {
-          var msg = { 1: "Say what your business does, and pick a team size.", 2: "Tick at least one, or write your own.", 3: "Pick one to carry on.", 4: "Pick a budget for each, or “I don’t know”." }[step];
+          var msg = { biz: "Say what your business does, and pick a team size.", web: "Tick at least one, here or on an earlier step, or write your own.", ai: "Tick at least one, here or on an earlier step, or write your own.", sector: "Tick at least one, here or on an earlier step, or write your own.", hands: "Pick one to carry on.", budget: "Pick a budget for each, or “I don’t know”." }[cur()];
           document.getElementById("fd-hint").textContent = msg; return;
         }
-        if (step < 4) { step++; render(true); return; }
+        if (step < flow().length - 1) { step++; render(true); return; }
         location.href = home + "#" + C.build(st); return;
       }
       var k = b.getAttribute("data-k");
@@ -482,6 +505,7 @@
     });
     function syncNext() {
       var n = root.querySelector('[data-act="next"]'); if (!n) return;
+      n.textContent = nextLabel();
       if (ready()) { n.removeAttribute("aria-disabled"); var hint = document.getElementById("fd-hint"); if (hint) hint.textContent = ""; }
       else n.setAttribute("aria-disabled", "true");
     }
@@ -497,7 +521,7 @@
       var pl = C.plan(st), $ = function (id) { return document.getElementById(id); };
       // Recap of their answers
       var recap = $("opt-recap"), bits = [];
-      if (pl.all) recap.textContent = "Every option, with both ways to get it. Answer four short questions on the home page to see yours, with the one that suits you highlighted.";
+      if (pl.all) recap.textContent = "Every option, with both ways to get it. Answer a few short questions on the home page to see yours, with the one that suits you highlighted.";
       else {
         if (st.t || st.d) bits.push((st.d || C.TYPES[st.t].label) + (st.s ? ", " + C.O.team.bands[st.s][0].toLowerCase() : ""));
         if (st.h) bits.push(C.HANDS[st.h].toLowerCase());
@@ -507,7 +531,7 @@
       }
       var homeLink = box.getAttribute("data-home") || "../";
       $("opt-change").href = homeLink + (pl.all ? "#finder" : "#" + C.build(st));
-      $("opt-change").textContent = pl.all ? "Answer the four questions" : "Change my answers";
+      $("opt-change").textContent = pl.all ? "Answer the questions" : "Change my answers";
       // Their easiest first step
       var first = $("opt-first");
       first.hidden = !pl.first.length;

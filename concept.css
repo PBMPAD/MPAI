@@ -929,3 +929,17 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .fd-match p{margin:0 0 8px;color:var(--ink)}
 .fd-match label{font-weight:700;color:var(--navy);margin-right:6px}
 .pf .fd-match select{width:auto;max-width:100%;min-height:44px;padding:6px 36px 6px 12px;font-size:1rem}
+/* Want steps fit on one laptop screen: a wider card, tighter groups, "Something else?" beside its box */
+.hero-p .fd{max-width:1040px}
+.fd .want-g{padding:10px 0}
+.fd .want-g h3{margin:0 0 8px}
+.fd .fd-go{margin-top:14px}
+@media (min-width:700px){
+  .fd .want-g .fd-else{display:inline-block;margin:10px 10px 0 0}
+  .fd .want-g .fd-else + input{display:inline-block;width:auto;min-width:0;flex:1}
+  .fd .want-g:has(.fd-else){display:flex;flex-wrap:wrap;align-items:center}
+  .fd .want-g:has(.fd-else) > h3,.fd .want-g:has(.fd-else) > ul{flex-basis:100%}
+  .fd .want-g:has(.fd-else) > input{margin-top:10px}
+}
+.fd .want-g + .want-g{border-top:0;padding-top:4px}
+.fd-optional{font-weight:400;color:var(--soft);font-size:.92rem}
