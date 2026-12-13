@@ -153,8 +153,10 @@
             var n = w.coach, b = up(P.coach_block * n * k);
             blocks[side] += n;
             if (!intro[side]) {
-              intro[side] = true; var i0 = up(P.coach_intro * k); cSum[side] += i0 + b;
-              c = col("From " + money(i0 + b), "Intro block " + money(i0) + " + " + plural(n, "block", "blocks") + " " + money(b) + ".", true);
+              // The intro block is the way in, and covers the first two hours of this want
+              intro[side] = true; blocks[side] -= 1; var i0 = up(P.coach_intro * k), b1 = up(P.coach_block * (n - 1) * k); cSum[side] += i0 + b1;
+              c = col("From " + money(i0 + b1), n > 1 ? "Intro block " + money(i0) + " + " + plural(n - 1, "block", "blocks") + " " + money(b1) + "." :
+                "Intro block: two hours on this, at your own keyboard" + (k > 1 ? ", for your team" : "") + ".", true);
             } else if (side === "ai") {
               // Each extra AI job is a one-hour session, priced under the same job done for you
               var j = up(P.coach_ai_job * n * k); blocks.ai -= n; aiHours += n; cSum.ai += j;
