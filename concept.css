@@ -966,3 +966,22 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 }
 .fd-showmore{display:none}
 @media (max-width:600px){ .chips.capped + .fd-showmore{display:inline-block;margin-top:10px;min-height:44px} }
+
+/* ---------------------------------------------------------------- One look for every page (13/12/26)
+   Every page opens with the same band as Home: the high-street photo under the same pale wash,
+   navy heading, breadcrumbs in a white pill. Coaching is no longer a dark band. */
+.p2 .hero-strand,.p2 .hero-strand.plain,.p2[data-strand="coach"] .hero-strand{
+  --place:url(images/places/high-street.jpg);--place-y:top;
+  background:linear-gradient(180deg,var(--sky) 0,var(--sky-2) 60%,var(--white) 100%)!important;color:var(--ink);padding:56px 0 64px}
+.p2 .hero-strand::before,.p2 .hero-strand.plain::before,.p2[data-strand="coach"] .hero-strand::before{display:block;content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(234,242,248,.55) 0,rgba(234,242,248,.72) 32%,rgba(234,242,248,.82) 60%,rgba(234,242,248,.7) 100%),url(images/places/high-street.jpg) center top/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.p2 .hero-strand h1,.p2[data-strand="coach"] .hero-strand h1{color:var(--navy)}
+.p2 .hero-strand .lead,.p2[data-strand="coach"] .hero-strand .lead,.p2 .hero-strand .meta{color:var(--navy)}
+.p2[data-strand="coach"] .hero-strand a:not(.btn){color:var(--navy)}
+.p2[data-strand="coach"] .hero-price{color:var(--navy)}
+.p2 .hero-strand .hero-price .vat{color:var(--soft)}
+@media (max-width:760px){.p2 .hero-strand,.p2 .hero-strand.plain,.p2[data-strand="coach"] .hero-strand{padding:40px 0 48px}}
+/* Your options and Send me a message now open with the same band */
+.p2 .hero-strand.pg .opt-recap{color:var(--navy)}
+.p2 .hero-strand.pg .opt-tools{margin-bottom:0}
