@@ -49,7 +49,7 @@
       "covered_by": "Ads, once the website and tracking are ready", "coach": "talk", "dfy": "talk" },
     { "id": "web_self", "match": ["update it myself", "edit it myself", "change it myself", "do it myself", "myself", "cms", "wordpress", "squarespace", "wix", "control"], "group": "web", "side": "web", "types": "all", "risk": "low",
       "text": "I want to update my site myself", "result": "Updating your site yourself",
-      "covered_by": "Website coaching", "coach": 2, "dfy": "rebuild_edit" },
+      "covered_by": "Website coaching", "coach": 1, "dfy": "rebuild_edit" },
     { "id": "web_reviews", "match": ["review", "testimonial", "rating", "stars"], "group": "web", "side": "web", "types": "all", "risk": "low",
       "text": "I want more good reviews", "result": "More good reviews",
       "covered_by": "Google Business Profile", "coach": 1, "dfy": "gbp" },
