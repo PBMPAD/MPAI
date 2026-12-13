@@ -985,3 +985,30 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 /* Your options and Send me a message now open with the same band */
 .p2 .hero-strand.pg .opt-recap{color:var(--navy)}
 .p2 .hero-strand.pg .opt-tools{margin-bottom:0}
+
+/* Finder: tighter spacing, and the lines under it styled (13/12/26) */
+.fd-match:empty{min-height:0;margin:0}
+.fd .fd-q{margin:18px 0 0}
+.fd .fd-opts{margin-top:10px}
+.or,.hero-p .or{background:none;display:block;padding:0;border-radius:0;margin:12px auto 0;max-width:40em;text-align:center;color:var(--soft);font-size:.98rem;line-height:1.55}
+.or a{display:inline;min-height:0;color:var(--teal-ink);font-weight:700}
+.or a.skip-all{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6em 1.4em;border-radius:999px;border:2px solid var(--navy);background:var(--white);color:var(--navy);font:700 1rem/1.2 var(--head);font-stretch:106%;text-decoration:none}
+.or a.skip-all:hover{background:var(--navy);color:var(--white)}
+.fd + .or{margin-top:20px}
+@media (max-width:760px){.fd .fd-q{margin-top:14px}.or{font-size:.95rem}}
+@media (max-width:760px){.hero-p{padding-bottom:40px}}
+/* Call / WhatsApp / email: a tidy row of outline buttons, not a gappy list */
+.direct{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.direct a{min-height:44px;padding:.45em 1.1em;border-radius:999px;border:2px solid rgba(255,255,255,.55);color:var(--white)!important;text-decoration:none;font:700 .98rem/1.2 var(--head);font-stretch:106%}
+.direct a:hover{background:var(--white);color:var(--navy)!important}
+/* Footer on phones: links in two columns, closer together */
+@media (max-width:760px){
+  footer.cs{padding:40px 0 32px}
+  footer.cs .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px}
+  footer.cs .wrap>div:first-child{grid-column:1/-1;margin-bottom:12px}
+  footer.cs a{min-height:40px}
+}
+.cf .msg:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer.cs .wrap>div:first-child p:last-child{margin-bottom:0}
+@media (min-width:761px){.or{max-width:none}}
+.cf{position:relative}
