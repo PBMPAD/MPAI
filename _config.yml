@@ -1,0 +1,9 @@
+# Internal notes and tools stay in the repository but are not published on mpai.site
+exclude:
+  - BRIEF.md
+  - CONCEPT-3-PLAN.md
+  - skills-lock.json
+  - tools/
+  - data/
+  - problem.js
+  - README.md
