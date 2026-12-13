@@ -923,3 +923,9 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .fd .chip[aria-pressed=true]::before{content:"✓"}
 .p2 main>section.send{background:var(--navy)} /* contact page: the navy "Send me this" panel sits inside <main> there */
 .send .cf .answers a{color:var(--teal-ink)}
+/* Step 1: "What does your business do?" and the kind of business it sounds like */
+.fd label.fd-q{display:block}
+.fd-match{min-height:1.5em;margin:10px 0 4px}
+.fd-match p{margin:0 0 8px;color:var(--ink)}
+.fd-match label{font-weight:700;color:var(--navy);margin-right:6px}
+.pf .fd-match select{width:auto;max-width:100%;min-height:44px;padding:6px 36px 6px 12px;font-size:1rem}

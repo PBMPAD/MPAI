@@ -41,8 +41,18 @@
     }
 
     // ---- The answers, read from and written to the page link
-    var KEYS = ["t", "s", "w", "h", "bw", "ba", "xo", "xw", "xa", "xb"];
-    var TEXT = ["xo", "xw", "xa", "xb"];
+    var KEYS = ["d", "t", "s", "w", "h", "bw", "ba", "xo", "xw", "xa", "xb"];
+    var TEXT = ["d", "xo", "xw", "xa", "xb"];
+    // What the business does, in the visitor's own words, matched to the closest kind of business by its typical words.
+    // Runs in the browser only: nothing is sent anywhere.
+    function match(text) {
+      var tx = " " + String(text || "").toLowerCase().replace(/[^a-z0-9é&\- ]+/g, " ") + " ", best = "other", top = 0;
+      W.types.forEach(function (t) {
+        var n = 0; (t.match || []).forEach(function (k) { if (tx.indexOf(" " + k) > -1) n += k.length; });
+        if (n > top) { top = n; best = t.id; }
+      });
+      return best;
+    }
     function parse(hash) {
       var st = { w: [] };
       var h = String(hash || "").replace(/^#/, "");
@@ -278,7 +288,7 @@
     function summary(st) {
       if (st.all) return "";
       var L = [];
-      if (st.t) L.push("Business: " + TYPES[st.t].label + (st.s ? ", " + lc(T.bands[st.s][0]) : ""));
+      if (st.t || st.d) L.push("Business: " + (st.d ? st.d + (st.t && st.t !== "other" ? " (" + lc(TYPES[st.t].label) + ")" : "") : TYPES[st.t].label) + (st.s ? ", " + lc(T.bands[st.s][0]) : ""));
       if (st.w && st.w.length) { L.push("What I want:"); st.w.forEach(function (id) { L.push("- " + BY[id].text); }); }
       [["xo", "Something else"], ["xw", "Something else (website)"], ["xa", "Something else (AI)"], ["xb", "Something else (my business)"]].forEach(function (p) { if (st[p[0]]) L.push(p[1] + ": " + st[p[0]]); });
       if (st.h) L.push("How hands-on: " + HANDS[st.h]);
@@ -288,7 +298,7 @@
     }
 
     return { P: P, O: O, W: W, BY: BY, TYPES: TYPES, BANDS: BANDS, WANTS: WANTS, GROUP_ORDER: GROUP_ORDER, HANDS: HANDS, COACH: COACH, DFY: DFY,
-      money: money, factor: factor, up: up, visible: visible, groupLabel: groupLabel, parse: parse, build: build, sides: sides, plan: plan, summary: summary };
+      money: money, factor: factor, up: up, visible: visible, groupLabel: groupLabel, parse: parse, build: build, match: match, sides: sides, plan: plan, summary: summary };
   }
 
   // ------------------------------------------------------------------ HTML for the results rows (browser and Node)
@@ -361,6 +371,18 @@
       return '<div class="fd-top">' + (step > 1 ? '<button type="button" class="fd-back" data-act="back"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>' : "") +
         '<span class="fd-step">Step ' + step + " of 4</span><span class=\"fd-bar\" aria-hidden=\"true\">" + bar + "</span></div>";
     }
+    // The line under "What does your business do?": the kind of business it sounds like, and a way to change it
+    var picked = !!(st.t && !st.d); // an old link or a hand-picked kind: typing doesn't override it
+    function matchHtml() {
+      if (!st.t) return "";
+      var t = C.TYPES[st.t];
+      return '<p>' + (st.t === "other" ? "Thanks. I’ll show you what most small businesses ask for." : "Sounds like <b>" + esc(t.short) + "</b>. I’ll add jobs owners like you often want.") + "</p>" +
+        '<label for="fd-t">Not right?</label> <select id="fd-t">' + C.W.types.map(function (x) {
+          return '<option value="' + x.id + '"' + (x.id === st.t ? " selected" : "") + ">" + esc(x.label) + "</option>"; }).join("") + "</select>";
+    }
+    function setType(t) {
+      st.t = t; st.w = st.w.filter(function (id) { return C.visible(C.BY[id], st.t); });
+    }
     function ready() {
       if (step === 1) return st.t && st.s;
       if (step === 2) return st.w.length || st.xo || st.xw || st.xa || st.xb;
@@ -376,8 +398,9 @@
       var h = top();
       if (step === 1) {
         h += '<h2 id="fd-h" tabindex="-1">About your business</h2>' +
-          '<p class="fd-q stp-h" id="fd-q-type">What kind of business is it?</p><ul class="fd-opts fd-grid" aria-labelledby="fd-q-type">' +
-          C.W.types.map(function (t) { return opt('data-k="t" data-v="' + t.id + '"', t.label, t.hint, st.t === t.id); }).join("") + "</ul>" +
+          '<label class="fd-q stp-h" for="fd-d">What does your business do?</label>' +
+          '<input type="text" id="fd-d" data-x="d" maxlength="200" autocomplete="off" value="' + esc(st.d || "") + '" placeholder="For example: we fit kitchens and bathrooms">' +
+          '<div class="fd-match" id="fd-match" aria-live="polite">' + matchHtml() + '</div>' +
           '<p class="fd-q stp-h" id="fd-q-size">How many people work in it?</p><ul class="fd-opts fd-row" aria-labelledby="fd-q-size">' +
           Object.keys(C.O.team.bands).map(function (k) { return opt('data-k="s" data-v="' + k + '"', C.O.team.bands[k][0], "", st.s === k); }).join("") + "</ul>" +
           nextBtn("Next");
@@ -421,7 +444,7 @@
       if (act === "back") { step--; render(true); return; }
       if (act === "next") {
         if (!ready()) {
-          var msg = { 1: "Pick a kind of business and a team size first.", 2: "Tick at least one, or write your own.", 3: "Pick one to carry on.", 4: "Pick a budget for each, or “I don’t know”." }[step];
+          var msg = { 1: "Say what your business does, and pick a team size.", 2: "Tick at least one, or write your own.", 3: "Pick one to carry on.", 4: "Pick a budget for each, or “I don’t know”." }[step];
           document.getElementById("fd-hint").textContent = msg; return;
         }
         if (step < 4) { step++; render(true); return; }
@@ -443,6 +466,18 @@
     root.addEventListener("input", function (e) {
       var x = e.target.getAttribute("data-x"); if (!x) return;
       var v = e.target.value.trim().slice(0, 200); if (v) st[x] = v; else delete st[x];
+      if (x === "d") {
+        var before = st.t;
+        if (!picked) { if (v) setType(C.match(v)); else delete st.t; }
+        var m = document.getElementById("fd-match");
+        if (m && st.t !== before) m.innerHTML = matchHtml();
+      }
+      save(); syncNext();
+    });
+    root.addEventListener("change", function (e) {
+      if (e.target.id !== "fd-t") return;
+      picked = true; setType(e.target.value);
+      var p = e.target.parentNode.querySelector("p"); if (p) p.outerHTML = matchHtml().replace(/<label[\s\S]*$/, "");
       save(); syncNext();
     });
     function syncNext() {
@@ -464,7 +499,7 @@
       var recap = $("opt-recap"), bits = [];
       if (pl.all) recap.textContent = "Every option, with both ways to get it. Answer four short questions on the home page to see yours, with the one that suits you highlighted.";
       else {
-        if (st.t) bits.push(C.TYPES[st.t].label + (st.s ? ", " + C.O.team.bands[st.s][0].toLowerCase() : ""));
+        if (st.t || st.d) bits.push((st.d || C.TYPES[st.t].label) + (st.s ? ", " + C.O.team.bands[st.s][0].toLowerCase() : ""));
         if (st.h) bits.push(C.HANDS[st.h].toLowerCase());
         if (st.bw) bits.push("website budget: " + (st.bw === "dk" ? "not sure yet" : C.BANDS[st.bw].label.replace(/^I/, "i")));
         if (st.ba) bits.push("AI budget: " + (st.ba === "dk" ? "not sure yet" : C.BANDS[st.ba].label.replace(/^I/, "i")));
