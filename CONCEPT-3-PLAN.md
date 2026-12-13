@@ -267,3 +267,10 @@ These replace anything above that disagrees.
 - **The two "real requests" cards** on Home are removed.
 - **Comparison**: concept 3 is compared with the live site only, not concept 2. The concept 2 branch is deleted once concept 3 is pushed (its work stays in concept 3's history).
 - **The cut-off end of the brief** is ignored.
+
+## How a website's size and price get agreed (decided 13/12/26, interview after the council review)
+- Before the call: the client sends their web address and Matthew does the free website check.
+- On the free call: the size (one page, two to four pages, full rebuild) is agreed using what the check found.
+- Before any payment: the client signs a short agreement listing the pages, the price and what's included.
+- If the job grows (another page, a booking system): Matthew prices the extra first; nothing extra is charged without a yes.
+- Said on the Websites page under the prices.
