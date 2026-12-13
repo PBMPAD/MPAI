@@ -239,3 +239,27 @@ Tr: ai_paper, ai_inv, b_photos, web_google. Pro: ai_email, ai_calls, b_chase, b_
 12. **The two "real requests" cards** on concept 2's Home (an estate agency, a licensing firm) describe real clients. I'll change them to marked placeholders. OK?
 
 Rule check: "stay where I know the problem". Several bespoke wants (insurer jobs, match highlights, sales progression, the listings feed) aren't jobs you've built yet, so they're "Let's talk" rather than priced.
+
+---
+
+## 11. Decisions from the interview (13/12/26)
+
+These replace anything above that disagrees.
+
+- **Fonts**: Archivo headings, as concept 2.
+- **"Others like you also chose"** is called "Often chosen by [type]".
+- **AI done for you is now a base plus jobs.**
+  - The base is always included and can be bought on its own: £500. It covers Claude knowing your business (inbox scan and interview, instructions), your files in one place (knowledge bank), your accounts connected safely (privacy settings checked), your writing style and what may go out without you, a list of risks you sign off, and a handover. With the base alone an owner can draft emails and ask questions about their inbox, with context and safety.
+  - Each automation: £125.
+  - Each extra team member adds 25% to the whole price (base and jobs), up to 10 people. 11 or more: Let's talk.
+  - Shown as the lowest price in the band: Just me ×1, 2 to 4 ×1.25, 5 to 10 ×2.
+  - The £250 "job beyond five" rule and the four-week trial are dropped.
+- **Coaching** also adds 25% per extra person in the sessions.
+- **Google Business Profile**: £150. **SEO set-up**: from £150. **Small websites stay**: one page from £150, two to four pages from £350, rebuild from £1,250.
+- **Ads**: Let's talk, and left out of the "Take it further" chain until the Google certification is done. The rebuild chain is SEO set-up, then Google Business Profile, then hosting and care.
+- **£150 coaching credit**: after any paid coaching.
+- **Now priced** (were Let's talk): supplier bills (checked and listed for you to pay; nothing paid by AI), deadlines and renewals, being recommended by Google and AI tools (part of SEO set-up from £150; a long-term investment, set up to best practice, nothing instant), and the listings feed on their own website (from £250).
+- **Still Let's talk**: ads, site reports, contracts and tenders, rotas and timesheets, sales progression, insurer jobs, match highlights.
+- **The two "real requests" cards** on Home are removed.
+- **Comparison**: concept 3 is compared with the live site only, not concept 2. The concept 2 branch is deleted once concept 3 is pushed (its work stays in concept 3's history).
+- **The cut-off end of the brief** is ignored.

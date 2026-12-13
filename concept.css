@@ -834,3 +834,92 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 .area-wait{margin:0}
 .who-g .who-site{grid-column:1/-1}
 @media (max-width:560px){.area .area-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.area .how-o{padding:12px 6px;justify-items:center;text-align:center;min-height:44px}.area .how-o input{position:static;margin:0 0 4px}.area .how-d{display:none}}
+/* ---------------------------------------------------------------- Concept 3: the four-step finder and the results page
+   Built from concept 2's pieces: the white form panel (.pf), the finder steps and answer cards (.fd-*, concept 1),
+   the pill chips (.chip), the step headings (.stp-h) and the strand colours. Coaching is marked navy, done for you
+   teal (AI) or apricot (website), as on the strand pages. Additions only: no concept 2 rule is changed here. */
+.hero-p .fd{max-width:860px;margin:0 auto;text-align:left}
+.fd h2{margin:.1em 0 .3em}
+.fd h2:focus{outline:none}
+.fd .fd-q{margin:22px 0 4px;font-size:1.12rem}
+.fd .fd-sub{margin:0 0 6px}
+.fd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fd-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fd-opts .fd-opt{min-height:56px}
+.fd-row .fd-opt{justify-content:space-between}
+.fd .btn[aria-disabled="true"]{opacity:.55}
+.fd-go{max-width:none}
+.want-g{padding:18px 0;border-top:1px solid var(--line)}
+.want-g:first-of-type{border-top:0}
+.want-g h3{font-size:1.1rem;margin:0 0 10px}
+.fd-else{display:block;margin:12px 0 6px;font-weight:700;color:var(--navy);font-size:1rem}
+.fd .fd-budget .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--teal);flex:none}
+.fd .fd-budget .dot.web{background:var(--apricot)}
+.fd-nojs h2{text-align:left}
+.fd-nojs ul a b{margin-bottom:2px}
+@media (max-width:640px){
+  .fd-grid{grid-template-columns:minmax(0,1fr)}
+  .fd-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fd-budget .fd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Results: one row per want, both ways side by side */
+.opt-page h1{max-width:16em}
+.opt-recap{font-size:1.12rem;color:var(--soft);max-width:44em}
+.opt-tools{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:8px}
+.opt-tools a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.opt-box{border-radius:var(--r);padding:22px 24px;margin:0 0 28px;background:var(--sky-2,var(--mint-wash-2))}
+.opt-box h2{font-size:1.35rem;margin:0 0 6px}
+.opt-box ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.opt-box li b{font-family:var(--head);color:var(--navy)}
+.opt-sub{font-size:1rem;color:var(--soft);margin:0}
+.opt-later,.opt-credit{font-weight:700;color:var(--navy);margin:0 0 20px}
+.opt-g{margin-top:36px}
+.opt-g:first-child{margin-top:0}
+.opt-gh{font-size:1.45rem;padding-bottom:10px;border-bottom:3px solid var(--teal);margin-bottom:0}
+.opt-list{list-style:none;margin:0;padding:0}
+.opt{padding:22px 0;border-bottom:1px solid var(--line)}
+.opt:focus{outline:3px solid var(--focus);outline-offset:4px}
+.opt h3{font-size:1.2rem;margin:0 0 4px}
+.opt-for{display:block;font:600 .9rem/1.3 var(--body);color:var(--soft);margin-bottom:2px}
+.opt-note{font-size:.98rem;color:var(--soft);margin:0 0 4px}
+.opt-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.opt-col{position:relative;border:2px solid var(--line);border-radius:16px;padding:14px 16px 12px}
+.opt-col .opt-lbl{display:flex;align-items:center;gap:8px;font:700 .98rem/1.25 var(--head);color:var(--navy);margin:0 0 6px}
+.opt-col .opt-lbl::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;background:var(--navy)}
+.opt[data-side="ai"] .opt-col.dfy .opt-lbl::before{background:var(--teal)}
+.opt[data-side="web"] .opt-col.dfy .opt-lbl::before{background:var(--apricot)}
+.opt-head{font:700 1.3rem/1.2 var(--head);color:var(--navy);margin:0 0 4px}
+.opt-detail{font-size:.98rem;margin:0;color:var(--ink)}
+.opt-col.hi{border-color:var(--navy);border-width:3px;padding:13px 15px 11px;background:var(--mint-wash-2)}
+.opt[data-side="web"] .opt-col.hi{background:var(--apricot-wash)}
+.opt-tag{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:var(--navy);color:var(--white);font:600 .85rem/1.2 var(--head)}
+.opt-further{margin:12px 0 0;font-size:1rem;color:var(--ink);max-width:none}
+.opt-further b{font-family:var(--head);color:var(--teal-ink)}
+.opt-sum{margin-top:36px}
+.opt-sum h2{font-size:1.45rem}
+.opt-sum-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.opt-sum-s{border-top:3px solid var(--navy);padding-top:12px}
+.opt-sum-s h3{font-size:1.15rem;margin:0 0 6px}
+.opt-sum-s dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.opt-sum-s dt{font-weight:700;color:var(--navy)}
+.opt-sum-s dd{margin:0;font:700 1rem/1.4 var(--head);color:var(--navy)}
+.opt-sum-s p{font-size:.98rem;margin:8px 0 0}
+.opt-bundle{font-weight:700;color:var(--navy)}
+.opt-often{margin-top:36px}
+.opt-often ul li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--white);border-radius:14px;padding:10px 10px 10px 16px}
+.opt-often .btn{min-height:44px;padding:.5em 1.1em}
+.opt-cross{margin:20px 0 0;font-size:1.05rem}
+.opt-cross .textbtn{font-weight:700}
+.opt-send{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.opt-send .btn{min-width:220px}
+@media (max-width:640px){
+  .opt-cols,.opt-sum-g{grid-template-columns:minmax(0,1fr)}
+  .opt-box{padding:18px 16px}
+}
+/* Concept 3 override of concept 2's picked-problem chips: a ticked want is a goal, not a job done, so it gets a tick in
+   the circle instead of a number and is not crossed out. */
+.fd .chip[aria-pressed=true]{text-decoration:none}
+.fd .chip[aria-pressed=true]::before{content:"✓"}
+.p2 main>section.send{background:var(--navy)} /* contact page: the navy "Send me this" panel sits inside <main> there */
+.send .cf .answers a{color:var(--teal-ink)}

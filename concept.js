@@ -165,7 +165,7 @@
       var nm = clip($("cf-name").value, 80), em = clip($("cf-email").value, 200), btn = $("cf-send");
       if (!nm) { say("Add your name, so I know who to reply to.", 1); $("cf-name").focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say("That email address doesn’t look right. Check it and try again.", 1); $("cf-email").focus(); return; }
-      if ($("cf-hp").value) { sent = true; say("Sent. I’ll reply by email."); return; }
+      if ($("cf-hp").value) { sent = true; say(f.getAttribute("data-done") || "Sent. I’ll reply by email."); return; }
       var fd = new FormData(), biz = clip($("cf-biz").value, 120);
       fd.append("_subject", (f.getAttribute("data-subject") || "Finder enquiry: ") + (biz || nm));
       fd.append("side", f.getAttribute("data-tag") || "Finder");
@@ -177,7 +177,7 @@
       fd.append("source", f.getAttribute("data-source") || location.pathname);
       btn.disabled = true; btn.textContent = "Sending…";
       fetch(FORM_ACTION, { method: "POST", body: fd, headers: { "Accept": "application/json" } })
-        .then(function (r) { if (!r.ok) throw 0; sent = true; btn.textContent = "Sent"; say("Thank you, " + nm.split(/\s+/)[0] + ". I’ll reply by email."); })
+        .then(function (r) { if (!r.ok) throw 0; sent = true; btn.textContent = "Sent"; say("Thank you, " + nm.split(/\s+/)[0] + ". " + (f.getAttribute("data-done") || "I’ll reply by email.")); })
         .catch(function () { btn.disabled = false; btn.textContent = "Send me this"; say("That didn’t send. Please email matthew@mpai.site instead, or call 07825 161824.", 1); });
     });
   }

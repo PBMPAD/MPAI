@@ -5,16 +5,16 @@
 MPAI at mpai.site is not connected with any other organisation of the same name.
 
 ## Start here
-- [Tell me the problem](https://mpai.site/#problem): describe what's getting in the way of your small business, then choose "Show me how" (coaching, from £125 for two hours) or "Solve it for me" (from £250, price agreed first). No VAT added.
+- [Find your two options](https://mpai.site/#finder): four short questions about the business and what the owner wants. Every result shows two options side by side: "You do it, I coach you" (coaching) and "I do it for you" (done for you). [Every option](https://mpai.site/your-options/) is listed with from prices. No VAT added.
 
 ## AI set-up
-- [Coaching](https://mpai.site/coaching/): done with you. The owner builds on their own business, at their own keyboard, with Matthew guiding. Two tracks of five two-hour sessions: AI coaching (Claude in your business) and website coaching. Two-hour sessions £125, ten hours £500 for AI or £625 for the website, both tracks £1,125. £150 off a done-for-you set-up or rebuild after the ten hours. No VAT added.
-- [AI automations](https://mpai.site/ai-automations/): done for you. Five everyday jobs set up in Claude, in the owner's own email, diary and files. All five from £1,000 for one person, or one job for four weeks for £250. Care plans £100 or £250 a month. No VAT added.
+- [Coaching](https://mpai.site/coaching/): you do it, I coach you. The owner builds on their own business, at their own keyboard, with Matthew guiding. Two tracks of five two-hour sessions: AI coaching and website coaching. Intro block £125, each further two hours £250, ten hours £895, both tracks (20 hours) £1,695. After any paid coaching, £150 comes off done-for-you work. No VAT added.
+- [AI automations](https://mpai.site/ai-automations/): I do it for you. Claude set up in the owner's own email, diary and files. Base set-up from £500 for one person (Claude knows the business, files in one place, accounts connected safely, send rules and a risk list), then £125 for each job. Each extra team member adds 25%, up to ten people. Care plans £100 or £250 a month. No VAT added.
 
 ## Websites
-- [Websites](https://mpai.site/websites/): website builds for small businesses in Brentwood and surrounding areas, and across the UK. Small sites from £250 (one page) or £350 (two to four pages), full rebuilds from £1,250, plus Google Business Profile set-up (£250), hosting from £10 a month and SEO set-up. No VAT added.
+- [Websites](https://mpai.site/websites/): website builds for small businesses in Brentwood and surrounding areas, and across the UK. One page from £150, two to four pages from £350, full rebuilds from £1,250, Google Business Profile set-up £150, SEO set-up from £150, hosting from £10 a month. Free website check. No VAT added.
 - [Before and after](https://mpai.site/websites-before-and-after.html): example projects.
-- [SEO set-up](https://mpai.site/seo/): the free Google tools set up properly, a security check, and a plain-English review in two to four weeks, whoever built the site. Quoted once the site has been seen.
+- [SEO set-up](https://mpai.site/seo/): the free Google tools set up properly, a security check, and a plain-English review in two to four weeks, whoever built the site. From £150.
 - [Website security checks](https://mpai.site/security/): the checks run on every website job, and how to do them yourself in Chrome.
 
 ## About
