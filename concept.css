@@ -1012,3 +1012,23 @@ h3,.stp-h,.how-t,.case .q,.pb .q{font-stretch:112%;letter-spacing:0}
 footer.cs .wrap>div:first-child p:last-child{margin-bottom:0}
 @media (min-width:761px){.or{max-width:none}}
 .cf{position:relative}
+
+/* Your options: choose an option on each row, then send the picks (13/12/26) */
+.opt-col{display:flex;flex-direction:column}
+.opt-pick{margin-top:auto;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:10px;padding:.4em 1em;border-radius:999px;border:2px solid var(--navy);background:var(--white);color:var(--navy);font:700 .95rem/1.2 var(--head);font-stretch:106%;cursor:pointer}
+.opt-pick:hover{background:var(--sky-2)}
+.opt-pick[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.opt-col.picked{border-color:var(--teal);border-width:3px;padding:13px 15px 11px}
+.opt-picks ul{margin:8px 0 0;padding-left:1.2em}
+.opt-picks li{margin-bottom:4px}
+.opt-bar{position:sticky;bottom:12px;z-index:20;max-width:1100px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--navy);color:var(--on-navy);border-radius:999px;padding:10px 10px 10px 26px;box-shadow:0 10px 30px rgba(15,27,45,.25)}
+.opt-bar p{margin:0;color:var(--on-navy)}
+.opt-bar b{color:var(--white)}
+.opt-bar .btn{background:var(--mint);border-color:var(--mint);color:var(--navy);flex:none}
+.opt-bar:empty{display:none}
+@media (max-width:760px){
+  .opt-pick{min-height:40px;font-size:.85rem;padding:.35em .6em;margin-top:8px}
+  .opt-col.picked{padding:9px 9px 8px}
+  .opt-bar{border-radius:18px;padding:10px 10px 10px 16px;font-size:.9rem;margin:0 8px 10px;bottom:8px}
+  .opt-bar .btn{min-height:44px;padding:.5em 1em}
+}

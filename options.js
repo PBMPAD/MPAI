@@ -72,12 +72,13 @@
     function parse(hash) {
       var st = { w: [] };
       var h = String(hash || "").replace(/^#/, "");
-      if (h === "all") { st.all = true; return st; }
+      if (h === "all" || h.indexOf("all&") === 0) { st.all = true; h = h.slice(4); }
       h.split("&").forEach(function (kv) {
         var i = kv.indexOf("="); if (i < 1) return;
         var k = kv.slice(0, i), v; try { v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); } catch (e) { return; }
         if (k === "t" && TYPES[v]) st.t = v;
         else if (k === "s" && T.bands[v]) st.s = v;
+        else if (k === "p") st.p = v.split(",").filter(function (x, n, a) { return /^[a-z0-9_]+:[cd]$/.test(x) && a.indexOf(x) === n; });
         else if (k === "w") st.w = v.split(",").filter(function (x, n, a) { return BY[x] && a.indexOf(x) === n; });
         else if (k === "h" && HANDS[v]) st.h = v;
         else if ((k === "bw" || k === "ba") && BANDS[v]) st[k] = v;
@@ -87,9 +88,13 @@
       return st;
     }
     function build(st) {
-      return KEYS.filter(function (k) { return k === "w" ? st.w && st.w.length : st[k]; }).map(function (k) {
+      var pk = st.p && st.p.length ? "p=" + st.p.join(",") : "";
+      if (st.all) return "all" + (pk ? "&" + pk : "");
+      var out = KEYS.filter(function (k) { return k === "w" ? st.w && st.w.length : st[k]; }).map(function (k) {
         return k + "=" + (k === "w" ? st.w.join(",") : encodeURIComponent(st[k]));
-      }).join("&");
+      });
+      if (pk) out.push(pk);
+      return out.join("&");
     }
     // Which budgets to ask for: only the side (website or AI) the visitor ticked something on
     function sides(st) {
@@ -113,7 +118,7 @@
       var extra = [];
       if (!all) [["xo", "open"], ["xw", "web"], ["xa", "ai"], ["xb", "bespoke"]].forEach(function (p) {
         var text = st[p[0]]; if (!text) return;
-        var m = wantMatch(text, p[1], t), x = { group: p[1], text: text };
+        var m = wantMatch(text, p[1], t), x = { group: p[1], text: text, key: p[0] };
         if (m && have[m.id]) { x.covered = have[m.id] === true ? m.result : have[m.id]; extra.push(x); return; }
         if (m) {
           var g = p[1] === "open" ? m.group : p[1];
@@ -318,8 +323,16 @@
     }
 
     // ---- Plain-text summary for the form
+    // The options picked on the results page, in words: "Coaching: Emails under control"
+    function picksText(st) {
+      return (st.p || []).map(function (x) {
+        var id = x.split(":")[0], how = x.split(":")[1] === "c" ? COACH : DFY;
+        var name = BY[id] ? BY[id].result : id.indexOf("x_") === 0 && st[id.slice(2)] ? "“" + st[id.slice(2)] + "”" : null;
+        return name ? how + ": " + name : null;
+      }).filter(Boolean);
+    }
     function summary(st) {
-      if (st.all) return "";
+      if (st.all) { var pa = picksText(st); return pa.length ? "What I picked:\n" + pa.map(function (x) { return "- " + x; }).join("\n") : ""; }
       var L = [];
       if (st.t || st.d) L.push("Business: " + (st.d ? st.d + (st.t && st.t !== "other" ? " (" + lc(TYPES[st.t].label) + ")" : "") : TYPES[st.t].label) + (st.s ? ", " + lc(T.bands[st.s][0]) : ""));
       if (st.w && st.w.length) { L.push("What I want:"); st.w.forEach(function (id) { L.push("- " + BY[id].text); }); }
@@ -327,16 +340,17 @@
       if (st.h) L.push("How hands-on: " + HANDS[st.h]);
       if (st.bw) L.push("Budget for the website: " + (st.bw === "dk" ? "budget unknown" : BANDS[st.bw].label));
       if (st.ba) L.push("Budget for AI: " + (st.ba === "dk" ? "budget unknown" : BANDS[st.ba].label));
+      var pk = picksText(st); if (pk.length) { L.push("What I picked:"); pk.forEach(function (x) { L.push("- " + x); }); }
       return L.join("\n");
     }
 
     return { P: P, O: O, W: W, BY: BY, TYPES: TYPES, BANDS: BANDS, WANTS: WANTS, GROUP_ORDER: GROUP_ORDER, HANDS: HANDS, COACH: COACH, DFY: DFY,
-      money: money, factor: factor, up: up, visible: visible, groupLabel: groupLabel, parse: parse, build: build, match: match, sides: sides, plan: plan, summary: summary };
+      money: money, picksText: picksText, factor: factor, up: up, visible: visible, groupLabel: groupLabel, parse: parse, build: build, match: match, sides: sides, plan: plan, summary: summary };
   }
 
   // ------------------------------------------------------------------ HTML for the results rows (browser and Node)
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function rowsHtml(C, pl, st) {
+  function rowsHtml(C, pl, st, picks) {
     var out = "", t = pl.all ? "all" : st.t;
     C.GROUP_ORDER.forEach(function (g) {
       var rs = pl.rows.filter(function (r) { return r.want.group === g; });
@@ -352,7 +366,8 @@
         out += '<li class="opt" id="w-' + w.id + '" data-side="' + r.side + '"><h3>' + who + esc(w.own ? "“" + w.result + "”" : w.result) + "</h3>";
         if (w.own) out += '<p class="opt-note">Priced as ' + esc(likeLabel(C.BY[w.like])) + ", the closest of my fixed prices. I’ll confirm it when we speak.</p>";
         else if (r.note) out += '<p class="opt-note">' + esc(r.note) + "</p>";
-        out += '<div class="opt-cols">' + colHtml(C.COACH, "coach", r.coach, r.hi === "coach") + colHtml(C.DFY, "dfy", r.dfy, r.hi === "dfy") + "</div>";
+        out += '<div class="opt-cols">' + colHtml(C.COACH, "coach", r.coach, r.hi === "coach", picks, w.id, "c", w.own ? "“" + w.result + "”" : w.result) +
+          colHtml(C.DFY, "dfy", r.dfy, r.hi === "dfy", picks, w.id, "d", w.own ? "“" + w.result + "”" : w.result) + "</div>";
         if (r.further) out += '<p class="opt-further"><b>Take it further.</b> ' + esc(r.further) + "</p>";
         out += "</li>";
       });
@@ -360,7 +375,8 @@
         var c = x.covered ? { head: "Included", detail: "Covered by " + (x.covered.charAt(0) === "“" ? x.covered : "“" + x.covered + "”") + " above." } :
           { head: "Let’s talk", detail: "Not one of my fixed prices. I’ll come back to you with one, or we can talk it through on a free 20-minute call." };
         out += '<li class="opt"><h3><span class="opt-for">In your own words</span>“' + esc(x.text) + "”</h3>" +
-          '<div class="opt-cols">' + colHtml(C.COACH, "coach", c, false) + colHtml(C.DFY, "dfy", c, false) + "</div></li>";
+          '<div class="opt-cols">' + colHtml(C.COACH, "coach", c, false, x.covered ? null : picks, "x_" + x.key, "c", "“" + x.text + "”") +
+          colHtml(C.DFY, "dfy", c, false, x.covered ? null : picks, "x_" + x.key, "d", "“" + x.text + "”") + "</div></li>";
       });
       out += "</ol></div>";
     });
@@ -371,12 +387,15 @@
       seo: "an SEO set-up", gbp_seo: "a Google Business Profile and SEO set-up", feed: "your listings on your own website" }[m.dfy] ||
       "one AI job, like “" + m.result.charAt(0).toLowerCase() + m.result.slice(1) + "”";
   }
-  function colHtml(label, cls, c, hi) {
-    return '<div class="opt-col ' + cls + (hi ? " hi" : "") + '">' +
+  function colHtml(label, cls, c, hi, picks, id, how, name) {
+    var on = picks && picks.indexOf(id + ":" + how) > -1;
+    return '<div class="opt-col ' + cls + (hi ? " hi" : "") + (on ? " picked" : "") + '">' +
       (hi ? '<span class="opt-tag">Suits you<span class="opt-tag-x">, from your answers</span></span>' : "") +
       '<p class="opt-lbl">' + esc(label) + "</p>" +
       '<p class="opt-head">' + esc(c.head) + "</p>" +
       (c.detail ? '<p class="opt-detail">' + esc(c.detail) + (c.vat ? ' <span class="vat">No VAT added.</span>' : "") + "</p>" : "") +
+      (picks ? '<button type="button" class="opt-pick" data-pick="' + id + ":" + how + '" aria-pressed="' + on + '" aria-label="' + esc((on ? "Chosen: " : "Choose ") + label.toLowerCase() + " for " + name) + '">' +
+        (on ? '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Chosen' : "Choose this") + "</button>" : "") +
       "</div>";
   }
 
@@ -567,7 +586,7 @@
   // ---- /your-options/: the results
   function results(C, box) {
     var st = C.parse(location.hash);
-    if (!st.w.length && !st.xo && !st.xw && !st.xa && !st.xb) st = { all: true, w: [] };
+    if (!st.w.length && !st.xo && !st.xw && !st.xa && !st.xb) st = { all: true, w: [], p: st.p };
     var live = document.getElementById("opt-live");
     function render() {
       var pl = C.plan(st), $ = function (id) { return document.getElementById(id); };
@@ -596,7 +615,14 @@
       $("opt-later").hidden = !later.length; $("opt-later").textContent = later.join(" ");
       // Both columns, one row per want
       var both = !pl.all && st.h === "both" ? '<p class="opt-credit">You said a bit of both, so coaching is highlighted. If you’d like me to do any of it for you later, what you’ve paid for coaching comes off any done-for-you work over ' + C.money(C.P.coach_credit_over) + ", up to " + C.money(C.P.coach_credit) + ".</p>" : "";
-      $("opt-rows").innerHTML = both + rowsHtml(C, pl, st);
+      st.p = st.p || [];
+      $("opt-rows").innerHTML = both + rowsHtml(C, pl, st, st.p);
+      // What they picked, and the way to send it
+      var pk = C.picksText(st), pb = $("opt-picks");
+      if (pb) { pb.hidden = !pk.length; pb.innerHTML = pk.length ? "<h2>What you picked</h2><ul>" + pk.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
+      var bar = $("opt-bar");
+      if (bar) bar.innerHTML = '<p>' + (pk.length ? "<b>" + pk.length + " picked.</b> Change them any time." : "Choose the options you want, then send them to me.") + '</p><a class="btn" href="' +
+        (box.getAttribute("data-send") || "../contact.html") + (pl.all && !pk.length ? "" : "#" + C.build(st)) + '">Send me this</a>';
       // Adding it up
       var sumBox = $("opt-sum"), sh = "";
       [["web", "Your website"], ["ai", "AI"]].forEach(function (p) {
@@ -620,9 +646,20 @@
       cross.innerHTML = pl.cross ? "<p>" + esc(pl.cross.text) + ' <button type="button" class="textbtn opt-add" data-add="' + pl.cross.id + '">Add this to my options</button></p>' : "";
       // Send me this
       var send = $("opt-send");
-      send.href = (box.getAttribute("data-send") || "../contact.html") + (pl.all ? "" : "#" + C.build(st));
+      send.href = (box.getAttribute("data-send") || "../contact.html") + (pl.all && !pk.length ? "" : "#" + C.build(st));
     }
     box.addEventListener("click", function (e) {
+      var pb = e.target.closest("[data-pick]");
+      if (pb) {
+        var v = pb.getAttribute("data-pick"), id = v.split(":")[0], was = st.p.indexOf(v) > -1;
+        st.p = st.p.filter(function (x) { return x.split(":")[0] !== id; });
+        if (!was) st.p.push(v);
+        try { history.replaceState(null, "", "#" + C.build(st)); } catch (e3) {}
+        render();
+        var again = box.querySelector('[data-pick="' + v + '"]'); if (again) again.focus();
+        if (live) live.textContent = (was ? "Removed. " : "Chosen. ") + C.picksText(st).length + " picked.";
+        return;
+      }
       var b = e.target.closest("[data-add]"); if (!b) return;
       var id = b.getAttribute("data-add");
       if (st.w.indexOf(id) < 0) st.w.push(id);
@@ -636,7 +673,7 @@
       if (row) { row.setAttribute("tabindex", "-1"); row.focus(); }
     });
     render();
-    window.addEventListener("hashchange", function () { st = C.parse(location.hash); if (!st.w.length) st = { all: true, w: [] }; render(); });
+    window.addEventListener("hashchange", function () { st = C.parse(location.hash); if (!st.w.length && !st.xo && !st.xw && !st.xa && !st.xb && !st.all) st = { all: true, w: [] }; render(); });
   }
 
   // ---- contact.html: "Send me this", filled in from the answers
