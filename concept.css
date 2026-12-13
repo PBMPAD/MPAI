@@ -384,7 +384,7 @@ details.faq .a p:last-child{margin-bottom:0}
 
 /* Contact form: "Send me this" */
 .send{background:var(--navy);color:var(--on-navy);padding:84px 0}
-.send h2{color:var(--white)}
+.send h1,.send h2{color:var(--white)}
 .send .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .send p{color:var(--on-navy-soft)}
 .send a:not(.btn){color:var(--mint)}
