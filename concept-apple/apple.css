@@ -343,3 +343,5 @@ html:not(.anim) .ba .divider { display: none; }
   .brief-row b { font-size: 13px; }
   .brief-row span { font-size: 15px; line-height: 1.35; }
 }
+.brief-note { margin: 12px 0 4px; font-size: 13px; color: rgba(245,245,247,.62); }
+@media (max-width: 899px) { .anim .brief-pin .display { font-size: clamp(28px, 7.6vw, 38px); } }
