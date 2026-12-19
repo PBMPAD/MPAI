@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Millbrook Bakery: fresh bread every morning</title>
+<!-- Example project (concept rebuild). Millbrook Bakery is a made-up business drawn by MPAI.
+     Layout follows the Oura DESIGN.md (awesome-design-md, MIT): warm paper background, a light serif for headlines
+     and a plain sans for facts, one action colour for the main button only, a large rounded photo, quiet uppercase
+     labels and a dark band at the foot. Colours, logo and type are the bakery's own (crust brown, sage, system fonts).
+     The photo was generated with a free open model (Z-Image Turbo, Apache 2.0); it shows no real bakery.
+     The phone number is an Ofcom drama number and the email uses the reserved .example domain.
+     Kept simple on purpose: at hero-photo size only the headline, the button and the photo need to read. -->
+<style>
+:root{--action:#3F6B4F;--crust:#7A4A24;--espresso:#39221E;--ink:#1C1B1A;--stone:#4A4741;--ash:#7A7874;--paper:#F7F1E8;--line:#E1DCD3;--white:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:32px;padding:22px 48px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:400 1.55rem/1 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:var(--espresso);letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:28px;font-size:15px;color:var(--stone)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--action);color:var(--white);font-weight:500;font-size:16px}
+.btn.quiet{background:transparent;color:var(--stone);border:1px solid var(--stone)}
+.btn.sm{min-height:42px;padding:0 20px;font-size:15px}
+main{flex:1;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:56px;padding:24px 48px 40px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);margin:0 0 18px}
+h1{font:300 5rem/1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 22px;color:var(--ink);letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--crust)}
+.lead{margin:0 0 30px;font-size:19px;color:var(--stone);max-width:25em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:5/4;background:#E8DCC8}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .chip{position:absolute;left:18px;bottom:18px;background:rgba(247,241,232,.92);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--stone)}
+.foot{background:#19191C;color:#CFCAC2;display:flex;gap:40px;padding:18px 48px;font-size:14px}
+.foot b{color:#fff;font-weight:500}
+@media (max-width:600px){
+  header{padding:14px 20px;gap:12px}
+  nav,.lg,.quiet{display:none}
+  .logo{font-size:1.3rem;white-space:nowrap}.logo svg{width:30px;height:30px}
+  main{grid-template-columns:1fr;padding:6px 20px 24px;gap:22px}
+  .photo{order:-1;aspect-ratio:4/3;border-radius:22px}
+  .eyebrow{margin-bottom:10px}
+  h1{font-size:3rem;margin-bottom:14px}
+  .lead{font-size:17px;margin-bottom:20px}
+  .btn{width:100%}
+  .foot{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#7A4A24"/><path d="M10 24c0-6 4.5-10 10-10s10 4 10 10z" fill="#E9C98F"/><path d="M15 17l2 5M20 15v6M25 17l-2 5" stroke="#7A4A24" stroke-width="2" stroke-linecap="round"/></svg>Millbrook Bakery</div>
+  <nav><a href="#">Bread</a><a href="#">Cakes</a><a href="#">Coffee</a><a href="#">Find us</a></nav>
+  <a class="btn sm" href="#">Order<span class="lg">&nbsp;for collection</span></a>
+</header>
+<main>
+  <div>
+    <p class="eyebrow">Baked on the high street since 5am</p>
+    <h1>Fresh bread, <em>every</em> morning</h1>
+    <p class="lead">Sourdough, cakes and coffee, baked here before the doors open. Order by 4pm and collect tomorrow.</p>
+    <div class="acts"><a class="btn" href="#">Order for collection</a><a class="btn quiet" href="#">See today’s bread</a></div>
+  </div>
+  <div class="photo"><img src="../../assets/photos/millbrook-loaves.webp" width="1024" height="768" alt="Sourdough loaves cooling on a wooden board"><span class="chip">Today: white sourdough, seeded rye, cinnamon buns</span></div>
+</main>
+<div class="foot"><span><b>Open every day</b> from 7am</span><span>01632 960002</span><span>hello@millbrookbakery.example</span></div>
+</body>
+</html>
