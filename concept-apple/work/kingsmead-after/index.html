@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kingsmead Colts YFC: football for girls and boys, Under 7s to Under 16s</title>
+<!-- Example project (concept rebuild). Kingsmead Colts YFC is a made-up club, drawn by MPAI to show a website rebuild.
+     Layout follows the Wise DESIGN.md (awesome-design-md, MIT): heavy black headlines on a pale sage page,
+     white cards with 24px corners, one bright action colour, and a "converter" card in the hero
+     (here: pick an age group, see the training time). Colours, badge and type are the club's own
+     (green and gold, system fonts), not Wise's. Names, places and fixtures are invented. The phone number
+     is an Ofcom drama number and the email uses the reserved .example domain. -->
+<style>
+:root{
+  --gold:#F3C13A;          /* the one action colour, ink text 11:1 */
+  --gold-hover:#F7D46E;
+  --green:#1E5E3B;--green-deep:#123D26;
+  --ink:#0E120F;--body:#454A46;--mute:#6E746F;
+  --sage:#E6ECE5;--sage-2:#D5DFD4;--white:#fff;--line:#D8DED7;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sage);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
+.club{display:flex;align-items:center;gap:10px;margin-right:auto}
+.club svg{width:44px;height:44px}
+.club b{font-weight:800;font-size:18px;letter-spacing:-.01em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 14px;border-radius:24px;font-weight:600;color:var(--body)}
+nav a:hover{background:var(--sage-2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:24px;font-weight:600;font-size:16px;white-space:nowrap;border:0;cursor:pointer}
+.btn-main{background:var(--gold);color:var(--ink)}
+.btn-main:hover{background:var(--gold-hover)}
+.btn-alt{background:var(--sage-2);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* Hero: monumental headline, then the training-time finder card */
+.hero{padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+h1{font-weight:900;font-size:clamp(46px,6.4vw,92px);line-height:.92;letter-spacing:-.035em;margin:0 0 22px}
+h1 span{color:var(--green)}
+.lead{font-size:20px;line-height:1.45;color:var(--body);margin:0 0 26px;max-width:30em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+
+.finder{background:var(--white);border-radius:24px;padding:28px}
+.finder h2{font-size:20px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em}
+.field{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.field select{width:100%;border:0;background:transparent;font-family:inherit;font-size:22px;font-weight:700;line-height:1.2;color:var(--ink);appearance:none;padding:2px 0;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%230E120F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:22px}
+.result{background:var(--sage);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.result small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.result b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.result span{font-size:14px;color:var(--body)}
+.finder .btn{width:100%}
+.free{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--green);font-weight:600;margin-top:12px;justify-content:center}
+.free svg{width:16px;height:16px}
+
+/* Feature cards */
+.band{padding:24px 0 56px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:24px;padding:28px;background:var(--white)}
+.card.green{background:var(--green);color:#fff}
+.card.green p,.card.green li span{color:#CFE3D5}
+.card h3{font-size:28px;font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:0 0 14px}
+.card p{color:var(--body);margin:0}
+.when{display:inline-block;background:var(--sage);border-radius:24px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.fx{list-style:none;margin:0;padding:0}
+.fx li{padding:12px 0;border-top:1px solid var(--line)}
+.fx b{display:block;font-weight:700}
+.fx span{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:24px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.tag.home{background:#DDF0E2;color:#14532D}.tag.away{background:#FFF1C9;color:#5C4505}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+.kit{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);font-size:14px}
+.kit svg{width:40px;height:40px;flex:none}
+
+footer{padding:28px 0 36px;font-size:14px;color:var(--mute)}
+footer a{color:var(--ink);text-decoration:underline}
+
+.dock{display:none}
+
+@media (max-width:900px){
+  nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  header .wrap{min-height:64px}
+  .h-join{display:none}
+  .hero{padding:12px 0 28px}
+  h1{font-size:46px;margin-bottom:14px}
+  .lead{font-size:17px;margin-bottom:0}
+  .acts{display:none}
+  .finder{padding:20px}
+  .result b{font-size:22px}
+  .card{padding:22px}
+  .card h3{font-size:24px}
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(230,236,229,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:5}
+  .dock .btn{flex:1}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="badge" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#F3C13A"/><circle cx="30" cy="30" r="23" fill="#1E5E3B"/><path d="M16 26 30 36l14-10" fill="none" stroke="#F3C13A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 36 30 46l14-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m30 11 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="club" href="#"><svg aria-hidden="true"><use href="#badge"/></svg><b>Kingsmead Colts</b></a>
+  <nav aria-label="Main"><ul><li><a href="#training">Training</a></li><li><a href="#fixtures">Fixtures</a></li><li><a href="#join">Join</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <a class="btn btn-main h-join" href="#join">Book a free taster</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Football for every kid in <span>Kingsmead.</span></h1>
+    <p class="lead">Girls and boys, Under 7s to Under 16s. We train every week at Fernbrook Playing Fields, and the first session is free.</p>
+    <div class="acts"><a class="btn btn-main" href="#join">Book a free taster</a><a class="btn btn-alt" href="#fixtures">This weekend’s games</a></div>
+  </div>
+  <form class="finder" id="training" aria-labelledby="f-title" onsubmit="return false">
+    <h2 id="f-title">When does my child train?</h2>
+    <div class="field"><label for="age">Age group</label>
+      <select id="age">
+        <option value="Saturday|9:00 to 10:00am">Under 7s and 8s</option>
+        <option value="Tuesday|6:00 to 7:00pm" selected>Under 9s and 10s</option>
+        <option value="Wednesday|6:00 to 7:15pm">Under 11s and 12s</option>
+        <option value="Thursday|6:30 to 8:00pm">Under 13s to 16s</option>
+        <option value="Monday|5:30 to 6:30pm">Girls, Under 9s to 13s</option>
+      </select>
+    </div>
+    <div class="result" aria-live="polite"><small>Every week, at Fernbrook Playing Fields</small><b id="day">Tuesday</b><span id="time">6:00 to 7:00pm</span></div>
+    <a class="btn btn-main" href="#join">Book a free taster session</a>
+    <p class="free"><svg><use href="#i-tick"/></svg>No kit needed for the first session</p>
+  </form>
+</div></section>
+
+<section class="band"><div class="wrap cards">
+  <div class="card" id="fixtures">
+    <span class="when">Saturday 5 December</span>
+    <h3>This weekend</h3>
+    <ul class="fx">
+      <li><b>Under 9s v Brookfield Juniors <i class="tag home">Home</i></b><span>10:00am kick-off</span></li>
+      <li><b>Under 11s v Hollins Wood <i class="tag away">Away</i></b><span>10:30am kick-off</span></li>
+      <li><b>Under 13s v Larch Lane Youth <i class="tag home">Home</i></b><span>11:00am kick-off</span></li>
+    </ul>
+  </div>
+  <div class="card green" id="join">
+    <h3>Joining is three steps.</h3>
+    <ol class="steps">
+      <li><span>Come to a free taster at your child’s training time.</span></li>
+      <li><span>Fill in the short joining form online.</span></li>
+      <li><span>We order kit and add you to the team group.</span></li>
+    </ol>
+    <div class="kit"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 8 8 15l5 12 5-2v27h24V25l5 2 5-12-12-7a10 10 0 0 1-20 0z" fill="#F3C13A"/><path d="M20 8a10 10 0 0 0 20 0" fill="none" stroke="#fff" stroke-width="3"/></svg><span>Kit: green shirt, gold shorts, green socks, ordered through the club.</span></div>
+  </div>
+  <div class="card" id="contact">
+    <h3>Questions? Just ask.</h3>
+    <p>Our volunteers answer every message, usually the same day.</p>
+    <p style="margin-top:18px"><a class="btn btn-alt" href="tel:01632960001"><svg><use href="#i-phone"/></svg>01632 960001</a></p>
+    <p style="margin-top:12px;font-size:14px"><a href="mailto:info@kingsmeadcolts.example" style="text-decoration:underline">info@kingsmeadcolts.example</a></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Kingsmead Colts YFC, Fernbrook Playing Fields.<br>Example site made by MPAI. Kingsmead Colts YFC is not a real club.</div></footer>
+
+<div class="dock"><a class="btn btn-alt" href="#fixtures">Fixtures</a><a class="btn btn-main" href="#join">Free taster</a></div>
+
+<script>
+// Show the training day and time for the chosen age group.
+document.getElementById('age').addEventListener('change', function () {
+  var v = this.value.split('|');
+  document.getElementById('day').textContent = v[0];
+  document.getElementById('time').textContent = v[1];
+});
+</script>
+</body>
+</html>
