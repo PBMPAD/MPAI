@@ -157,7 +157,7 @@ a:hover { text-decoration: underline; }
 .hero-media { margin: 56px auto 0; max-width: 1440px; padding: 0 22px; }
 .hero-media img { width: 100%; border-radius: 28px; }
 
-.anim .hero-pin { height: 190vh; }
+.anim .hero-pin { height: 260vh; }
 .anim .hero-pin .stage { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; }
 .anim .hero-copy { transform: translateY(calc(var(--p, 0) * -60px)); opacity: calc(1 - var(--p, 0) * 2.2); }
 .anim .hero-media { margin-top: 40px; padding: 0; flex: 1; display: flex; align-items: flex-start; justify-content: center; }
@@ -170,7 +170,7 @@ a:hover { text-decoration: underline; }
 }
 
 @media (max-width: 700px) {
-  .anim .hero-pin { height: 170vh; }
+  .anim .hero-pin { height: 240vh; }
   .anim .hero-media img {
     width: 100vw; height: 58vh; object-fit: cover; object-position: 60% 50%;
     transform: translateY(calc(var(--p, 0) * -34vh)) scale(calc(.84 + var(--p, 0) * .16));
@@ -184,7 +184,7 @@ a:hover { text-decoration: underline; }
 .anim .scrub .w.on { color: #f5f5f7; }
 .anim .white .scrub .w, .anim .parch .scrub .w { color: #c7c7cc; }
 .anim .white .scrub .w.on, .anim .parch .scrub .w.on { color: var(--ink); }
-.anim .scrub-pin { height: 220vh; }
+.anim .scrub-pin { height: 330vh; }
 .anim .scrub-pin .stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
 
 /* ---------- Reveal on entering the screen ---------- */
@@ -199,7 +199,7 @@ a:hover { text-decoration: underline; }
 /* ---------- Morning brief, rows arrive as you scroll ---------- */
 .brief-wrap { display: grid; gap: 48px; align-items: center; grid-template-columns: 1fr; padding-top: var(--section); padding-bottom: var(--section); }
 @media (min-width: 900px) { .brief-wrap { grid-template-columns: 1fr 1.05fr; } }
-.anim .brief-pin { height: 260vh; }
+.anim .brief-pin { height: 380vh; }
 .anim .brief-pin .stage { position: sticky; top: 52px; min-height: calc(100vh - 52px); display: flex; align-items: center; }
 .anim .brief-pin .brief-wrap { padding-top: 0; padding-bottom: 0; width: 100%; }
 .brief-card {
@@ -220,7 +220,7 @@ a:hover { text-decoration: underline; }
 /* ---------- Jobs, sliding sideways as you scroll down ---------- */
 .jobs-head { padding-top: var(--section); }
 .track { display: flex; gap: 20px; padding: 40px 22px var(--section); overflow-x: auto; scroll-snap-type: x mandatory; }
-.anim .jobs-pin { height: 340vh; }
+.anim .jobs-pin { height: 500vh; }
 .anim .jobs-pin .track { overflow: visible; scroll-snap-type: none; padding-bottom: 0; will-change: transform; }
 .anim .jobs-pin .stage { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
 .anim .jobs-pin .jobs-head { padding-top: 0; }
@@ -282,7 +282,7 @@ html:not(.anim) .ba-label { left: 16px; }
 html:not(.anim) .ba .divider { display: none; }
 .ba figure { position: relative; }
 
-.anim .ba-pin { height: 260vh; }
+.anim .ba-pin { height: 380vh; }
 .anim .ba-pin .stage { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column; justify-content: safe center; overflow: hidden; }
 .anim .ba { width: min(90vw, calc((100vh - 400px) * 1.6)); margin-top: 28px; }
 .anim .ba-pin .ba-note { margin-top: 16px; font-size: 15px; }
@@ -298,7 +298,7 @@ html:not(.anim) .ba .divider { display: none; }
 .phone { width: min(42vw, 300px); border-radius: 44px; padding: 10px; background: #2a2a2c; box-shadow: 0 30px 80px rgba(0,0,0,.5); position: relative; }
 .phone img { border-radius: 34px; }
 .phone .ba-label { left: 50%; transform: translateX(-50%); top: 22px; }
-.anim .phone-pin { height: 220vh; }
+.anim .phone-pin { height: 320vh; }
 .anim .phone-pin .stage { position: sticky; top: 52px; height: calc(100vh - 52px); display: flex; flex-direction: column; justify-content: center; }
 .anim .phones { position: relative; height: min(62vh, 600px); margin-top: 32px; }
 .anim .phone { position: absolute; width: auto; height: 100%; left: 50%; }
