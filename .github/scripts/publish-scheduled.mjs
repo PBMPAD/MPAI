@@ -4,8 +4,9 @@
 //
 // For each post in _scheduled/schedule.json whose date is today or earlier (UK time):
 //   - if it has "requires", hold it until that page answers 200 on https://mpai.site
-//   - fill in the publish date, move it to websites-blog/<slug>/, add its card to the top of
-//     websites-blog/index.html, add it to sitemap.xml, and take it off the schedule.
+//   - fill in the publish date, move it to websites-blog/<slug>/, add its card to the top of the
+//     list on blog/index.html (one Blog for both sides since 12/12/26), add it to sitemap.xml,
+//     and take it off the schedule.
 //
 // Never publishes outside MPAI hours: Monday to Friday, 08:30 to 17:30 UK time.
 //
@@ -61,7 +62,8 @@ async function isLive(p) {
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const write = (f, s) => { if (!dryRun) fs.writeFileSync(path.join(root, f), s); };
 
-let indexHtml = read('websites-blog/index.html');
+const BLOG_INDEX = 'blog/index.html';
+let indexHtml = read(BLOG_INDEX);
 let sitemap = read('sitemap.xml');
 const eol = indexHtml.includes('\r\n') ? '\r\n' : '\n';
 const remaining = [];
@@ -81,27 +83,29 @@ for (const post of schedule) {
   const card = fill(fs.readFileSync(path.join(root, '_scheduled', slug, 'card.html'), 'utf8')).replace(/\r?\n/g, eol);
 
   // Newest first: the card goes straight after the opening of the posts list.
-  const marker = `<div class="posts">${eol}`;
-  if (!indexHtml.includes(marker)) throw new Error('websites-blog/index.html: <div class="posts"> not found');
+  const marker = `<ul class="posts">${eol}`;
+  if (!indexHtml.includes(marker)) throw new Error(`${BLOG_INDEX}: <ul class="posts"> not found`);
   indexHtml = indexHtml.replace(marker, marker + card);
 
-  // Sitemap: posts sit under the blog index in A-Z order; the blog index is marked as changed today.
+  // Sitemap: Websites posts sit together in A-Z order, after the last one already listed;
+  // the Blog page is marked as changed today.
   const loc = `https://mpai.site/websites-blog/${slug}/`;
   if (!sitemap.includes(`<loc>${loc}</loc>`)) {
     const lines = sitemap.split(/\r?\n/);
     const entry = `  <url><loc>${loc}</loc><lastmod>${uk.iso}</lastmod></url>`;
-    const idx = lines.findIndex(l => l.includes('<loc>https://mpai.site/websites-blog/</loc>'));
-    if (idx === -1) {
+    const isPost = l => /<loc>https:\/\/mpai\.site\/websites-blog\/[^<]+\/<\/loc>/.test(l);
+    const start = lines.findIndex(isPost);
+    if (start === -1) {
       lines.splice(lines.findIndex(l => l.includes('</urlset>')), 0, entry);
     } else {
-      let end = idx + 1;
-      while (end < lines.length && /<loc>https:\/\/mpai\.site\/websites-blog\/[^<]+\/<\/loc>/.test(lines[end])) end++;
-      const block = [...lines.slice(idx + 1, end), entry].sort();
-      lines.splice(idx + 1, end - idx - 1, ...block);
+      let end = start;
+      while (end < lines.length && isPost(lines[end])) end++;
+      const block = [...lines.slice(start, end), entry].sort();
+      lines.splice(start, end - start, ...block);
     }
     sitemap = lines.join(sitemap.includes('\r\n') ? '\r\n' : '\n');
   }
-  sitemap = sitemap.replace(/(<loc>https:\/\/mpai\.site\/websites-blog\/<\/loc><lastmod>)[^<]*/, `$1${uk.iso}`);
+  sitemap = sitemap.replace(/(<loc>https:\/\/mpai\.site\/blog\/<\/loc><lastmod>)[^<]*/, `$1${uk.iso}`);
 
   if (!dryRun) {
     fs.mkdirSync(path.join(root, 'websites-blog', slug), { recursive: true });
@@ -113,7 +117,7 @@ for (const post of schedule) {
 }
 
 if (out.length) {
-  write('websites-blog/index.html', indexHtml);
+  write(BLOG_INDEX, indexHtml);
   write('sitemap.xml', sitemap);
 }
 if (remaining.length !== schedule.length) write('_scheduled/schedule.json', JSON.stringify(remaining, null, 2) + '\n');

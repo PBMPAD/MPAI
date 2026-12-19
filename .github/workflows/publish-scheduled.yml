@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A websites-blog _scheduled sitemap.xml
+          git add -A websites-blog blog/index.html _scheduled sitemap.xml
           git commit -m "Website blog: publish ${{ steps.pub.outputs.published }}"
           git push origin HEAD:main
 
@@ -78,7 +78,7 @@ jobs:
         if: steps.pub.outputs.published != ''
         run: |
           urls=$(for s in ${{ steps.pub.outputs.published }}; do printf '"https://mpai.site/websites-blog/%s/",' "$s"; done)
-          urls="${urls}\"https://mpai.site/websites-blog/\",\"https://mpai.site/sitemap.xml\""
+          urls="${urls}\"https://mpai.site/blog/\",\"https://mpai.site/sitemap.xml\""
           body="{\"host\":\"mpai.site\",\"key\":\"c7536371326e5f30136da2a620fd1c9f\",\"keyLocation\":\"https://mpai.site/c7536371326e5f30136da2a620fd1c9f.txt\",\"urlList\":[$urls]}"
           code=$(curl -sS -o /tmp/r.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
           echo "IndexNow answered $code"; cat /tmp/r.txt

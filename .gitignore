@@ -1,0 +1,3 @@
+# Kept off GitHub: the private list of words the site must never show, and personal Claude settings.
+.claude/blocked-words.local
+.claude/settings.local.json
