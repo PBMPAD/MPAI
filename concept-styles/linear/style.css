@@ -1,0 +1,84 @@
+/* Concept in the Linear file's manner (awesome-design-md, MIT): near-black canvas with a faint
+   blue tint, a four-step surface ladder, weight-600 display with tight tracking, 8px buttons,
+   one accent only, the product card as the hero. Motion: words come into focus, the card
+   tilts upright as you scroll, its edge glows. MPAI mint replaces Linear's lavender. */
+:root { --bg: #08090a; --s1: #0f1011; --s2: #141516; --s3: #191a1b; --line: #23252a; --line2: #34343a;
+  --ink: #f7f8f8; --ink2: #d0d6e0; --mute: #8a8f98; --main: #7FD8CF; --main-ink: #04201d; }
+.side-web { --main: #F2B66D; --main-ink: #1d1203; }
+body { font: 400 16px/1.6 Inter, system-ui, sans-serif; color: var(--ink2); background: var(--bg); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { color: var(--ink); font-weight: 600; }
+h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -0.045em; }
+h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.035em; }
+h3 { font-size: 19px; letter-spacing: -0.015em; line-height: 1.3; font-weight: 500; }
+.eyebrow, .kicker { font-size: 14px; font-weight: 500; color: var(--main); margin-bottom: 14px; }
+.lead { color: var(--mute); font-size: clamp(17px, 1.5vw, 19px); }
+.fine, .note { font-size: 13px; color: var(--mute); margin-top: 18px; }
+:focus-visible { outline: 2px solid var(--main); outline-offset: 3px; }
+.top { background: rgba(8,9,10,.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.brand { color: var(--ink); } .top nav a, .top .tel { color: var(--mute); } .top nav a:hover { color: var(--ink); }
+.btn { border-radius: 8px; }
+.btn-main { background: var(--main); color: var(--main-ink); }
+.btn-main:hover { filter: brightness(1.08); }
+.btn-alt { background: var(--s3); color: var(--ink); border-color: var(--line2); }
+.tabs { background: var(--s1); border: 1px solid var(--line); border-radius: 10px; }
+.tabs a { border-radius: 7px; color: var(--mute); }
+.tabs a[aria-current] { background: var(--s3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); }
+.stack { text-align: center; }
+.stack .hero-text { display: flex; flex-direction: column; align-items: center; }
+.stack .lead { margin-left: auto; margin-right: auto; }
+.stack .btn-row { justify-content: center; }
+.beam { position: absolute; left: 50%; top: -260px; width: 1100px; height: 700px; transform: translateX(-50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--main) 26%, transparent), transparent); pointer-events: none; }
+.anim .beam { animation: breathe 8s ease-in-out infinite alternate; }
+@keyframes breathe { to { opacity: .55; transform: translateX(-50%) scale(1.08); } }
+.hero-media { margin: 64px auto 0; max-width: 880px; perspective: 1400px; text-align: left; }
+.anim .hero-media > * { transform: rotateX(calc((1 - var(--p, 1)) * 22deg)) scale(calc(.9 + var(--p, 1) * .1)); transform-origin: 50% 0; transition: transform .1s linear; }
+.anim .stack .hero-media .photo { transform: rotateX(calc((1 - var(--p, 1)) * 22deg)); }
+/* Work card as an app window with a travelling edge glow */
+.work, .hero-media .photo { position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; }
+.hero-media .photo { padding: 8px; }
+.hero-media .photo img { border-radius: 8px; }
+.work::before, .hero-media .photo::before { content: ""; position: absolute; inset: -1px; border-radius: 12px; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--main) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.anim .work::before, .anim .hero-media .photo::before { animation: spin 6s linear infinite; }
+@keyframes spin { to { --a: 360deg; } }
+.work strong { color: var(--ink); font-weight: 500; font-size: 17px; }
+.chip { border-radius: 6px; background: var(--s3); color: var(--mute); border: 1px solid var(--line); }
+.chip.after { background: var(--main); color: var(--main-ink); border-color: var(--main); }
+.when { font-size: 13px; color: var(--mute); margin: 4px 0 10px; }
+.work .row { border-top: 1px solid var(--line); font-size: 14px; color: var(--ink2); }
+.work .row b { color: var(--ink); font-weight: 500; font-size: 13px; }
+.work .state { font-size: 12px; color: var(--mute); } .work .state.you { color: var(--main); }
+.work .tick { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line2); transition: all .3s; }
+.work .row.on .tick, html:not(.anim) .work .tick { background: var(--main); box-shadow: 0 0 10px var(--main); }
+.anim .work .row { opacity: .3; transition: opacity .4s; } .anim .work .row.on { opacity: 1; }
+.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--mute); font-size: 15px; }
+.strip { background: var(--bg); }
+.say { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; color: var(--ink); max-width: 1000px; }
+.sub { margin-top: 20px; color: var(--main); }
+.anim .say .w, .anim h1 .w { opacity: 0; filter: blur(10px); transform: translateY(6px); transition: opacity .8s calc(var(--i) * 45ms), filter .8s calc(var(--i) * 45ms), transform .8s calc(var(--i) * 45ms); }
+.anim .in .w, .anim .say.in .w { opacity: 1; filter: none; transform: none; }
+.card { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 28px; transition: border-color .3s, transform .3s, background .3s; }
+.card:hover { border-color: var(--line2); background: var(--s2); transform: translateY(-2px); }
+.card p { color: var(--mute); margin-top: 10px; }
+.card.feat, .card.base { background: linear-gradient(180deg, var(--s3), var(--s1)); border-color: var(--line2); }
+.card.base { padding: 36px; }
+.amt { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+.amt small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--mute); }
+.icon { background: var(--s3); border: 1px solid var(--line); border-radius: 8px; } .icon svg { stroke: var(--main); }
+.price { color: var(--ink); font-weight: 500; }
+.photo img { width: 100%; }
+.legwork .photo { border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: var(--s1); }
+.legwork .photo img { border-radius: 8px; opacity: .9; }
+.anim [data-in] { opacity: 0; transform: translateY(16px); filter: blur(6px); transition: opacity .8s calc(var(--d, 0) * 80ms), transform .8s calc(var(--d, 0) * 80ms), filter .8s calc(var(--d, 0) * 80ms); }
+.anim [data-in].in { opacity: 1; transform: none; filter: none; }
+.ba { border: 1px solid var(--line); border-radius: 12px; }
+.ba .line { background: var(--main); box-shadow: 0 0 12px var(--main); } .ba .knob { background: var(--s3); color: var(--ink); border: 1px solid var(--line2); }
+.ba-note { color: var(--mute); }
+.phones img { border-color: #1f2023; }
+.anim .p-after { transform: translateY(60px); opacity: 0; transition: all 1s .25s cubic-bezier(.2,.7,.2,1); } .anim .in .p-after { transform: none; opacity: 1; }
+.me-img img { border-radius: 12px; border: 1px solid var(--line); filter: grayscale(.2); }
+.links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line2); }
+.close .banner { border: 1px solid var(--line); border-radius: 16px; padding: clamp(36px, 6vw, 72px); background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--main) 16%, transparent), transparent 60%), var(--s1); }
+.close .fine a, .fine a { color: var(--ink); }
+.foot { border-top: 1px solid var(--line); color: var(--mute); } .foot h4 { color: var(--ink); font-weight: 500; } .foot a { color: var(--ink2); }
+.foot .concept { border: 1px solid var(--line); border-radius: 6px; }

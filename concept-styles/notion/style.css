@@ -1,0 +1,101 @@
+/* Concept in the Notion file's manner (awesome-design-md, MIT): white pages, a deep navy hero
+   band with colourful sticky-note dots, rectangular 8px buttons, 12px cards in pastel tints,
+   the product shown as a document. Motion: the dots float, cards pop in, the to-do list
+   ticks itself off. MPAI teal and apricot replace Notion's purple. */
+:root { --ink: #1a1a1a; --char: #37352f; --slate: #5d5b54; --navy: #0F1B2D; --surface: #f6f5f4; --line: #e5e3df;
+  --main: #0E7C74; --main-ink: #fff; --mark: #0B6A63;
+  --peach: #ffe8d4; --rose: #fde0ec; --mint: #d9f3e1; --lavender: #e6e0f5; --sky: #dcecfa; --yellow: #fef7d6; --yellow-bold: #f9e79f; }
+.side-web { --main: #F2B66D; --main-ink: #0F1B2D; --mark: #8F520E; }
+body { font: 400 16px/1.55 Inter, system-ui, sans-serif; color: var(--char); background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { color: var(--ink); font-weight: 700; }
+h1 { font-size: clamp(42px, 5.8vw, 72px); line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.1; letter-spacing: -0.025em; }
+h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.eyebrow, .kicker { font-size: 14px; font-weight: 600; color: var(--mark); margin-bottom: 12px; }
+.lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--slate); }
+.fine, .note { font-size: 14px; color: var(--slate); margin-top: 18px; }
+:focus-visible { outline: 2px solid #0075de; outline-offset: 3px; }
+.top { background: var(--navy); color: #fff; }
+.top nav a, .top .tel { color: #c8cfdc; } .top nav a:hover { color: #fff; }
+.btn { border-radius: 8px; font-weight: 600; }
+.btn-main { background: var(--main); color: var(--main-ink); }
+.btn-main:hover { filter: brightness(1.08); }
+.btn-alt { background: #fff; color: var(--ink); border-color: var(--line); }
+.tabs { background: rgba(255,255,255,.08); border-radius: 10px; }
+.tabs a { border-radius: 7px; color: #c8cfdc; }
+.tabs a[aria-current] { background: #fff; color: var(--ink); }
+/* Navy hero band with sticky-note dots */
+.hero { background: var(--navy); color: #fff; padding-bottom: 120px; }
+.hero h1 { color: #fff; } .hero .lead { color: #c8cfdc; } .hero .fine { color: #9aa6ba; } .hero .eyebrow { color: #7FD8CF; }
+.side-web .hero .eyebrow { color: #F2B66D; }
+.hero .btn-alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.dots i { position: absolute; width: 34px; height: 34px; border-radius: 6px; transform: rotate(var(--r)); opacity: .95; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.dots i:nth-child(1) { background: var(--yellow-bold); left: 4%; top: 14%; --r: -8deg; }
+.dots i:nth-child(2) { background: #ff9ccf; left: 44%; top: 8%; --r: 10deg; width: 22px; height: 22px; }
+.dots i:nth-child(3) { background: #7FD8CF; right: 6%; top: 10%; --r: 6deg; }
+.dots i:nth-child(4) { background: #F2B66D; left: 8%; bottom: 10%; --r: 12deg; width: 26px; height: 26px; }
+.dots i:nth-child(5) { background: #b9a8f0; right: 42%; bottom: 6%; --r: -10deg; }
+.dots i:nth-child(6) { background: #9fd3ff; right: 3%; bottom: 18%; --r: -4deg; width: 20px; height: 20px; }
+.anim .dots i { animation: bob 5s ease-in-out infinite alternate; }
+.anim .dots i:nth-child(2n) { animation-duration: 6.5s; animation-delay: -2s; }
+.anim .dots i:nth-child(3n) { animation-duration: 7.5s; animation-delay: -1s; }
+@keyframes bob { to { transform: translateY(-16px) rotate(calc(var(--r) * -1)); } }
+@media (max-width: 700px) { .dots i:nth-child(n+3) { display: none; } }
+/* Work card as a document page with real checkboxes */
+.work { background: #fff; color: var(--char); border-radius: 12px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.work strong { font-size: 22px; font-weight: 700; color: var(--ink); }
+.chip { border-radius: 4px; background: var(--surface); color: var(--slate); }
+.chip.after { background: var(--yellow-bold); color: var(--ink); }
+.when { font-size: 14px; color: var(--slate); margin: 4px 0 12px; }
+.work .row { font-size: 15px; padding: 8px 0; }
+.work .row b { font-weight: 600; color: var(--ink); font-size: 14px; }
+.work .state { font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--mint); color: #1d6b3a; }
+.work .state.you { background: var(--peach); color: #8a3d00; }
+.work .tick { border: 1.5px solid #b9b6ae; border-radius: 3px; transition: background .2s, border-color .2s; }
+.work .tick::after { content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.work .row.on .tick, html:not(.anim) .work .tick { background: #2383e2; border-color: #2383e2; }
+.work .row.on .tick::after, html:not(.anim) .work .tick::after { transform: rotate(45deg) scale(1); }
+.anim .work .row.on span:nth-child(3) { color: var(--slate); }
+.hero-media .photo img { border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+/* Big statement as a bold yellow card */
+.strip .wrap > * { position: relative; }
+.strip .wrap { background: var(--yellow-bold); border-radius: 16px; padding: clamp(32px, 5vw, 64px); max-width: 1152px; }
+.say { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); max-width: 960px; }
+.sub { margin-top: 18px; color: var(--char); font-weight: 600; }
+.anim .say .w { opacity: .2; transition: opacity .4s calc(var(--i) * 35ms); } .anim .say.in .w { opacity: 1; }
+.anim h1 .w { opacity: 0; transform: translateY(14px) rotate(2deg); transition: all .6s calc(var(--i) * 70ms) cubic-bezier(.3,1.4,.5,1); }
+.anim .in h1 .w { opacity: 1; transform: none; }
+/* Pastel cards */
+.card { background: var(--surface); border-radius: 12px; padding: 28px; }
+.card p { margin-top: 10px; color: var(--char); }
+.t-peach { background: var(--peach); } .t-mint { background: var(--mint); } .t-sky { background: var(--sky); } .t-lavender { background: var(--lavender); } .t-rose { background: var(--rose); } .t-yellow { background: var(--yellow); }
+.card.feat, .card.base { background: var(--navy); color: #fff; } .card.feat h3, .card.base h3 { color: #fff; } .card.feat p, .card.base p { color: #c8cfdc; }
+.card.base { padding: 36px; }
+.prices .card:not(.feat) { background: #fff; border: 1px solid var(--line); }
+.amt { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.feat .amt, .base .amt { color: #fff; }
+.amt small { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--slate); } .feat .amt small, .base .amt small { color: #9aa6ba; }
+.icon { background: rgba(255,255,255,.7); border-radius: 8px; } .icon svg { stroke: var(--ink); }
+.base .icon { background: rgba(255,255,255,.1); } .base .icon svg { stroke: #7FD8CF; }
+.price { font-weight: 700; color: var(--ink); font-size: 18px; }
+.photo img { width: 100%; border-radius: 12px; }
+.legwork .photo img { border: 1px solid var(--line); }
+.anim [data-in] { opacity: 0; transform: translateY(20px) scale(.97); transition: opacity .6s calc(var(--d, 0) * 80ms), transform .6s calc(var(--d, 0) * 80ms) cubic-bezier(.3,1.5,.5,1); }
+.anim [data-in].in { opacity: 1; transform: none; }
+.anim .hero-text[data-in] { transform: none; }
+.ba { border-radius: 12px; border: 1px solid var(--line); }
+.ba .line { background: #fff; } .ba .knob { background: var(--yellow-bold); color: var(--ink); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.ba-note { color: var(--slate); }
+.phone-sec { background: var(--surface); }
+.anim .p-after { transform: translateY(50px) rotate(4deg); opacity: 0; transition: all .8s .3s cubic-bezier(.3,1.4,.5,1); } .anim .in .p-after { transform: rotate(0); opacity: 1; }
+.me-img img { border-radius: 12px; }
+.links a { color: #0075de; text-decoration: none; }
+.close .banner { background: var(--navy); color: #fff; border-radius: 16px; padding: clamp(36px, 6vw, 72px); }
+.close h2 { color: #fff; } .close .lead { color: #c8cfdc; } .close .fine { color: #9aa6ba; } .close .fine a { color: #fff; }
+.close .btn-alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.foot { background: var(--surface); color: var(--slate); } .foot h4 { color: var(--ink); } .foot a { color: var(--char); }
+.foot .concept { border: 1px solid var(--line); border-radius: 4px; }
+@media (max-width: 700px) {
+  .dots i:nth-child(1) { left: auto; right: 6%; top: 3%; }
+  .dots i:nth-child(2) { left: auto; right: 18%; top: 2%; }
+}
