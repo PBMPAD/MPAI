@@ -1,7 +1,15 @@
-# Internal notes and tools stay in the repository but are not published on mpai.site
+# Internal notes and tools stay in the repository but are not published on mpai.site.
+# Any new notes file (.md) at the top of the folder should be added here too.
 exclude:
   - BRIEF.md
   - CONCEPT-3-PLAN.md
+  - CRM.md
+  - SOLUTIONS.md
+  - ART-PROMPTS.md
+  - CLAUDE.md
+  - DESIGN.md
+  - PRODUCT.md
+  - design-refs/
   - skills-lock.json
   - tools/
   - data/
