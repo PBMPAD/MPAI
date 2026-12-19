@@ -1,0 +1,112 @@
+/* Concept: MPAI in a calm, editorial style. Not live.
+   Loaded after concept-apple/apple.css, which keeps the layout and scroll motion.
+   Look follows the "editorial customer-service" notes in the public awesome-design-md
+   collection (MIT): warm cream ground, white cards lifted off it with hairlines,
+   charcoal square-cornered buttons, weight-500 headlines, sentence-case eyebrows,
+   no drop shadows, one black strip per page. Colours, logo and words are MPAI's own. */
+
+:root {
+  --ink: #111111;
+  --ink-80: #3a3a38;
+  --muted: #626260;
+  --muted-dark: #9c9fa5;
+  --canvas: #f5f1ec;
+  --parchment: #f5f1ec;
+  --surface: #ffffff;
+  --surface-2: #ebe7e1;
+  --hairline: #d3cec6;
+  --tile-2: #313130;
+
+  /* AI side: MPAI teal is the one accent, used on the main button */
+  --pill: #0E7C74;
+  --pill-ink: #ffffff;
+  --link: #0B6A63;
+  --link-dark: #7FD8CF;
+  --glow: #0B6A63;
+  --section: 96px;
+}
+/* Websites side: charcoal buttons, apricot only as a marker */
+.side-web {
+  --pill: #111111;
+  --pill-ink: #ffffff;
+  --link: #8F520E;
+  --link-dark: #F2B66D;
+  --glow: #8F520E;
+}
+
+body { background: var(--canvas); letter-spacing: -0.006em; }
+:focus-visible { outline-color: var(--ink); }
+.dark-tile :focus-visible { outline-color: #fff; }
+
+/* Type: one family, weight 500, tracking tightens with size */
+.hero-title, .display, .display-sm { font-weight: 500; }
+.hero-title { font-size: clamp(40px, 6.2vw, 72px); letter-spacing: -0.028em; line-height: 1.05; }
+.display { font-size: clamp(34px, 4.4vw, 56px); letter-spacing: -0.025em; line-height: 1.1; }
+.display-sm { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.02em; }
+.eyebrow { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--glow); margin-bottom: 14px; }
+.lead { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.45; color: var(--ink-80); }
+.lead-airy { font-weight: 400; }
+.dark-tile .lead { color: #d6d6d3; }
+.headline-grad { background: none; color: inherit; -webkit-background-clip: border-box; background-clip: border-box; }
+
+/* Buttons: square-ish corners, never pills */
+.pill { border-radius: 8px; font-size: 15px; font-weight: 500; padding: 12px 20px; letter-spacing: 0; }
+.pill-sm { font-size: 13px; padding: 7px 12px; }
+.more { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--hairline); }
+.more::after { content: " →"; }
+.dark-tile .more { color: #fff; }
+
+/* Nav: cream bar with a hairline, no dark glass */
+.gnav, .side-web .gnav { background: var(--canvas); color: var(--ink); border-bottom: 1px solid var(--hairline); }
+.subnav, .side-web .subnav { background: rgba(245,241,236,.88); color: var(--ink); border-bottom: 1px solid var(--hairline); }
+.subnav-title { font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
+.switch, .side-web .switch { background: var(--surface-2); border-radius: 9999px; }
+.switch a[aria-current], .side-web .switch a[aria-current] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--hairline); }
+
+/* Sections: cream throughout; the one black strip keeps the light-up sentence */
+.parch, .white, .tile-2 { background: var(--canvas); color: var(--ink); }
+.dark-tile { background: #000; color: #fff; }
+.anim .scrub .w { color: #3b3b3a; }
+.anim .scrub .w.on { color: #fff; }
+.scrub { font-weight: 500; letter-spacing: -0.02em; }
+
+/* Hero photo: a framed tile, no shadow */
+.hero-media img { border-radius: 16px; border: 1px solid var(--hairline); }
+.anim .hero-media img { border-radius: calc(16px * (1 - var(--p, 0))); }
+
+/* The work card: white sheet on cream, the protagonist of the section */
+.brief-card { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: 16px; box-shadow: none; }
+.brief-head strong { font-weight: 500; }
+.tag { border-color: var(--hairline); color: var(--muted); border-radius: 4px; }
+.brief-time { color: var(--ink); font-weight: 500; }
+.brief-row { border-top-color: var(--surface-2); }
+.brief-row b { color: var(--link); font-weight: 500; }
+.brief-note { color: var(--muted); }
+
+/* Jobs: white cards with hairlines; the base inverts to charcoal */
+.job { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; }
+.job.base { background: var(--ink); border-color: var(--ink); }
+.job .kicker { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
+.job h3 { font-weight: 500; font-size: 24px; letter-spacing: -0.015em; }
+.job .price { font-weight: 500; }
+.job-icon { background: var(--canvas); border-radius: 8px; }
+.job.base .job-icon { background: rgba(255,255,255,.08); }
+
+/* Cards and prices */
+.card, .white .card, .parch .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; }
+.dark-tile .card { background: var(--tile-2); border-color: #3b3b3a; }
+.card h3 { font-weight: 500; font-size: 24px; letter-spacing: -0.015em; }
+.big { font-weight: 500; letter-spacing: -0.035em; }
+.price-hero .num { font-weight: 500; letter-spacing: -0.05em; }
+.price-grid .card .amt { font-weight: 500; }
+
+/* Photos and screenshots: framed tiles, no shadows */
+.me img { border-radius: 16px; box-shadow: none; border: 1px solid var(--hairline); }
+.ba img { border-radius: 12px; box-shadow: none; border: 1px solid var(--hairline); }
+.ba-label { border-radius: 4px; background: var(--surface); border: 1px solid var(--hairline); font-weight: 500; }
+.ba-label.after { background: #F2B66D; color: #111; border-color: #F2B66D; }
+.phone { background: #1c1c1b; box-shadow: none; }
+
+.close { padding: 120px 0; }
+.foot { background: var(--canvas); border-top: 1px solid var(--hairline); }
+.foot .concept { border-radius: 4px; }
